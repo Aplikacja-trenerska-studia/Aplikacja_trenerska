@@ -1,5 +1,6 @@
 export type ExerciseResult = {
   id: string
+  sessionId: string
   time: string
   exerciseId: number
   exerciseName: string

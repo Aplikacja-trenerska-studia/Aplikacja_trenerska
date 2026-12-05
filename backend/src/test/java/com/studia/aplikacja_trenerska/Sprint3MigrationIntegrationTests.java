@@ -31,8 +31,8 @@ class Sprint3MigrationIntegrationTests {
                 .defaultSchema(schema).schemas(schema).target("4").load();
         try {
             old.migrate();
-            try (var connection = dataSource.getConnection()) {
-                connection.setSchema(schema);
+            try (var connection = dataSource.getConnection();
+                 var schemaScope = DatabaseSchemaScope.use(connection, schema)) {
                 try (var statement = connection.createStatement()) {
                     statement.executeUpdate("INSERT INTO users (email,password_hash,display_name,role,token_version) "
                             + "VALUES ('upgrade@example.test','unused','Existing user','USER',7)");
@@ -47,8 +47,8 @@ class Sprint3MigrationIntegrationTests {
                     .defaultSchema(schema).schemas(schema).target("7").load();
             assertThat(latest.migrate().migrationsExecuted).isEqualTo(3);
             assertThat(latest.migrate().migrationsExecuted).isZero();
-            try (var connection = dataSource.getConnection()) {
-                connection.setSchema(schema);
+            try (var connection = dataSource.getConnection();
+                 var schemaScope = DatabaseSchemaScope.use(connection, schema)) {
                 try (var statement = connection.createStatement();
                      var rows = statement.executeQuery("SELECT u.email,u.token_version,p.name,pe.weight FROM users u "
                              + "JOIN workout_plans p ON p.owner_id=u.id JOIN plan_days d ON d.plan_id=p.id "

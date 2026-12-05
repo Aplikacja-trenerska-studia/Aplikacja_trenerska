@@ -62,6 +62,7 @@ public class ProgressService {
         var catalog = day.getExercises().stream().map(PlanExercise::getExercise)
                 .collect(Collectors.toMap(Exercise::getId, Function.identity(), (first, repeated) -> first));
         var positions = new HashSet<String>();
+        UUID sessionId = UUID.randomUUID();
         // Resolve the whole session before saving: one invalid set must not leave a partial workout.
         var entries = request.sets().stream().map(input -> {
             Exercise exercise = catalog.get(input.exerciseId());
@@ -69,7 +70,7 @@ public class ProgressService {
             if (!positions.add(input.exerciseId() + ":" + input.setNo())) {
                 throw badRequest("Numer serii danego ćwiczenia nie może się powtarzać w treningu");
             }
-            return new ExerciseResult(time, owner.getId(), exercise.getId(), exercise.getName(),
+            return new ExerciseResult(sessionId, time, owner.getId(), exercise.getId(), exercise.getName(),
                     plan.getName(), day.getName(), input.setNo(), input.reps(), input.weight());
         }).toList();
         return results.saveAllAndFlush(entries).stream().map(this::response).toList();
@@ -170,7 +171,7 @@ public class ProgressService {
     }
 
     private ExerciseResultResponse response(ExerciseResult result) {
-        return new ExerciseResultResponse(result.getId(), result.getTime(), result.getExerciseId(),
+        return new ExerciseResultResponse(result.getId(), result.getSessionId(), result.getTime(), result.getExerciseId(),
                 result.getExerciseName(), result.getSetNo(), result.getReps(), result.getWeight(),
                 result.getPlanName(), result.getDayName());
     }

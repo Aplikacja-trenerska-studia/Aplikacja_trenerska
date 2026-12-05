@@ -137,11 +137,11 @@ try {
     Write-Output 'PASS: prod profile starts on custom PORT 8097.'
 
     $stage = 'private schema and migrations'
-    Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.flyway_schema_history WHERE success AND version IS NOT NULL;') -eq '8') 'Expected all eight migrations.'
+    Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.flyway_schema_history WHERE success AND version IS NOT NULL;') -eq '10') 'Expected all ten migrations.'
     Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.exercises;') -eq '48') 'Expected 48 catalog exercises.'
     Assert-That ((Invoke-Sql "SELECT count(*) FROM training_app.users WHERE email = 'dev@example.test';") -eq '0') 'Production created a development account.'
     Assert-That ((Invoke-Sql "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('users','verification_tokens','exercises','workout_plans','plan_days','plan_exercises');") -eq '0') 'Application tables leaked into public.'
-    Write-Output 'PASS: Flyway V1-V8 and 48 exercises in training_app; no development account or public application tables.'
+    Write-Output 'PASS: Flyway V1-V10 and 48 exercises in training_app; no development account or public application tables.'
 
     $stage = 'exact production CORS'
     foreach ($origin in @($frontend, $preview)) {
@@ -186,10 +186,42 @@ try {
             name = 'Day 1'; exercises = @(@{ exerciseId = $exercises[0].id; sets = 3; reps = 10; weight = 12.5 })
         })
     }
-    $planId = ($plan.Content | ConvertFrom-Json).id
+    $planData = $plan.Content | ConvertFrom-Json
+    $planId = $planData.id
     Invoke-Api "/api/plans/$planId" -Jwt $jwt -Origin $frontend | Out-Null
     Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.workout_plans;') -eq '1') 'Plan was not persisted in training_app.'
     Write-Output 'PASS: workout plan creation and read use training_app.'
+
+    $stage = 'workout identity, statistics and conditional calendar completion'
+    $workout = @{
+        time = [DateTime]::UtcNow.AddMinutes(-1).ToString('o'); planId = $planId; planDayId = $planData.days[0].id
+        sets = @(@{ exerciseId = $exercises[0].id; setNo = 1; reps = 10; weight = 12.5 })
+    }
+    $firstWorkout = @((Invoke-Api '/api/results' -Method POST -Jwt $jwt -Origin $frontend -Expected 201 -Body $workout).Content | ConvertFrom-Json)
+    $secondWorkout = @((Invoke-Api '/api/results' -Method POST -Jwt $jwt -Origin $frontend -Expected 201 -Body $workout).Content | ConvertFrom-Json)
+    Assert-That ([bool]$firstWorkout[0].sessionId -and $firstWorkout[0].sessionId -ne $secondWorkout[0].sessionId) 'Separate workout saves were merged into one session.'
+    $sessions = @((Invoke-Api '/api/stats/sessions' -Jwt $jwt -Origin $frontend).Content | ConvertFrom-Json)
+    Assert-That ($sessions.Count -eq 2) 'Statistics did not retain both sessions at the same timestamp.'
+    $calendar = (Invoke-Api '/api/schedule' -Method POST -Jwt $jwt -Origin $frontend -Expected 201 -Body @{
+        date = [DateTime]::UtcNow.ToString('yyyy-MM-dd'); planId = $planId; planDayId = $planData.days[0].id
+    }).Content | ConvertFrom-Json
+    Invoke-Api "/api/schedule/$($calendar.id)/complete" -Method POST -Jwt $jwt -Origin $frontend -Expected 409 -Body @{
+        expectedPlanId = $planId; expectedPlanDayId = $planData.days[0].id + 999999
+    } | Out-Null
+    $completed = (Invoke-Api "/api/schedule/$($calendar.id)/complete" -Method POST -Jwt $jwt -Origin $frontend -Body @{
+        expectedPlanId = $planId; expectedPlanDayId = $planData.days[0].id
+    }).Content | ConvertFrom-Json
+    Assert-That ($completed.completed) 'Matching calendar entry was not completed.'
+    Write-Output 'PASS: separate session IDs, statistics and guarded calendar completion through production JPA.'
+
+    $stage = 'shared plan copy and link revocation'
+    $sharing = (Invoke-Api "/api/plans/$planId/share" -Method POST -Jwt $jwt -Origin $frontend).Content | ConvertFrom-Json
+    Invoke-Api "/api/shared-plans/$($sharing.shareToken)" -Jwt $jwt -Origin $frontend | Out-Null
+    $copy = (Invoke-Api "/api/shared-plans/$($sharing.shareToken)/copy" -Method POST -Jwt $jwt -Origin $frontend -Expected 201).Content | ConvertFrom-Json
+    Assert-That ($copy.id -ne $planId -and -not $copy.shared -and $copy.days[0].exercises.Count -eq 1) 'Shared plan was not copied independently.'
+    Invoke-Api "/api/plans/$planId/share" -Method DELETE -Jwt $jwt -Origin $frontend -Expected 204 | Out-Null
+    Invoke-Api "/api/shared-plans/$($sharing.shareToken)" -Jwt $jwt -Origin $frontend -Expected 404 | Out-Null
+    Write-Output 'PASS: shared plan copy is independent and revoking the link removes access.'
 
     $stage = 'email-confirmed account deletion and cascade'
     Invoke-Api '/api/users/me/deletion-request' -Method POST -Jwt $jwt -Origin $frontend -Body @{ password = $password } | Out-Null
@@ -199,6 +231,8 @@ try {
     Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.users;') -eq '0') 'Test account was not removed.'
     Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.workout_plans;') -eq '0') 'Account deletion did not cascade to plans.'
     Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.verification_tokens;') -eq '0') 'Verification tokens remained after deletion.'
+    Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.exercise_results;') -eq '0') 'Workout results remained after deletion.'
+    Assert-That ((Invoke-Sql 'SELECT count(*) FROM training_app.scheduled_workouts;') -eq '0') 'Calendar entries remained after deletion.'
     Write-Output 'PASS: local SMTP deletion confirmation revokes JWT and removes account, tokens and plans.'
     Write-Output 'PASS: isolated production-profile deployment smoke test complete.'
 } catch {
