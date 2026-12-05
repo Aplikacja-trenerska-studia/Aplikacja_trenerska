@@ -99,6 +99,23 @@ class ScheduleApiIntegrationTests {
     }
 
     @Test
+    void agendaSkipsCompletedFutureEntriesBeforeApplyingTheUpcomingLimit() throws Exception {
+        String token = token("owner@schedule.example", UserRole.USER);
+        Plan plan = plan(token);
+        for (int index = 0; index < 10; index++) {
+            long completed = create(token, "2026-12-11", plan.id(), plan.firstDayId());
+            mvc.perform(auth(post("/api/schedule/{id}/complete", completed), token)).andExpect(status().isOk());
+        }
+        long pending = create(token, "2026-12-12", plan.id(), plan.secondDayId());
+
+        mvc.perform(auth(get("/api/schedule/agenda").param("date", "2026-12-10"), token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("upcoming", hasSize(1)))
+                .andExpect(jsonPath("upcoming[0].id").value(pending))
+                .andExpect(jsonPath("upcoming[0].completed").value(false));
+    }
+
+    @Test
     void completionCanBeMarkedRepeatedlyAndReopened() throws Exception {
         String token = token("owner@schedule.example", UserRole.USER);
         Plan plan = plan(token);
@@ -110,6 +127,87 @@ class ScheduleApiIntegrationTests {
                 .andExpect(jsonPath("completedAt").value((String) JsonPath.read(first, "$.completedAt")));
         mvc.perform(auth(delete("/api/schedule/{id}/complete", id), token)).andExpect(status().isOk())
                 .andExpect(jsonPath("completed").value(false)).andExpect(jsonPath("completedAt").isEmpty());
+    }
+
+    @ParameterizedTest
+    @EnumSource(UserRole.class)
+    void automaticCompletionChecksTheExpectedWorkoutAndIsIdempotent(UserRole role) throws Exception {
+        String token = token("owner@schedule.example", role);
+        Plan plan = plan(token);
+        long id = create(token, "2026-12-01", plan.id(), plan.firstDayId());
+        String body = completion(plan.id(), plan.firstDayId());
+        String first = mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(body))
+                .andExpect(status().isOk()).andExpect(jsonPath("completed").value(true))
+                .andReturn().getResponse().getContentAsString();
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("completedAt").value((String) JsonPath.read(first, "$.completedAt")));
+        mvc.perform(auth(delete("/api/schedule/{id}/complete", id), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("completed").value(false));
+    }
+
+    @Test
+    void automaticCompletionDoesNotCompleteAnEntryMovedToAnotherDayOrPlan() throws Exception {
+        String token = token("owner@schedule.example", UserRole.USER);
+        Plan plan = plan(token);
+        Plan anotherPlan = plan(token);
+        long id = create(token, "2026-12-01", plan.id(), plan.firstDayId());
+        String initialWorkout = completion(plan.id(), plan.firstDayId());
+
+        mvc.perform(auth(put("/api/schedule/{id}", id), token)
+                .content(entry("2026-12-01", plan.id(), plan.secondDayId(), null))).andExpect(status().isOk());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(initialWorkout))
+                .andExpect(status().isConflict());
+        assertThat(jdbc.queryForObject("select completed_at from scheduled_workouts where id = ?",
+                java.sql.Timestamp.class, id)).isNull();
+
+        mvc.perform(auth(put("/api/schedule/{id}", id), token)
+                .content(entry("2026-12-01", anotherPlan.id(), anotherPlan.firstDayId(), null))).andExpect(status().isOk());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(initialWorkout))
+                .andExpect(status().isConflict());
+        assertThat(jdbc.queryForObject("select completed_at from scheduled_workouts where id = ?",
+                java.sql.Timestamp.class, id)).isNull();
+
+        // Explicit manual completion remains available for the entry's current workout.
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("completed").value(true));
+    }
+
+    @Test
+    void automaticCompletionRejectsAReplacedDayAndADeletedPlan() throws Exception {
+        String token = token("owner@schedule.example", UserRole.USER);
+        Plan plan = plan(token);
+        long id = create(token, "2026-12-01", plan.id(), plan.firstDayId());
+        String initialWorkout = completion(plan.id(), plan.firstDayId());
+
+        mvc.perform(auth(put("/api/plans/{id}", plan.id()), token).content(planBody("Updated", "New A", "New B")))
+                .andExpect(status().isOk());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(initialWorkout))
+                .andExpect(status().isConflict());
+        mvc.perform(auth(delete("/api/plans/{id}", plan.id()), token)).andExpect(status().isNoContent());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(initialWorkout))
+                .andExpect(status().isConflict());
+        assertThat(jdbc.queryForObject("select completed_at from scheduled_workouts where id = ?",
+                java.sql.Timestamp.class, id)).isNull();
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("completed").value(true));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "{\"expectedPlanId\":PLAN}", "{\"expectedPlanDayId\":DAY}",
+            "{\"expectedPlanId\":0,\"expectedPlanDayId\":DAY}",
+            "{\"expectedPlanId\":PLAN,\"expectedPlanDayId\":-1}",
+            "{\"expectedPlanId\":null,\"expectedPlanDayId\":DAY}",
+            "{\"expectedPlanId\":PLAN,\"expectedPlanDayId\":\"invalid\"}", "{", "[]"})
+    void rejectsInvalidAutomaticCompletionBodiesWithoutMarkingTheEntry(String template) throws Exception {
+        String token = token("owner@schedule.example", UserRole.USER);
+        Plan plan = plan(token);
+        long id = create(token, "2026-12-01", plan.id(), plan.firstDayId());
+        String body = template.replace("PLAN", Long.toString(plan.id())).replace("DAY", Long.toString(plan.firstDayId()));
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), token).content(body))
+                .andExpect(status().isBadRequest());
+        assertThat(jdbc.queryForObject("select completed_at from scheduled_workouts where id = ?",
+                java.sql.Timestamp.class, id)).isNull();
     }
 
     @Test
@@ -146,6 +244,26 @@ class ScheduleApiIntegrationTests {
     }
 
     @Test
+    void removedPlanDayKeepsItsLastNameAfterFurtherEditsAndPlanDeletion() throws Exception {
+        String token = token("owner@schedule.example", UserRole.USER);
+        Plan plan = plan(token);
+        create(token, "2026-12-01", plan.id(), plan.secondDayId());
+        mvc.perform(auth(put("/api/plans/{id}", plan.id()), token).content(planBody("Nowa nazwa", "Nowy A", "Nowy B")))
+                .andExpect(status().isOk());
+        String remainingDay = "{\"name\":\"Ostatnia nazwa\",\"days\":[{\"name\":\"Dzień A\",\"exercises\":[{\"exerciseId\":"
+                + exerciseId + ",\"sets\":3,\"reps\":10,\"weight\":20}]}]}";
+        mvc.perform(auth(put("/api/plans/{id}", plan.id()), token).content(remainingDay)).andExpect(status().isOk());
+        mvc.perform(auth(get("/api/schedule").param("from", "2026-12-01").param("to", "2026-12-01"), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].planDayId").isEmpty())
+                .andExpect(jsonPath("$[0].planName").value("Ostatnia nazwa")).andExpect(jsonPath("$[0].dayName").value("Nowy B"));
+
+        mvc.perform(auth(delete("/api/plans/{id}", plan.id()), token)).andExpect(status().isNoContent());
+        mvc.perform(auth(get("/api/schedule").param("from", "2026-12-01").param("to", "2026-12-01"), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].planId").isEmpty())
+                .andExpect(jsonPath("$[0].planName").value("Ostatnia nazwa")).andExpect(jsonPath("$[0].dayName").value("Nowy B"));
+    }
+
+    @Test
     void entriesAndPlansOfOtherAccountsAreInaccessible() throws Exception {
         String owner = token("owner@schedule.example", UserRole.USER);
         String other = token("other@schedule.example", UserRole.TRAINER);
@@ -157,6 +275,10 @@ class ScheduleApiIntegrationTests {
         mvc.perform(auth(put("/api/schedule/{id}", id), other).content(entry("2026-12-02", otherPlan.id(), otherPlan.firstDayId(), null)))
                 .andExpect(status().isNotFound());
         mvc.perform(auth(post("/api/schedule/{id}/complete", id), other)).andExpect(status().isNotFound());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", id), other)
+                .content(completion(plan.id(), plan.firstDayId()))).andExpect(status().isNotFound());
+        mvc.perform(auth(post("/api/schedule/{id}/complete", Long.MAX_VALUE), owner)
+                .content(completion(plan.id(), plan.firstDayId()))).andExpect(status().isNotFound());
         mvc.perform(auth(delete("/api/schedule/{id}", id), other)).andExpect(status().isNotFound());
         mvc.perform(auth(post("/api/schedule"), other).content(entry("2026-12-02", plan.id(), plan.firstDayId(), null)))
                 .andExpect(status().isNotFound());
@@ -242,6 +364,10 @@ class ScheduleApiIntegrationTests {
     private String entry(String date, long planId, long dayId, String note) {
         return "{\"date\":\"" + date + "\",\"planId\":" + planId + ",\"planDayId\":" + dayId
                 + (note == null ? "" : ",\"note\":\"" + note + "\"") + "}";
+    }
+
+    private String completion(long planId, long dayId) {
+        return "{\"expectedPlanId\":" + planId + ",\"expectedPlanDayId\":" + dayId + "}";
     }
 
     private Plan plan(String token) throws Exception {

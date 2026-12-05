@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.studia.aplikacja_trenerska.calendar.repository.ScheduledWorkoutRepository;
 import com.studia.aplikacja_trenerska.user.entity.User;
 import com.studia.aplikacja_trenerska.user.repository.UserRepository;
 import com.studia.aplikacja_trenerska.workout.dto.WorkoutPlanRequest;
@@ -31,13 +32,15 @@ public class WorkoutPlanService {
     private final ExerciseRepository exercises;
     private final UserRepository users;
     private final WorkoutPlanMapper mapper;
+    private final ScheduledWorkoutRepository schedule;
 
     public WorkoutPlanService(WorkoutPlanRepository plans, ExerciseRepository exercises,
-            UserRepository users, WorkoutPlanMapper mapper) {
+            UserRepository users, WorkoutPlanMapper mapper, ScheduledWorkoutRepository schedule) {
         this.plans = plans;
         this.exercises = exercises;
         this.users = users;
         this.mapper = mapper;
+        this.schedule = schedule;
     }
 
     public List<WorkoutPlanSummaryResponse> list(String email) {
@@ -67,13 +70,26 @@ public class WorkoutPlanService {
         // Remove old positions before inserting replacements with the same unique indexes.
         plans.flush();
         populate(plan, request, catalog);
-        return mapper.toResponse(plans.saveAndFlush(plan));
+        plans.saveAndFlush(plan);
+        synchronizeScheduleNames(plan);
+        return mapper.toResponse(plan);
     }
 
     @Transactional
     public void delete(String email, Long id) {
-        plans.delete(ownedPlan(id, owner(email, true)));
+        WorkoutPlan plan = ownedPlan(id, owner(email, true));
+        synchronizeScheduleNames(plan);
+        plans.delete(plan);
         plans.flush();
+    }
+
+    private void synchronizeScheduleNames(WorkoutPlan plan) {
+        // Keep the last visible names when the plan or one of its days disappears.
+        // Plan and calendar writes hold the same owner lock throughout this transaction.
+        schedule.updatePlanNameSnapshot(plan.getId(), plan.getName());
+        for (PlanDay day : plan.getDays()) {
+            schedule.updateDayNameSnapshot(plan.getId(), day.getDayIndex(), day.getName());
+        }
     }
 
     private User owner(String email, boolean lock) {

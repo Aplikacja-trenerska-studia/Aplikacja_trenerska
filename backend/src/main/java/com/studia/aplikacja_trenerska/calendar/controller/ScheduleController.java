@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.AgendaResponse;
+import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.CompletionRequest;
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.ScheduleRequest;
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.ScheduledWorkoutResponse;
 import com.studia.aplikacja_trenerska.calendar.service.ScheduleService;
@@ -65,13 +66,14 @@ public class ScheduleController {
     }
 
     @PostMapping("/{id}/complete")
-    public ScheduledWorkoutResponse complete(@AuthenticationPrincipal UserDetails principal, @PathVariable Long id) {
-        return schedule.setCompleted(principal.getUsername(), id, true);
+    public ScheduledWorkoutResponse complete(@AuthenticationPrincipal UserDetails principal, @PathVariable Long id,
+            @Valid @RequestBody(required = false) CompletionRequest request) {
+        return schedule.setCompleted(principal.getUsername(), id, true, request);
     }
 
     @DeleteMapping("/{id}/complete")
     public ScheduledWorkoutResponse reopen(@AuthenticationPrincipal UserDetails principal, @PathVariable Long id) {
-        return schedule.setCompleted(principal.getUsername(), id, false);
+        return schedule.setCompleted(principal.getUsername(), id, false, null);
     }
 
     @DeleteMapping("/{id}")

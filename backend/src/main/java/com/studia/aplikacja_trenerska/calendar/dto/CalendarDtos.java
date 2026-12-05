@@ -17,6 +17,10 @@ public final class CalendarDtos {
             @NotNull @Positive Long planDayId,
             @Size(max = 500) String note) { }
 
+    public record CompletionRequest(
+            @NotNull @Positive Long expectedPlanId,
+            @NotNull @Positive Long expectedPlanDayId) { }
+
     public record ScheduledWorkoutResponse(Long id, LocalDate date, Long planId, Long planDayId, String planName,
             String dayName, String note, boolean completed, Instant completedAt) { }
 

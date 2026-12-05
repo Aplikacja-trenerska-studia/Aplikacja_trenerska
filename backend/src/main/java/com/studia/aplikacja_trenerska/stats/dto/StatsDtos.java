@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public final class StatsDtos {
     private StatsDtos() { }
@@ -20,6 +21,6 @@ public final class StatsDtos {
             Instant maxWeightAt, BigDecimal estimatedOneRepMax, Instant estimatedOneRepMaxAt, int maxReps,
             Instant maxRepsAt, long totalSets, Instant lastPerformedAt) { }
 
-    public record SessionResponse(Instant time, String planName, String dayName, long exercises, long sets, long reps,
+    public record SessionResponse(UUID sessionId, Instant time, String planName, String dayName, long exercises, long sets, long reps,
             BigDecimal volume) { }
 }

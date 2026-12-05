@@ -3,6 +3,7 @@ package com.studia.aplikacja_trenerska.workout.service;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,9 @@ import com.studia.aplikacja_trenerska.workout.entity.WorkoutPlan;
 import com.studia.aplikacja_trenerska.workout.mapper.WorkoutPlanMapper;
 import com.studia.aplikacja_trenerska.workout.repository.WorkoutPlanRepository;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+
 @Service
 @Transactional(readOnly = true)
 public class PlanSharingService {
@@ -28,11 +32,14 @@ public class PlanSharingService {
     private final WorkoutPlanRepository plans;
     private final UserRepository users;
     private final WorkoutPlanMapper mapper;
+    private final EntityManager entityManager;
 
-    public PlanSharingService(WorkoutPlanRepository plans, UserRepository users, WorkoutPlanMapper mapper) {
+    public PlanSharingService(WorkoutPlanRepository plans, UserRepository users, WorkoutPlanMapper mapper,
+            EntityManager entityManager) {
         this.plans = plans;
         this.users = users;
         this.mapper = mapper;
+        this.entityManager = entityManager;
     }
 
     @Transactional
@@ -64,7 +71,13 @@ public class PlanSharingService {
 
     @Transactional
     public WorkoutPlanResponse copy(String email, String token) {
-        User recipient = user(email, true);
+        User recipient = user(email, false);
+        if (token == null || !TOKEN.matcher(token).matches()) throw missing();
+        Long sourceOwnerId = plans.findSharedOwnerIdByShareToken(token).orElseThrow(this::missing);
+        lockCopyUsers(recipient.getId(), sourceOwnerId);
+        recipient = user(email, false);
+        // Do not load the source hierarchy before the owner lock: updates replace
+        // all day rows. Recheck the token and owner after any concurrent change.
         WorkoutPlan source = sharedPlan(token);
         WorkoutPlan copy = new WorkoutPlan();
         copy.setOwner(recipient);
@@ -86,6 +99,16 @@ public class PlanSharingService {
             }
         }
         return mapper.toResponse(plans.saveAndFlush(copy));
+    }
+
+    private void lockCopyUsers(Long recipientId, Long sourceOwnerId) {
+        // The same order as trainer assignments prevents reciprocal copies from
+        // locking the two accounts in opposite orders.
+        for (Long id : Stream.of(recipientId, sourceOwnerId).distinct().sorted().toList()) {
+            User locked = users.findForUpdateById(id).orElseThrow(() -> id.equals(recipientId)
+                    ? new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Zaloguj się ponownie") : missing());
+            entityManager.refresh(locked, LockModeType.PESSIMISTIC_WRITE);
+        }
     }
 
     private WorkoutPlan sharedPlan(String token) {

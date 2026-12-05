@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.AgendaResponse;
+import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.CompletionRequest;
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.ScheduleRequest;
 import com.studia.aplikacja_trenerska.calendar.dto.CalendarDtos.ScheduledWorkoutResponse;
 import com.studia.aplikacja_trenerska.calendar.entity.ScheduledWorkout;
@@ -62,7 +63,7 @@ public class ScheduleService {
         var today = schedule.findAllByUserIdAndScheduledDateBetweenOrderByScheduledDateAscIdAsc(user.getId(), date, date);
         var overdue = schedule.findAllByUserIdAndScheduledDateBetweenAndCompletedAtIsNullOrderByScheduledDateAscIdAsc(
                 user.getId(), date.minusDays(OVERDUE_DAYS), date.minusDays(1));
-        var upcoming = schedule.findAllByUserIdAndScheduledDateBetweenOrderByScheduledDateAscIdAsc(
+        var upcoming = schedule.findAllByUserIdAndScheduledDateBetweenAndCompletedAtIsNullOrderByScheduledDateAscIdAsc(
                 user.getId(), date.plusDays(1), date.plusDays(UPCOMING_DAYS)).stream().limit(UPCOMING_LIMIT).toList();
         return new AgendaResponse(date, responses(user, today), responses(user, overdue), responses(user, upcoming));
     }
@@ -93,13 +94,30 @@ public class ScheduleService {
     }
 
     @Transactional
-    public ScheduledWorkoutResponse setCompleted(String email, Long id, boolean completed) {
+    public ScheduledWorkoutResponse setCompleted(String email, Long id, boolean completed, CompletionRequest expected) {
         User user = user(email, true);
         ScheduledWorkout entry = owned(user, id);
+        if (completed && expected != null) ensureExpectedWorkout(user, entry, expected);
         if (completed && entry.getCompletedAt() == null) entry.setCompletedAt(Instant.now().truncatedTo(ChronoUnit.MICROS));
         if (!completed) entry.setCompletedAt(null);
         schedule.saveAndFlush(entry);
         return responses(user, List.of(entry)).getFirst();
+    }
+
+    private void ensureExpectedWorkout(User user, ScheduledWorkout entry, CompletionRequest expected) {
+        // Calendar edits and plan updates use this same user lock. Verify the
+        // association while holding it, before automatically completing an entry.
+        if (!expected.expectedPlanId().equals(entry.getPlanId())) throw changedWorkout();
+        WorkoutPlan plan = plans.findByIdAndOwnerId(expected.expectedPlanId(), user.getId())
+                .orElseThrow(this::changedWorkout);
+        boolean matches = plan.getDays().stream().anyMatch(day -> day.getDayIndex() == entry.getDayIndex()
+                && day.getId().equals(expected.expectedPlanDayId()));
+        if (!matches) throw changedWorkout();
+    }
+
+    private ResponseStatusException changedWorkout() {
+        return new ResponseStatusException(HttpStatus.CONFLICT,
+                "Plan lub dzień wpisu w kalendarzu zmienił się. Sprawdź wpis przed oznaczeniem wykonania");
     }
 
     @Transactional

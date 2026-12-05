@@ -13,8 +13,8 @@ import type { Agenda } from '@/types/schedule'
 import type { SessionSummary, StatsSummary } from '@/types/stats'
 
 export function HomePage() {
-  const { loggedIn, user } = useAuthSession()
-  if (loggedIn) return <Dashboard name={user?.displayName || 'sportowcu'} />
+  const { loggedIn, user, token } = useAuthSession()
+  if (loggedIn) return <Dashboard key={token} name={user?.displayName || 'sportowcu'} />
   return <Card className="overflow-hidden">
     <div className="flex h-40 items-center justify-center bg-primary/5"><Dumbbell size={64} strokeWidth={1.3} className="text-primary" aria-hidden="true" /></div>
     <CardContent className="space-y-5 pt-7">
@@ -44,7 +44,7 @@ function Dashboard({ name }: { name: string }) {
       <CardHeader className="flex-row items-center justify-between gap-2 space-y-0"><CardTitle className="flex items-center gap-2 text-lg"><History size={18} className="text-primary" aria-hidden="true" />Ostatnie treningi</CardTitle><Link to="/progres" className="text-sm font-medium text-primary underline-offset-4 hover:underline">Historia</Link></CardHeader>
       <CardContent>
         <ResourceStatus loading={sessions.loading} error={sessions.error} onRetry={sessions.reload} label="Wczytywanie ostatnich treningów…" />
-        {!sessions.loading && !sessions.error && sessions.data && (sessions.data.length ? <ul className="divide-y">{sessions.data.map((session) => <li key={session.time} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0">
+        {!sessions.loading && !sessions.error && sessions.data && (sessions.data.length ? <ul className="divide-y">{sessions.data.map((session) => <li key={session.sessionId} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0">
           <div className="min-w-0"><p className="break-words font-medium">{session.dayName}</p><p className="break-words text-xs text-muted-foreground">{session.planName} · {formatMoment(session.time)}</p></div>
           <p className="text-sm text-muted-foreground">{session.exercises} ćw. · {session.sets} serii · <span className="font-medium text-foreground">{formatVolume(session.volume)}</span></p>
         </li>)}</ul> : <p className="text-sm text-muted-foreground">Nie masz jeszcze zapisanych treningów.</p>)}

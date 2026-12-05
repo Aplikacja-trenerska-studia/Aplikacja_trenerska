@@ -19,11 +19,13 @@ export function WorkoutSessionPage() {
   const plans = useApiResource<PlanSummary[]>('/api/plans')
   const [params, setParams] = useSearchParams()
   const planId = params.get('planId') || ''
+  const initialDay = params.get('dayId')
+  const scheduleId = Number(params.get('scheduleId')) || null
   return <div className="space-y-6">
     <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Dziennik treningowy</p><h1 className="text-3xl font-semibold tracking-tight">Wykonaj trening</h1><p className="mt-2 text-sm text-muted-foreground">Wybierz dzień planu i zapisz rzeczywiście wykonane serie. Odznacz serie, które pomijasz.</p></div>
     <ResourceStatus loading={plans.loading} error={plans.error} onRetry={plans.reload} label="Wczytywanie planów…" />
     {!plans.loading && !plans.error && plans.data && (plans.data.length ? <div className="space-y-2"><Label htmlFor="session-plan">Plan treningowy</Label><select id="session-plan" className={selectClass} value={planId} onChange={(event) => setParams(event.target.value ? { planId: event.target.value } : {})}><option value="">Wybierz plan</option>{plans.data.map((plan) => <option key={plan.id} value={plan.id}>{plan.name}</option>)}</select></div> : <Card><CardContent className="space-y-4 py-8 text-center"><Dumbbell className="mx-auto text-primary" aria-hidden="true" /><p>Najpierw utwórz plan lub przyjmij plan od trenera.</p><Button asChild><Link to="/plany/nowy">Utwórz plan</Link></Button></CardContent></Card>)}
-    {planId && <SelectedPlan key={planId} planId={planId} initialDay={params.get('dayId')} scheduleId={Number(params.get('scheduleId')) || null} />}
+    {planId && <SelectedPlan key={`${planId}:${initialDay}:${scheduleId}`} planId={planId} initialDay={initialDay} scheduleId={scheduleId} />}
   </div>
 }
 
@@ -41,6 +43,7 @@ function SessionForm({ plan, initialDay, scheduleId }: { plan: WorkoutPlan; init
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
   const [scheduleNote, setScheduleNote] = useState('')
+  const [pendingScheduleId, setPendingScheduleId] = useState(scheduleId)
   function update(index: number, change: Partial<SetDraft>) { setRows((current) => current.map((row, i) => i === index ? { ...row, ...change } : row)) }
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -57,12 +60,15 @@ function SessionForm({ plan, initialDay, scheduleId }: { plan: WorkoutPlan; init
     setSaving(true)
     try {
       await apiFetch('/api/results', { method: 'POST', body: JSON.stringify({ time: instant, planId: plan.id, planDayId: day.id, sets }) })
-      if (scheduleId) {
+      if (pendingScheduleId && String(day.id) === initialDay) {
         try {
-          await apiFetch(`/api/schedule/${scheduleId}/complete`, { method: 'POST' })
+          await apiFetch(`/api/schedule/${pendingScheduleId}/complete`, { method: 'POST', body: JSON.stringify({ expectedPlanId: plan.id, expectedPlanDayId: day.id }) })
           setScheduleNote('Trening w kalendarzu został oznaczony jako wykonany.')
         } catch { setScheduleNote('Wyniki zapisano, ale nie udało się oznaczyć treningu w kalendarzu. Możesz zrobić to ręcznie w kalendarzu.') }
+      } else if (pendingScheduleId) {
+        setScheduleNote('Wyniki zapisano dla innego dnia planu. Wpis w kalendarzu pozostał bez zmian.')
       }
+      setPendingScheduleId(null)
       setSaved(true)
     } catch (err) { setError((err as ApiError).message || 'Nie udało się zapisać treningu. Twoje wpisy pozostały w formularzu.') }
     finally { setSaving(false) }

@@ -1,18 +1,23 @@
 package com.studia.aplikacja_trenerska;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import org.junit.jupiter.api.AfterEach;
@@ -33,9 +38,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 import com.studia.aplikacja_trenerska.auth.service.JwtService;
+import com.studia.aplikacja_trenerska.progress.entity.ExerciseResult;
 import com.studia.aplikacja_trenerska.user.entity.User;
 import com.studia.aplikacja_trenerska.user.entity.UserRole;
 import com.studia.aplikacja_trenerska.user.repository.UserRepository;
+import com.jayway.jsonpath.JsonPath;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -127,6 +134,61 @@ class StatsApiIntegrationTests {
     }
 
     @Test
+    void separateWorkoutPostsAtTheSameTimeRemainSeparateSessions() throws Exception {
+        String token = token("owner@stats.example", UserRole.USER);
+        String plan = mvc.perform(auth(post("/api/plans"), token).content("{\"name\":\"Plan sesji\",\"days\":[{\"name\":\"Dzień sesji\","
+                + "\"exercises\":[{\"exerciseId\":" + benchId + ",\"sets\":2,\"reps\":5,\"weight\":100}]}]}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        Instant time = Instant.now().minus(2, ChronoUnit.MINUTES).truncatedTo(ChronoUnit.MINUTES);
+        String body = "{\"time\":\"" + time + "\",\"planId\":" + JsonPath.read(plan, "$.id")
+                + ",\"planDayId\":" + JsonPath.read(plan, "$.days[0].id") + ",\"sets\":["
+                + "{\"exerciseId\":" + benchId + ",\"setNo\":1,\"reps\":5,\"weight\":100},"
+                + "{\"exerciseId\":" + benchId + ",\"setNo\":2,\"reps\":5,\"weight\":100}]}";
+        String first = mvc.perform(auth(post("/api/results"), token).content(body)).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String second = mvc.perform(auth(post("/api/results"), token).content(body)).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String firstSession = JsonPath.read(first, "$[0].sessionId"), secondSession = JsonPath.read(second, "$[0].sessionId");
+        assertThat(UUID.fromString(firstSession).version()).isEqualTo(4);
+        assertThat(UUID.fromString(secondSession).version()).isEqualTo(4);
+        assertThat(firstSession).isNotEqualTo(secondSession);
+        assertThat((String) JsonPath.read(first, "$[1].sessionId")).isEqualTo(firstSession);
+        assertThat((String) JsonPath.read(second, "$[1].sessionId")).isEqualTo(secondSession);
+
+        mvc.perform(auth(get("/api/stats/sessions"), token)).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[*].sessionId", containsInAnyOrder(firstSession, secondSession)))
+                .andExpect(jsonPath("$[*].sets", contains(2, 2)))
+                .andExpect(jsonPath("$[*].volume", contains(1000.0, 1000.0)));
+        mvc.perform(auth(get("/api/stats/summary").param("weeks", "2").param("zone", "UTC"), token))
+                .andExpect(status().isOk()).andExpect(jsonPath("summary.sessions").value(2))
+                .andExpect(jsonPath("summary.sets").value(4)).andExpect(jsonPath("summary.volume").value(2000.0));
+        mvc.perform(auth(get("/api/results"), token)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].sessionId", containsInAnyOrder(firstSession, firstSession, secondSession, secondSession)));
+    }
+
+    @Test
+    void rowsWrittenByAnOlderRuntimeHaveTheSameStableSessionKeyInHistoryAndStatistics() throws Exception {
+        String token = token("owner@stats.example", UserRole.USER);
+        long owner = userId("owner@stats.example");
+        Instant time = at(currentWeek, 10);
+        result(owner, benchId, benchName, time, 1, 5, "100");
+        result(owner, benchId, benchName, time, 2, 5, "100");
+        jdbc.update("update exercise_results set session_id = null");
+        UUID expected = ExerciseResult.legacySessionId(owner, time, "Plan statystyk", "Dzień A");
+
+        mvc.perform(auth(get("/api/stats/sessions"), token)).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1))).andExpect(jsonPath("$[0].sessionId").value(expected.toString()))
+                .andExpect(jsonPath("$[0].sets").value(2));
+        mvc.perform(auth(get("/api/results"), token)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].sessionId", contains(expected.toString(), expected.toString())));
+        mvc.perform(auth(get("/api/stats/sessions"), token)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].sessionId").value(expected.toString()));
+        assertThat(ExerciseResult.legacySessionId(owner, time, "a:b", "c"))
+                .isNotEqualTo(ExerciseResult.legacySessionId(owner, time, "a", "b:c"));
+    }
+
+    @Test
     void emptyHistoryReturnsZeroWeeksAndNoRecords() throws Exception {
         String token = token("owner@stats.example", UserRole.USER);
         mvc.perform(auth(get("/api/stats/summary").param("weeks", "4"), token)).andExpect(status().isOk())
@@ -172,8 +234,9 @@ class StatsApiIntegrationTests {
     }
 
     private void result(long userId, long exerciseId, String name, Instant time, int setNo, int reps, String weight) {
-        jdbc.update("insert into exercise_results (id,time,user_id,exercise_id,exercise_name,plan_name,day_name,set_no,reps,weight)"
-                + " values (?,?,?,?,?,?,?,?,?,?)", UUID.randomUUID(), Timestamp.from(time), userId, exerciseId, name,
+        UUID sessionId = UUID.nameUUIDFromBytes((userId + ":" + time).getBytes(StandardCharsets.UTF_8));
+        jdbc.update("insert into exercise_results (id,session_id,time,user_id,exercise_id,exercise_name,plan_name,day_name,set_no,reps,weight)"
+                + " values (?,?,?,?,?,?,?,?,?,?,?)", UUID.randomUUID(), sessionId, Timestamp.from(time), userId, exerciseId, name,
                 "Plan statystyk", "Dzień A", setNo, reps, new BigDecimal(weight));
     }
 

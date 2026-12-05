@@ -29,8 +29,8 @@ class AdminMigrationIntegrationTests {
         try {
             Flyway.configure().dataSource(dataSource).locations("classpath:db/migration")
                     .schemas(schema).defaultSchema(schema).target("7").load().migrate();
-            try (var connection = dataSource.getConnection()) {
-                connection.setSchema(schema);
+            try (var connection = dataSource.getConnection();
+                 var schemaScope = DatabaseSchemaScope.use(connection, schema)) {
                 try (var statement = connection.createStatement()) {
                     statement.executeUpdate("INSERT INTO users (email,password_hash,display_name,role,enabled,token_version) "
                             + "VALUES ('existing@example.test','unchanged-hash','Existing','TRAINER',TRUE,9)");
@@ -47,8 +47,8 @@ class AdminMigrationIntegrationTests {
                     .schemas(schema).defaultSchema(schema).target("8").load();
             assertThat(latest.migrate().migrationsExecuted).isEqualTo(1);
             assertThat(latest.migrate().migrationsExecuted).isZero();
-            try (var connection = dataSource.getConnection()) {
-                connection.setSchema(schema);
+            try (var connection = dataSource.getConnection();
+                 var schemaScope = DatabaseSchemaScope.use(connection, schema)) {
                 try (var statement = connection.createStatement();
                      var rows = statement.executeQuery("SELECT role,enabled,blocked,token_version,password_hash FROM users")) {
                     assertThat(rows.next()).isTrue();

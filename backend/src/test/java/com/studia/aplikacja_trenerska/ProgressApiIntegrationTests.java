@@ -78,6 +78,7 @@ class ProgressApiIntegrationTests {
         mvc.perform(auth(post("/api/results"), token).content(body))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].id").isString())
+                .andExpect(jsonPath("$[0].sessionId").isString())
                 .andExpect(jsonPath("$[0].time").value("2026-01-15T12:00:00.123456Z"))
                 .andExpect(jsonPath("$[0].exerciseId").value(exerciseId))
                 .andExpect(jsonPath("$[0].planName").value("Plan progresu"))
@@ -322,8 +323,8 @@ class ProgressApiIntegrationTests {
         String token = token("owner@progress.example", UserRole.USER);
         long ownerId = userId("owner@progress.example");
         Instant base = Instant.parse("2025-01-01T00:00:00Z");
-        jdbc.batchUpdate("insert into exercise_results (id,time,user_id,exercise_id,exercise_name,plan_name,day_name,set_no,reps,weight)"
-                + " values (?,?,?,?,?,?,?,1,8,0)", IntStream.range(0, 2001).boxed().toList(), 100, (statement, index) -> {
+        jdbc.batchUpdate("insert into exercise_results (id,time,user_id,exercise_id,exercise_name,plan_name,day_name,session_id,set_no,reps,weight)"
+                + " values (?,?,?,?,?,?,?,?,1,8,0)", IntStream.range(0, 2001).boxed().toList(), 100, (statement, index) -> {
                     statement.setObject(1, UUID.randomUUID());
                     statement.setTimestamp(2, Timestamp.from(base.plusSeconds(index)));
                     statement.setLong(3, ownerId);
@@ -331,6 +332,7 @@ class ProgressApiIntegrationTests {
                     statement.setString(5, "Exercise");
                     statement.setString(6, "Plan");
                     statement.setString(7, "Day");
+                    statement.setObject(8, UUID.randomUUID());
                 });
         jdbc.batchUpdate("insert into body_metrics (id,time,user_id,weight_kg) values (?,?,?,80)",
                 IntStream.range(0, 501).boxed().toList(), 100, (statement, index) -> {

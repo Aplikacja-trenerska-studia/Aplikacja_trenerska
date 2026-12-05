@@ -24,6 +24,7 @@ export type StatsSummary = {
 }
 
 export type SessionSummary = {
+  sessionId: string
   time: string
   planName: string
   dayName: string

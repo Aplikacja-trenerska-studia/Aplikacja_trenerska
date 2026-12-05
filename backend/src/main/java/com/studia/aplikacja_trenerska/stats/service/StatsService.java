@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
@@ -28,6 +29,7 @@ import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.StatsResponse;
 import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.Summary;
 import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.Week;
 import com.studia.aplikacja_trenerska.stats.repository.StatsRepository;
+import com.studia.aplikacja_trenerska.progress.entity.ExerciseResult;
 import com.studia.aplikacja_trenerska.user.entity.User;
 import com.studia.aplikacja_trenerska.user.repository.UserRepository;
 
@@ -59,7 +61,7 @@ public class StatsService {
             counters.put(firstWeek.plusWeeks(index), new long[3]);
             volumes.put(firstWeek.plusWeeks(index), BigDecimal.ZERO);
         }
-        for (SessionResponse session : sessions(stats.sessionsBetween(user.getId(), from, to))) {
+        for (SessionResponse session : sessions(stats.sessionsBetween(user.getId(), from, to), user.getId())) {
             LocalDate week = LocalDate.ofInstant(session.time(), zone).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
             long[] counter = counters.get(week);
             if (counter == null) continue;
@@ -89,12 +91,18 @@ public class StatsService {
 
     public List<SessionResponse> recentSessions(String email, int limit) {
         if (limit < 1 || limit > MAX_SESSIONS) throw badRequest("Limit musi mieścić się w zakresie 1–" + MAX_SESSIONS);
-        return sessions(stats.recentSessions(user(email).getId(), PageRequest.of(0, limit)));
+        User user = user(email);
+        return sessions(stats.recentSessions(user.getId(), PageRequest.of(0, limit)), user.getId());
     }
 
-    private List<SessionResponse> sessions(List<Object[]> rows) {
-        return rows.stream().map(row -> new SessionResponse((Instant) row[0], (String) row[1], (String) row[2],
-                number(row[3]), number(row[4]), number(row[5]), scale(decimal(row[6])))).toList();
+    private List<SessionResponse> sessions(List<Object[]> rows, Long userId) {
+        return rows.stream().map(row -> {
+            Instant time = (Instant) row[1];
+            String planName = (String) row[2], dayName = (String) row[3];
+            UUID sessionId = row[0] == null ? ExerciseResult.legacySessionId(userId, time, planName, dayName) : (UUID) row[0];
+            return new SessionResponse(sessionId, time, planName, dayName,
+                    number(row[4]), number(row[5]), number(row[6]), scale(decimal(row[7])));
+        }).toList();
     }
 
     private List<ExerciseRecord> records(Long userId) {

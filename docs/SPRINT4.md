@@ -34,7 +34,7 @@ Odpowiedź 1RM: `weight`, `reps`, `epley`, `brzycki`, `lombardi`, `percentages[]
 | Metoda | Endpoint | Działanie |
 |---|---|---|
 | GET | `/api/schedule?from=2026-12-01&to=2026-12-31` | Wpisy w zakresie (włącznie), maks. 92 dni |
-| GET | `/api/schedule/agenda?date=2026-12-10` | `today`, `overdue` (14 dni wstecz, niewykonane), `upcoming` (7 dni, maks. 10) |
+| GET | `/api/schedule/agenda?date=2026-12-10` | `today`, `overdue` (14 dni wstecz, niewykonane), `upcoming` (7 dni, tylko niewykonane, maks. 10) |
 | POST | `/api/schedule` | `{date, planId, planDayId, note?}` → `201` + `Location` |
 | PUT | `/api/schedule/{id}` | Zmiana daty, planu, dnia lub notatki; stan wykonania zostaje |
 | POST / DELETE | `/api/schedule/{id}/complete` | Oznaczenie wykonania (idempotentne) / cofnięcie |
@@ -42,7 +42,9 @@ Odpowiedź 1RM: `weight`, `reps`, `epley`, `brzycki`, `lombardi`, `percentages[]
 
 Odpowiedź: `id`, `date`, `planId`, `planDayId`, `planName`, `dayName`, `note`, `completed`, `completedAt`. Daty są dniami kalendarzowymi bez strefy czasowej; frontend przekazuje lokalną datę użytkownika. Dozwolony zakres 1.01.2000–31.12.2100, maks. 10 wpisów na dzień (`409`), notatka do 500 znaków.
 
-Wpis zapamiętuje plan, **pozycję dnia** w planie oraz nazwy z chwili zapisu. Edycja planu zastępuje rekordy dni, dlatego odpowiedź wskazuje aktualny dzień o tej samej pozycji i jego bieżącą nazwę. Po usunięciu planu `planId` i `planDayId` mają `null`, a nazwy pozostają.
+Wpis zapamiętuje plan, **pozycję dnia** w planie oraz nazwy. Edycja planu zastępuje rekordy dni, dlatego odpowiedź wskazuje aktualny dzień o tej samej pozycji. Nazwy zapisane przy wpisach są aktualizowane w transakcji edycji planu. Po usunięciu dnia lub planu zachowują ostatnią widoczną wartość; po usunięciu planu `planId` i `planDayId` mają `null`.
+
+Automatyczne oznaczenie po zapisie wyników wysyła do `POST /api/schedule/{id}/complete` body `{expectedPlanId, expectedPlanDayId}`. Backend sprawdza aktualny plan i dzień pod blokadą użytkownika; zmiana wpisu w innej karcie lub usunięcie dnia zwraca `409` bez oznaczania wykonania. Wyniki treningu pozostają zapisane. Zmiana dnia w formularzu nie kończy pierwotnego wpisu, a „Zapisz kolejny trening” nie przejmuje poprzedniego powiązania. Ręczne oznaczanie działa bez body.
 
 ### Statystyki
 
@@ -51,13 +53,13 @@ Wpis zapamiętuje plan, **pozycję dnia** w planie oraz nazwy z chwili zapisu. E
 | GET | `/api/stats/summary?weeks=12&zone=Europe/Warsaw` | Podsumowanie, tygodnie i rekordy; `weeks` 1–52 |
 | GET | `/api/stats/sessions?limit=5` | Ostatnie treningi, od najnowszych; `limit` 1–20 |
 
-- **Trening (sesja)** to jeden zapis z `POST /api/results`; wszystkie jego serie mają ten sam czas.
+- **Trening (sesja)** to jeden zapis z `POST /api/results`; backend nadaje wszystkim jego seriom wspólny UUID `sessionId`. Osobne zapisy o identycznym czasie, także tego samego planu i dnia, pozostają osobnymi sesjami. `sessionId` jest zwracane w wynikach oraz w ostatnich treningach.
 - **Objętość** to suma `powtórzenia × ciężar`. Ćwiczenia z ciężarem 0 kg zwiększają liczbę serii i powtórzeń, ale nie objętość.
 - **Tygodnie** trwają od poniedziałku do niedzieli w strefie `zone` (domyślnie `Europe/Warsaw`, frontend wysyła strefę przeglądarki). Ostatni element to bieżący tydzień; tygodnie bez treningów mają zera.
 - Zapytanie grupuje serie po sesji w bazie (agregaty JPQL), a przypisanie sesji do tygodnia odbywa się w serwisie w strefie użytkownika. Ten sam kod działa w H2, Supabase PostgreSQL 17 i lokalnej TimescaleDB; nie korzystamy z `time_bucket`, bo `date_trunc` po stronie bazy liczyłby granice tygodnia w UTC.
 - **Rekordy** obejmują całą historię: największy ciężar (przy remisie więcej powtórzeń) z datą pierwszego osiągnięcia, szacowane 1RM wg Epleya, największą liczbę powtórzeń w serii, liczbę serii i datę ostatniego wykonania. Dla ćwiczeń bez obciążenia ciężar i 1RM mają `null`.
 
-Odpowiedź `summary`: `from`, `to`, `zone`, `summary {sessions, sets, reps, volume, activeWeeks, averageSessionsPerWeek}`, `weeks[] {weekStart, sessions, sets, reps, volume}`, `records[]`. Odpowiedź `sessions[]`: `time`, `planName`, `dayName`, `exercises`, `sets`, `reps`, `volume`.
+Odpowiedź `summary`: `from`, `to`, `zone`, `summary {sessions, sets, reps, volume, activeWeeks, averageSessionsPerWeek}`, `weeks[] {weekStart, sessions, sets, reps, volume}`, `records[]`. Odpowiedź `sessions[]`: `sessionId`, `time`, `planName`, `dayName`, `exercises`, `sets`, `reps`, `volume`.
 
 ### Udostępnianie planów
 
@@ -71,6 +73,7 @@ Odpowiedź `summary`: `from`, `to`, `zone`, `summary {sessions, sets, reps, volu
 - Token ma 43 znaki base64url (32 losowe bajty z `SecureRandom`) i jest unikalny. Link działa tylko, gdy `is_shared = true` i token się zgadza; ustawiony sam znacznik `is_shared` niczego nie udostępnia.
 - Podgląd nie zawiera identyfikatora planu, tokenu ani identyfikatora autora. Plan zablokowanego lub niepotwierdzonego autora jest niedostępny.
 - Podgląd pokazuje bieżącą wersję planu. Kopia jest migawką: późniejsza edycja, wyłączenie udostępniania, usunięcie planu źródłowego lub konta autora jej nie zmienia. Kopia nie jest udostępniona.
+- Kopiowanie blokuje konta autora i odbiorcy w kolejności ID, wspólnej z innymi zapisami. Źródło i ważność linku są odczytywane ponownie po uzyskaniu blokad. Równoczesna edycja nie może zapisać kopii z pustymi dniami, a wzajemne kopiowanie nie odwraca kolejności blokowania.
 - `GET /api/plans` i `GET /api/plans/{id}` zwracają dodatkowo `shared`; szczegóły planu także `shareToken` (tylko właścicielowi). Edycja planu (`PUT`) zachowuje stan udostępniania i token.
 
 ## Baza i migracje
@@ -80,7 +83,11 @@ Odpowiedź `summary`: `from`, `to`, `zone`, `summary {sessions, sets, reps, volu
 - `workout_plans.share_token VARCHAR(43)` z ograniczeniem `UNIQUE`; istniejące plany pozostają prywatne.
 - `scheduled_workouts`: `user_id` (kaskada przy usunięciu konta), `plan_id` (`SET NULL` przy usunięciu planu), `day_index`, migawki nazw planu i dnia, `scheduled_date`, `note`, `completed_at`, `created_at`, indeks `(user_id, scheduled_date, id)`.
 
-Następna wolna wersja migracji to **V10**. Flyway wykonuje V9 przy starcie backendu; w Supabase nie uruchamiamy jej ręcznie.
+**V10** (`V10__workout_session_identity.sql`) dodaje `exercise_results.session_id UUID` i uzupełnia dotychczasowe dane, grupując je po użytkowniku, czasie, nazwie planu i dnia. Jeden istniejący UUID wyniku staje się identyfikatorem całej takiej grupy. Migracja zachowuje pozostałe dane, klucz główny i hypertabele.
+
+Historycznych osobnych zapisów o identycznych wszystkich tych polach nie da się już rozróżnić — stary model nie przechowywał ich tożsamości. Nowe zapisy zawsze dostają osobne UUID. Kolumna pozostaje nullable, aby poprzednia wersja backendu mogła zapisywać po wycofaniu wdrożenia; takie wpisy korzystają ze wspólnego deterministycznego identyfikatora zastępczego w obu odpowiedziach API.
+
+Następna wolna wersja migracji to **V11**. Flyway wykonuje V9 i V10 przy starcie backendu; w Supabase nie uruchamiamy ich ręcznie. V9 nie została zmieniona przez poprawki review.
 
 ## Testy
 
@@ -90,13 +97,19 @@ Następna wolna wersja migracji to **V10**. Flyway wykonuje V9 przy starcie back
 | `ScheduleApiIntegrationTests` | CRUD, agenda, wykonanie, limity, dopasowanie po pozycji dnia, usunięcie planu i konta, izolacja kont |
 | `StatsApiIntegrationTests` | Grupowanie tygodni w strefie czasowej, podsumowanie, rekordy z całej historii, ostatnie sesje, walidacja |
 | `PlanSharingApiIntegrationTests` | Udostępnianie, podgląd, kopia, niezależność kopii, unieważnienie linku, nieaktywny autor, sesja |
+| `PlanSharingConcurrencyIntegrationTests` | Kopiowanie podczas edycji, ponowna kontrola linku i aktywności kont po blokadzie, kolejność blokad przy wzajemnym kopiowaniu |
 | `Sprint4MigrationIntegrationTests` | Aktualizacja V8 → V9 na PostgreSQL z zachowaniem danych i kaskadami (pomijany na H2) |
+| `WorkoutSessionMigrationIntegrationTests` | Aktualizacja V8/V9 → V10, grupowanie istniejących serii, zachowanie danych i hypertabeli, zapis starszego runtime |
 | `frontend/tests/sprint4.test.mjs` | Walidacja formularzy kalkulatorów, siatka miesiąca, daty lokalne, linki do treningu, pomocnicze funkcje statystyk i linków |
+| `tests/smoke-sprint4-regressions-ui.mjs` | Dwa równoczesne logowania, usunięcie danych starej sesji i anulowanie żądań, zmiana dnia i edycja kalendarza w drugiej karcie, błędy zapisu i kolejne treningi |
 
 ```powershell
 cd backend; .\mvnw.cmd test
 cd ..\frontend; npm test; npm run lint; npm run build
 pwsh -NoProfile -File tests/test-sprint3-databases.ps1 -Database postgres
+pwsh -NoProfile -File tests/test-sprint3-databases.ps1 -Database timescale
 ```
 
-`tests/smoke-deployment.ps1` oczekuje teraz dziewięciu migracji (V1–V9).
+Test UI wymaga działającego lokalnego frontendu i Playwright dostępnego przez `NODE_PATH` lub lokalną instalację. Uruchom `node tests/smoke-sprint4-regressions-ui.mjs`; opcjonalnie ustaw `APP_URL` (domyślnie `http://localhost:5173`) i `UI_CHROME_PATH`. Wszystkie żądania API są w tym teście mockowane. Dashboard jest odtwarzany po zmianie JWT i anuluje żądania poprzedniej sesji.
+
+`tests/smoke-deployment.ps1` oczekuje dziesięciu migracji (V1–V10).

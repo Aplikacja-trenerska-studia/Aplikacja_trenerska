@@ -1,5 +1,15 @@
 # Wdrożenie: Vercel i Supabase
 
+## Kontrola produkcji — 5 grudnia 2026
+
+Backend produkcyjny śledzi `main` (`164e80f`), ma status Vercel `READY`, a `/api/health` zwraca `UP`. Odczytowe zapytania w panelu rzeczywistego Supabase potwierdziły PostgreSQL **17.12**, **V1–V8** w historii Flyway, zero nieudanych migracji i katalog **48 ćwiczeń**. Schemat `training_app` zawiera 13 tabel; żadna tabela aplikacji nie występuje w `public`. Role `anon` i `authenticated` nie mają `USAGE` do schematu, a `anon` nie ma uprawnień do tabel. **Data API jest wyłączone**, zgodnie z architekturą opartą na własnym backendzie. Kontrola nie wykazała niepoprawnych indeksów ani niezwalidowanych ograniczeń.
+
+To stan istniejącej produkcji. V9 (kalendarz i udostępnianie) oraz V10 (tożsamość sesji treningowych) należą do PR-a #1 i czekają na publikację. Nie wykonywano ich ręcznie w produkcji. Dla tej aplikacji miarodajna jest historia `training_app.flyway_schema_history`, również gdy strona główna panelu Supabase pokazuje „No migrations”.
+
+Kontrolę wykonano w istniejącej sesji panelu, bez eksportu haseł bazy i bez odczytywania danych kont. Szczegóły V9/V10, zgodności ze starszym runtime i testów: [SPRINT4.md](SPRINT4.md).
+
+**Preview wymaga osobnej konfiguracji.** Metadane Vercela wskazują, że hasła JDBC/Flyway, `APP_JWT_SECRET`, `APP_FRONTEND_URL` i `APP_MAIL_MODE` mają zakres tylko Production, a adresy i użytkownicy JDBC/Flyway obejmują jednocześnie Production i Preview. Sam status `READY` Preview potwierdza zbudowanie kontenera, nie uruchomienie aplikacji z bazą. Przed testami zdalnymi ustaw dla Preview odrębną bazę, osobne dane połączenia, sekret JWT i adres frontendu. Nie rozszerzaj po prostu sekretów produkcyjnych na Preview — jego migracje nie powinny zmieniać produkcyjnej bazy.
+
 ## Stan wdrożenia — 19 listopada 2026
 
 Wdrożenie działa publicznie. Zadanie **S3-11** należy do **Sprintu 3 (23–29 listopada)**; pierwsze wdrożenie wykonano z wyprzedzeniem **16 listopada 2026**, a progres, moduł trenera oraz panel administratora opublikowano **19 listopada**. Oba projekty Vercel śledzą produkcyjny branch `main`; najnowszy sprawdzony kod aplikacji to scalenie [`ecacd1d`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/ecacd1dd448c21d71e52f26c8ecf1037eeb1c730).
@@ -167,7 +177,7 @@ Weryfikację linków i usuwania wykonuj wyłącznie na własnym koncie testowym,
 
 ## Zmiany bazy w zespole
 
-1. Dodaj kolejny plik w `backend/src/main/resources/db/migration`, np. `V9__add_calendar.sql`. Uzgodnij numer z zespołem, aby dwa PR-y nie dodały różnych migracji V9. Zastosowanych migracji SQL i Java nie edytuj — poprawka dostaje nowy numer. V5–V7 obsługują progres i trenera, a V8 administratora i blokady kont. Flyway zapisuje wykonane wersje i ich sumy kontrolne. [Migracje wersjonowane](https://documentation.red-gate.com/fd/versioned-migrations-273973333.html).
+1. Dodaj kolejny plik w `backend/src/main/resources/db/migration`, np. `V11__add_plan_ratings.sql`. Uzgodnij numer z zespołem, aby dwa PR-y nie dodały różnych migracji o tej samej wersji. Zastosowanych migracji SQL i Java nie edytuj — poprawka dostaje nowy numer. V5–V7 obsługują progres i trenera, V8 administratora i blokady kont, V9 kalendarz i udostępnianie, a V10 identyfikatory sesji treningowych. Flyway zapisuje wykonane wersje i ich sumy kontrolne. [Migracje wersjonowane](https://documentation.red-gate.com/fd/versioned-migrations-273973333.html).
 2. W migracji dodaj `CREATE TABLE`, `ALTER TABLE` lub indeksy oraz odpowiednie zmiany encji i kodu. Nie wpisuj na sztywno schematu `public`: produkcyjny schemat `training_app` ustawia konfiguracja. Hibernate ma `ddl-auto=validate`, więc sam nie tworzy tabel.
 3. Sprawdź zmianę lokalnie w Dockerze i testach, również na bazie z istniejącymi danymi. Zmiana schematu i korzystający z niej kod powinny znaleźć się w tym samym PR.
 4. Po scaleniu do `main` Vercel wdraża backend. Przy jego starcie Flyway wykonuje brakujące migracje w Supabase, przez połączenie sesyjne na porcie `5432`. Nie trzeba ręcznie tworzyć tabel w panelu. Po wdrożeniu sprawdź logi Flyway i `/api/health`; błąd migracji zatrzymuje start aplikacji.
@@ -208,4 +218,4 @@ Test profilu produkcyjnego z katalogu głównego repozytorium (PowerShell 7 i ur
 pwsh -NoProfile -File tests/smoke-deployment.ps1
 ```
 
-Skrypt buduje backend i tworzy własne tymczasowe kontenery PostgreSQL oraz Mailpit. Sprawdza port wskazany przez hosting, schemat `training_app`, migracje V1–V8, katalog, CORS, brak konta developerskiego, wyłączenie Swaggera i przepływ konta/planu przez SMTP. Po zakończeniu usuwa własne kontenery, sieć i obraz. Nie korzysta z istniejącej bazy Compose ani ze zdalnych kont. Połączenia JDBC/SMTP w tym izolowanym teście są celowo lokalne i bez TLS; test nie potwierdza połączenia TLS z rzeczywistym Supabase lub dostawcą SMTP. Nową wersję sprawdzono tym skryptem 19.11.2026; testy progresu i trenera opisuje [SPRINT3.md](SPRINT3.md).
+Skrypt buduje backend i tworzy własne tymczasowe kontenery PostgreSQL oraz Mailpit. Sprawdza port wskazany przez hosting, schemat `training_app`, migracje V1–V10, katalog, CORS, brak konta developerskiego, wyłączenie Swaggera i przepływ konta/planu przez SMTP. Po zakończeniu usuwa własne kontenery, sieć i obraz. Nie korzysta z istniejącej bazy Compose ani ze zdalnych kont. Połączenia JDBC/SMTP w tym izolowanym teście są celowo lokalne i bez TLS; test nie potwierdza połączenia TLS z rzeczywistym Supabase lub dostawcą SMTP. Wersję z V8 sprawdzono tym skryptem 19.11.2026; testy progresu i trenera opisuje [SPRINT3.md](SPRINT3.md).
