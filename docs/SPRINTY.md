@@ -4,7 +4,7 @@
 
 > **Stan na 19.11.2026:** konta i plany ze Sprintu 2 oraz progres i trener (S3-01–S3-10) są technicznie gotowe i sprawdzone lokalnie. `feat/sprint-3` wypchnięto, scalono do `main` przez `f40d008` i wdrożono w obu projektach Vercela; wykonanie migracji Supabase do V7 potwierdzono 19.11. Publikację i pełny odbiór rozliczamy osobno w [checkliście poniżej](#publikacja-i-odbiór-s3). Terminu Sprintu 3 (**23–29.11**) nie zmieniamy. Pierwsze wdrożenie Vercel/Supabase (S3-11) wykonano wcześniej, 16.11. Szczegóły: [SPRINT3.md](SPRINT3.md), [DEPLOYMENT.md](DEPLOYMENT.md).
 
-> **Stan na 23.11.2026:** moduły Sprintu 4 (S4-01–S4-07) są zaimplementowane z wyprzedzeniem wraz z testami; testy backendu i build frontendu pozostają do uruchomienia w środowisku z zależnościami. Szczegóły: [postęp S4](#postęp-sprintu-4--implementacja-s4-01s4-07-23112026), [SPRINT4.md](SPRINT4.md).
+> **Stan na 5.12.2026:** S4-01–S4-07 są wykonane, przetestowane i opublikowane. PR #1 scalono do `main` przez `7091252`; oba projekty Vercela mają produkcyjne wdrożenia `READY`, a logi API potwierdzają migracje Supabase do V10. S4-08 (rzeczywisty telefon) oraz pełny odbiór na zalogowanym koncie produkcyjnym pozostają otwarte. Zakres kontroli: [publikacja i odbiór S4](#publikacja-i-odbiór-s4), [SPRINT4.md](SPRINT4.md).
 
 **Legenda:** ✅ / `[x]` — technicznie wykonane i sprawdzone w opisanym zakresie; 🟡 — częściowo; ☐ / `[ ]` — pozostaje do wykonania albo potwierdzenia. Status funkcji nie zastępuje zespołowego review ani całej Definition of Done; scalenie i wdrożenie są raportowane osobno.
 
@@ -324,28 +324,29 @@ Pierwsze wdrożenie wykonano przed planowanym terminem Sprintu 3. Opisany tu his
 
 | ID | Zadanie | Tor | Kto | Status na 5.12 |
 |---|---|---|---|---|
-| S4-01 | **Kalkulator 1RM** (wzór Epleya): endpoint + widok | BE-2 / FE-1 | | 🟡 API i widok sprawdzone lokalnie; publikacja po scaleniu PR-a #1 |
-| S4-02 | **Kalkulator kalorii i makro** (Mifflin-St Jeor): endpoint + widok | BE-2 / FE-1 | | 🟡 API i widok sprawdzone lokalnie; publikacja po scaleniu PR-a #1 |
-| S4-03 | **Kalendarz**: tabela `scheduled_workouts`, planowanie treningu na dany dzień, widok kalendarza | BE-1 / FE-2 | | 🟡 V9, CRUD i widok sprawdzone; poprawione nazwy i automatyczne wykonanie, także przy edycji w drugiej karcie |
-| S4-04 | **Przypomnienia** (wersja prosta: lista „dziś do zrobienia" na dashboardzie; opcjonalnie `@Scheduled` + e-mail) | BE-1 | | 🟡 `/api/schedule/agenda` i lista na dashboardzie; e-mail `@Scheduled` świadomie pominięty |
-| S4-05 | **Statystyki**: objętość tygodniowa, rekordy i widok; wspólne zapytania PostgreSQL | BE-2 / FE-2 | | 🟡 V10 rozdziela sesje o identycznym czasie; testy H2/PG/Timescale zaliczone |
-| S4-06 | **Udostępnianie planów** (link / `is_shared`, kopiowanie planu do swojego konta) | BE-2 / FE-1 | | 🟡 Podgląd, niezależna kopia i unieważnienie linku sprawdzone; testy współbieżności zaliczone |
-| S4-07 | Dashboard (strona główna po zalogowaniu: najbliższy trening, ostatnie wyniki) | FE-1 | | 🟡 Przypomnienia i statystyki sprawdzone; zmiana konta usuwa poprzednie dane i anuluje żądania |
-| S4-08 | Przegląd UI na telefonie, lista błędów do S5 | wszyscy | | ☐ wstępnie: widok 375 × 812 bez przewijania poziomego na makiecie API; rzeczywisty telefon do wykonania |
+| S4-01 | **Kalkulator 1RM** (wzór Epleya): endpoint + widok | BE-2 / FE-1 | | ✅ API i widok przetestowane; opublikowane z `main` 5.12 |
+| S4-02 | **Kalkulator kalorii i makro** (Mifflin-St Jeor): endpoint + widok | BE-2 / FE-1 | | ✅ API i widok przetestowane; opublikowane z `main` 5.12 |
+| S4-03 | **Kalendarz**: tabela `scheduled_workouts`, planowanie treningu na dany dzień, widok kalendarza | BE-1 / FE-2 | | ✅ CRUD, nazwy i wykonanie sprawdzone, także przy edycji w drugiej karcie; V9 i kod opublikowane |
+| S4-04 | **Przypomnienia** (wersja prosta: lista „dziś do zrobienia" na dashboardzie; opcjonalnie `@Scheduled` + e-mail) | BE-1 | | ✅ agenda i dashboard przetestowane i opublikowane; ukończone wpisy pomijane przed limitem; opcjonalny e-mail pominięty |
+| S4-05 | **Statystyki**: objętość tygodniowa, rekordy i widok; wspólne zapytania PostgreSQL | BE-2 / FE-2 | | ✅ testy H2/PG/Timescale zaliczone; kod opublikowany, V10 wykonana w Supabase; osobne sesje przy identycznym czasie |
+| S4-06 | **Udostępnianie planów** (link / `is_shared`, kopiowanie planu do swojego konta) | BE-2 / FE-1 | | ✅ podgląd, niezależna kopia, unieważnienie linku i współbieżność sprawdzone; opublikowane |
+| S4-07 | Dashboard (strona główna po zalogowaniu: najbliższy trening, ostatnie wyniki) | FE-1 | | ✅ przypomnienia, statystyki i izolacja danych po zmianie konta sprawdzone; opublikowane |
+| S4-08 | Przegląd UI na telefonie, lista błędów do S5 | wszyscy | | ☐ automatyczne kontrole UI zaliczone; test na rzeczywistym telefonie i lista uwag do S5 pozostają do wykonania |
 
 
 **Scenariusz:** wszystkie moduły widoczne w aplikacji.
 
 ### Postęp Sprintu 4 — implementacja S4-01–S4-07 (23.11.2026)
 
-Kod modułów P2 przygotowano z wyprzedzeniem 23.11.2026. Termin Sprintu 4 (**30.11–6.12**) nie zmienia się. Kontrakt API, zasady obliczeń i opis widoków: [SPRINT4.md](SPRINT4.md).
+Kod modułów P2 przygotowano z wyprzedzeniem 23.11.2026. Termin Sprintu 4 (**30.11–6.12**) nie zmienia się. Stan po review i publikacji z 5.12 opisuje [checklista odbioru S4](#publikacja-i-odbiór-s4). Kontrakt API, zasady obliczeń i opis widoków: [SPRINT4.md](SPRINT4.md).
 
 - [x] **Backend:** pakiety `calc`, `calendar`, `stats` oraz udostępnianie w `workout`; migracja **V9** (`share_token`, `scheduled_workouts`); obsługa brakujących parametrów zapytań (`400`).
 - [x] **Frontend:** `/kalkulatory`, `/kalendarz`, `/statystyki`, `/udostepnione/:token`, panel udostępniania w szczegółach planu, oznaczenie na liście planów, dashboard na `/`, nowe pozycje nawigacji i powrót po logowaniu do nowych tras. Formularz treningu uruchomiony z kalendarza oznacza wpis jako wykonany.
 - [x] **Testy napisane:** 4 klasy testów integracyjnych API (kalkulatory, kalendarz, statystyki, udostępnianie) i test aktualizacji V8 → V9 dla PostgreSQL; 9 testów frontendu w `frontend/tests/sprint4.test.mjs`.
 - [x] **Sprawdzone 23.11 w środowisku bez dostępu do Maven Central i npm:** 42 testy frontendu (33 dotychczasowe + 9 nowych) zaliczone; kontrola typów TypeScript całego `src` w trybie `strict` na deklaracjach zastępczych bibliotek; kompilacja nowego kodu Java i nowych testów względem zastępczych sygnatur Spring/JPA; widoki na makiecie API przy 375 × 812 i 1280 × 900 bez przewijania poziomego i błędów JavaScript.
 - [x] **Sprawdzone 5.12:** pełny backend na H2, PostgreSQL 17 i TimescaleDB; 42 testy frontendu, lint i build; regresje UI w Playwright oraz profil produkcyjny w Dockerze z prawdziwym API i migracjami V1–V10.
-- [ ] Odbiór UI z rzeczywistym backendem, review zespołowe, test na rzeczywistym telefonie (S4-08), scalenie do `main` i wdrożenie V9/V10 w Supabase.
+- [x] **Review i publikacja 5.12:** poprawki po review, scalenie PR-a #1 do `main`, produkcyjne wdrożenia obu projektów i migracje V9/V10 w Supabase potwierdzone. Testy z rzeczywistym API wykonano lokalnie; zakres kontroli online i pozostały odbiór są rozpisane osobno poniżej.
+- [ ] Test na rzeczywistym telefonie (S4-08), pełny zapis i odbiór funkcji na zalogowanym koncie produkcyjnym oraz pozostałe kryteria zespołowej Definition of Done.
 
 ### Poprawki po review PR-a #1 — 5.12.2026
 
@@ -357,8 +358,21 @@ Kod modułów P2 przygotowano z wyprzedzeniem 23.11.2026. Termin Sprintu 4 (**30
 - [x] Testy migracji przywracają schemat połączenia przed oddaniem go do wspólnej puli.
 - [x] Weryfikacja: **367 testów backendu na PostgreSQL 17** i **367 na TimescaleDB**, zero błędów; pełny zestaw H2 zaliczony. Sprawdzone aktualizacje V8/V9 → V10 z istniejącymi danymi i zachowaniem hypertabel. Frontend: **42/42**, lint, build i regresje UI zaliczone.
 - [x] Izolowany profil produkcyjny: własny port, prywatny schemat, V1–V10, CORS, SMTP, rejestracja i usunięcie konta, plany, tożsamość sesji, kalendarz i udostępnianie — zaliczone.
-- [x] Kontrola rzeczywistego Supabase: produkcja jest na **V1–V8**, bez nieudanych migracji; prywatny schemat i wyłączone Data API. Preview wymaga osobnej bazy i uzupełnienia zmiennych. Szczegóły: [DEPLOYMENT.md](DEPLOYMENT.md#kontrola-produkcji--5-grudnia-2026).
-- [ ] Publikacja poprawek PR-a, scalenie i kontrola V9/V10 po wdrożeniu.
+- [x] **Kontrola Supabase przed scaleniem, 5.12:** w tym momencie produkcja była na V1–V8, bez nieudanych migracji; potwierdzono prywatny schemat i wyłączone Data API. Późniejsze wykonanie V9/V10 potwierdzono przy wdrożeniu opisanym poniżej. Szczegóły: [DEPLOYMENT.md](DEPLOYMENT.md#kontrola-produkcji--5-grudnia-2026).
+- [x] Poprawki zapisano w `1121a7d`, wypchnięto i scalono przez PR #1; produkcja obu projektów korzysta z `main` (`7091252`).
+
+### Publikacja i odbiór S4
+
+- [x] **Push:** commit poprawek `1121a7d` opublikowano na GitHubie przed scaleniem PR-a #1.
+- [x] **Scalenie:** [PR #1](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/pull/1) scalono **5.12.2026 o 19:17:45 czasu polskiego** przez [`7091252`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/70912527539053fe3a15ca00bbe6d150826387f7).
+- [x] **Deploy:** produkcyjne wdrożenia z tego samego `main` (`7091252`) mają `READY`: frontend `dpl_D958HmTyZcvdvsczVwPK2eETyZjr`, API `dpl_8NZaZGG1NBcPXPbQ2hLMJQ9AxNgW`. Ustawienie `VITE_API_URL` dla Production i ponowne wdrożenie frontendu potwierdzono w konfiguracji i przez UI.
+- [x] **Migracje Supabase:** logi poprzedniego wdrożenia API z tym samym commitem `7091252` potwierdzają **V8 → V10** 5.12 o **19:19:01 czasu polskiego** (2 migracje, 0,141 s); kolejny start o **19:19:02** potwierdza wersję 10 i brak oczekujących migracji.
+- [x] **Kontrola produkcji:** API health `200 UP`, prywatne endpointy bez sesji `401`; preflight CORS z domeny frontendu `200`, obca domena `403`. `/kalendarz` i `/admin` kierują niezalogowanego do logowania. Błędne logowanie pokazuje komunikat backendu; brak błędów JavaScript i CORS w tym przepływie.
+- [x] **Porządki:** `MD-ZMIANY-S4` usunięto lokalnie i na GitHubie 5.12.
+- [ ] **S4-08:** wykonać test na rzeczywistym telefonie i zapisać ewentualne poprawki do S5.
+- [ ] **Pełny odbiór produkcyjny:** na zalogowanym koncie sprawdzić plan → termin w kalendarzu → zapis treningu → historię/statystyki oraz udostępnienie i odbiór kopii planu. Dotychczasowy test online potwierdza dostępność, ochronę tras i połączenie frontend–API; pełny zapis sprawdzono lokalnie.
+
+S4-01–S4-07 są technicznie wykonane i opublikowane. Powyższe otwarte punkty oraz zespołowa Definition of Done pozostają do domknięcia. Stan ustawienia pomijającego buildy Preview (`Only build production`) nie został potwierdzony; uruchamiane Preview wymagają własnej bazy i pełnej konfiguracji.
 
 ### Raport — Sprint 4
 
@@ -372,12 +386,14 @@ Kod modułów P2 przygotowano z wyprzedzeniem 23.11.2026. Termin Sprintu 4 (**30
 - [x] S4-05 — statystyki: objętość tygodniowa, rekordy, ostatnie treningi
 - [x] S4-06 — udostępnianie planów linkiem i kopiowanie do własnego konta
 - [x] S4-07 — dashboard po zalogowaniu
+- [x] Publikacja — PR #1 scalony do `main`, frontend i API READY, migracje Supabase do V10 potwierdzone 5.12
 - [ ] S4-08 — przegląd UI na telefonie
+- [ ] Pełny odbiór na zalogowanym koncie produkcyjnym
 ### Nie zrobione / przeniesione
 - Przypomnienia e-mail przez `@Scheduled` (opcjonalne; backend na Vercelu nie działa stale)
 ### Problemy i ryzyka
-- V9/V10 muszą przejść w Supabase przy pierwszym starcie po wdrożeniu
-- Zdalne Preview wymaga osobnej bazy i kompletu zmiennych; sam status READY kontenera nie potwierdza działania API
+- Rzeczywisty telefon i pełny przepływ z zapisem na produkcji wymagają odbioru
+- Stan pomijania buildów Preview pozostaje niepotwierdzony; uruchamiane Preview wymagają osobnej bazy i kompletu zmiennych
 ### Plan na następny tydzień (Sprint 5)
 - Algorytm oceny planów treningowych
 - Poprawki UI na urządzeniach mobilnych

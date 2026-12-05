@@ -2,6 +2,19 @@
 
 Sprint 4 (30.11–6.12) dodaje moduły P2: kalkulatory, kalendarz z przypomnieniami, statystyki, udostępnianie planów i dashboard. Status zadań i raport: [SPRINTY.md](SPRINTY.md#sprint-4-3011612--moduły-dodatkowe).
 
+## Publikacja — 5 grudnia 2026
+
+Zadania **S4-01–S4-07** z [PR-a #1](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/pull/1) scalono do `main` commitem [7091252](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/70912527539053fe3a15ca00bbe6d150826387f7) i opublikowano w produkcji. Frontend i backend Vercela mają status **READY** dla `main`:
+
+- frontend: [aplikacja-trenerska.vercel.app](https://aplikacja-trenerska.vercel.app), ostatni sprawdzony redeploy `dpl_D958HmTyZcvdvsczVwPK2eETyZjr`;
+- API: [aplikacja-trenerska-api.vercel.app](https://aplikacja-trenerska-api.vercel.app), ostatni sprawdzony redeploy `dpl_8NZaZGG1NBcPXPbQ2hLMJQ9AxNgW`.
+
+Frontend używa `VITE_API_URL=https://aplikacja-trenerska-api.vercel.app` jako zmiennej typu **Config** w **Production**. W Supabase Flyway wykonał **V8 → V10**: log z **5.12.2026, 19:19:01 czasu polskiego** potwierdza dwie migracje w **0,141 s**. Kolejny start rozpoznał wersję **10**, bez nowych migracji.
+
+Online sprawdzono routing publicznych stron i adres API w paczce frontendu, `/api/health` (`UP`), CORS dla frontendu i odrzucenie obcego originu (`403`), ochronę prywatnych endpointów (`401`) oraz przekierowanie niezalogowanego użytkownika z kalendarza i panelu administratora do logowania. Próba logowania fikcyjnymi, niepoprawnymi danymi zwróciła standardową odpowiedź API bez błędów JavaScript i CORS.
+
+Pełne operacje po zalogowaniu i zapisy na produkcji wymagają jeszcze odbioru na osobnym koncie testowym. Końcowy test na telefonie **S4-08 pozostaje otwarty**. Szczegóły konfiguracji środowisk: [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Korzystanie z aplikacji
 
 - **Strona główna po zalogowaniu** (`/`): dashboard z listą „Dziś do zrobienia”, zaległymi treningami z ostatnich 14 dni, najbliższym treningiem, podsumowaniem bieżącego tygodnia i trzema ostatnimi treningami.
@@ -87,7 +100,7 @@ Odpowiedź `summary`: `from`, `to`, `zone`, `summary {sessions, sets, reps, volu
 
 Historycznych osobnych zapisów o identycznych wszystkich tych polach nie da się już rozróżnić — stary model nie przechowywał ich tożsamości. Nowe zapisy zawsze dostają osobne UUID. Kolumna pozostaje nullable, aby poprzednia wersja backendu mogła zapisywać po wycofaniu wdrożenia; takie wpisy korzystają ze wspólnego deterministycznego identyfikatora zastępczego w obu odpowiedziach API.
 
-Następna wolna wersja migracji to **V11**. Flyway wykonuje V9 i V10 przy starcie backendu; w Supabase nie uruchamiamy ich ręcznie. V9 nie została zmieniona przez poprawki review.
+Następna wolna wersja migracji to **V11**. V9 i V10 wykonał Flyway przy starcie wdrożenia z 5.12.2026; w Supabase nie uruchamiamy migracji ręcznie. V9 nie została zmieniona przez poprawki review.
 
 ## Testy
 
@@ -102,6 +115,8 @@ Następna wolna wersja migracji to **V11**. Flyway wykonuje V9 i V10 przy starci
 | `WorkoutSessionMigrationIntegrationTests` | Aktualizacja V8/V9 → V10, grupowanie istniejących serii, zachowanie danych i hypertabeli, zapis starszego runtime |
 | `frontend/tests/sprint4.test.mjs` | Walidacja formularzy kalkulatorów, siatka miesiąca, daty lokalne, linki do treningu, pomocnicze funkcje statystyk i linków |
 | `tests/smoke-sprint4-regressions-ui.mjs` | Dwa równoczesne logowania, usunięcie danych starej sesji i anulowanie żądań, zmiana dnia i edycja kalendarza w drugiej karcie, błędy zapisu i kolejne treningi |
+
+Weryfikacja lokalna z 5.12.2026 zakończyła się **PASS**: testy backendu na H2, **367 testów na PostgreSQL 17** i **367 na TimescaleDB**, **42 testy frontendu**, lint i build frontendu, regresje UI oraz smoke profilu produkcyjnego. Te wyniki nie zastępują odbioru zapisów na koncie produkcyjnym ani końcowego testu na telefonie.
 
 ```powershell
 cd backend; .\mvnw.cmd test

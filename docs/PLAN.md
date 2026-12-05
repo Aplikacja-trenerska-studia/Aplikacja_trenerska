@@ -11,7 +11,9 @@
 
 > **Legenda:** sekcje oznaczone 📄 pochodzą wprost z formularza SMART. Sekcje oznaczone 💡 to propozycje techniczne (do uzgodnienia w zespole).
 
-> **Stan checklist: 19.11.2026.** Konta i plany ze Sprintu 2 oraz funkcje progresu i trenera ze Sprintu 3 są technicznie gotowe i sprawdzone lokalnie. `feat/sprint-3` wypchnięto i scalono do `main` przez commit `f40d008`; wdrożenia obu projektów Vercela oraz wykonanie migracji Supabase do V7 potwierdzono 19.11. Publikację i pełny odbiór funkcji rozliczamy osobno w [checkliście S3](SPRINTY.md#publikacja-i-odbiór-s3). Harmonogram **S3: 23–29.11** pozostaje bez zmian. Pierwsze wdrożenie Vercel/Supabase (**S3-11**) wykonano **16.11.2026**. `[x]` potwierdza opisany zakres techniczny; zespołowe review, test na rzeczywistym telefonie i pełny pozytywny przepływ online wymagają osobnego potwierdzenia. Szczegóły: [SPRINTY.md](SPRINTY.md), [SPRINT3.md](SPRINT3.md).
+> **Stan checklist: 5.12.2026.** S4-01–S4-07 są wykonane, przetestowane i opublikowane po review PR-a #1. Produkcyjne wdrożenia frontendu i API z `main` (`7091252`) mają `READY`; logi API potwierdzają migracje Supabase do V10. Test na rzeczywistym telefonie (S4-08), pełny odbiór na zalogowanym koncie produkcyjnym i pozostałe kryteria zespołowej Definition of Done są nadal otwarte. Zakres testów oraz osobne potwierdzenia push, scalenia i wdrożenia: [checklista S4](SPRINTY.md#publikacja-i-odbiór-s4).
+
+> **Historia — stan na 19.11.2026.** Konta i plany ze Sprintu 2 oraz funkcje progresu i trenera ze Sprintu 3 były technicznie gotowe i sprawdzone lokalnie. `feat/sprint-3` wypchnięto i scalono do `main` przez commit `f40d008`; wdrożenia obu projektów Vercela oraz wykonanie migracji Supabase do V7 potwierdzono 19.11. Publikację i pełny odbiór funkcji rozliczamy osobno w [checkliście S3](SPRINTY.md#publikacja-i-odbiór-s3). Harmonogram **S3: 23–29.11** pozostaje bez zmian. Pierwsze wdrożenie Vercel/Supabase (**S3-11**) wykonano **16.11.2026**. `[x]` potwierdza opisany zakres techniczny; pełny odbiór i zespołowa Definition of Done wymagają osobnego potwierdzenia. Szczegóły: [SPRINTY.md](SPRINTY.md), [SPRINT3.md](SPRINT3.md).
 
 ---
 
@@ -34,8 +36,8 @@ Dla zespołu to także nauka pełnego cyklu tworzenia aplikacji: backend + front
 |---|---|---|
 | Frontend | React + TypeScript + Vite, Tailwind CSS | ✅ ustalone |
 | Backend | Java + **Spring Boot** | ✅ ustalone |
-| Baza danych | **PostgreSQL**; lokalnie TimescaleDB, online Supabase PostgreSQL 17 | ✅ oba warianty sprawdzone lokalnie; wykonanie V5–V7 w produkcji potwierdzone logami Flyway 19.11 |
-| Wdrożenie | **Docker Compose** lokalnie; **Vercel + Supabase** online | ✅ S3 wdrożony 19.11 z `main` (`f40d008`), oba projekty READY; transport poczty `log`, bez wysyłki wiadomości |
+| Baza danych | **PostgreSQL**; lokalnie TimescaleDB, online Supabase PostgreSQL 17 | ✅ oba warianty i aktualizacje V8/V9 → V10 sprawdzone; wykonanie V9/V10 w produkcji potwierdzone logami Flyway 5.12 |
+| Wdrożenie | **Docker Compose** lokalnie; **Vercel + Supabase** online | ✅ S4 opublikowany 5.12 z `main` (`7091252`), oba projekty READY; transport poczty `log`, bez wysyłki wiadomości |
 
 ### Decyzja dotycząca frontendu
 
@@ -103,7 +105,8 @@ Priorytety (zgodnie z założeniem etapowej realizacji z formularza):
 - [x] Frontend i backend na Vercelu, baza Supabase w schemacie `training_app`, HTTPS i CORS (S3-11: pierwsze wdrożenie 16.11, publikacja funkcji S3 19.11)
 - [x] Migracje V1–V4 i 48 ćwiczeń w Supabase od 16.11; przeniesienie jedynego lokalnego konta z kopiami zapasowymi poza GitHubem
 - [x] Publikacja `feat/sprint-3` z commitem `10769cb` i scalenie `--no-ff` do `main` przez `f40d008`, wypchnięte na GitHuba 19.11
-- [x] Wdrożenia produkcyjne obu projektów Vercela READY dla `f40d008`; migracje V5–V7 wykonane w Supabase PostgreSQL 17.12, potwierdzone logami Flyway i prawidłowym startem backendu
+- [x] **Historycznie, 19.11:** wdrożenia produkcyjne obu projektów Vercela READY dla `f40d008`; migracje V5–V7 wykonane w Supabase PostgreSQL 17.12, potwierdzone logami Flyway i prawidłowym startem backendu
+- [x] **S4, 5.12:** poprawki `1121a7d` wypchnięte, PR #1 scalony do `main` przez `7091252`; frontend i API READY dla tego kodu, migracje V8 → V10 i kolejny start bez oczekujących migracji potwierdzone logami. Branch `MD-ZMIANY-S4` usunięty lokalnie i na GitHubie
 - [x] Automatyczne wdrożenia obu projektów z `main`; `feat/deployment` scalony i usunięty
 - [x] Backend obsługuje opcjonalny transport `APP_MAIL_MODE=log`, który zapisuje linki kont w prywatnych logach bez wysyłania wiadomości
 - [x] Sprawdzenia online: strony SPA, API `UP`, odczyt bazy, ochrona tras i CORS
@@ -168,21 +171,21 @@ Nowe funkcje M4 zaimplementowano i sprawdzono na `feat/sprint-3` 19.11.2026. Prz
 
 ### M5. Udostępnianie i ocena planów (P2)
 
-- [x] Udostępnianie planów linkiem: włączanie i wyłączanie przez właściciela, podgląd dla zalogowanych, niezależna kopia na własnym koncie (S4-06, V9)
+- [x] Udostępnianie planów linkiem: włączanie i wyłączanie przez właściciela, podgląd dla zalogowanych, niezależna kopia na własnym koncie; testy współbieżności zaliczone, kod opublikowany 5.12 (S4-06, V9)
 - [ ] **Algorytm oceny planów** — *do zdefiniowania w zespole* (np. pokrycie grup mięśniowych, objętość tygodniowa, balans push/pull)
 
 ### M6. Moduły dodatkowe (P2/P3)
 
 | Moduł | Opis | Priorytet |
 |---|---|---|
-| **Kalkulator kalorii/makro** | Mini-moduł w stylu Fitatu: średnie zapotrzebowanie kaloryczne (np. Mifflin-St Jeor), podział makroskładników | P2 — 🟡 zaimplementowany (S4-02) |
-| **Kalkulator 1RM** | Maksymalny ciężar dla ćwiczeń (np. wzór Epleya) | P2 — 🟡 zaimplementowany (S4-01) |
-| **Kalendarz i przypomnienia** | Planowanie treningów w kalendarzu, powiadomienia | P2 — 🟡 kalendarz i lista „dziś do zrobienia” (S4-03, S4-04); bez e-maili |
-| **Statystyki** | Podsumowania treningów, objętość, rekordy | P2 — 🟡 zaimplementowane (S4-05) |
+| **Kalkulator kalorii/makro** | Mini-moduł w stylu Fitatu: średnie zapotrzebowanie kaloryczne (np. Mifflin-St Jeor), podział makroskładników | P2 — ✅ przetestowany i opublikowany 5.12 (S4-02) |
+| **Kalkulator 1RM** | Maksymalny ciężar dla ćwiczeń (np. wzór Epleya) | P2 — ✅ przetestowany i opublikowany 5.12 (S4-01) |
+| **Kalendarz i przypomnienia** | Planowanie treningów w kalendarzu, powiadomienia | P2 — ✅ kalendarz i agenda przetestowane i opublikowane 5.12 (S4-03, S4-04); bez opcjonalnych e-maili |
+| **Statystyki** | Podsumowania treningów, objętość, rekordy | P2 — ✅ przetestowane i opublikowane 5.12; V10 rozdziela sesje (S4-05) |
 | **Social media** | Tablica, wiadomości, DM | P3 |
 | **Wydarzenia sportowe** | Lista wydarzeń, np. Silesia Maraton | P3 |
 
-Moduły S4 przygotowano 23.11.2026 wraz z testami i dashboardem po zalogowaniu (S4-07). Testy backendu, build frontendu, review i test na telefonie pozostają do wykonania. Kontrakt API i zasady obliczeń: [SPRINT4.md](SPRINT4.md).
+Moduły S4 przygotowano 23.11.2026 wraz z testami i dashboardem po zalogowaniu (S4-07). Po review i poprawkach opublikowano je 5.12. Zaliczone: **367 testów backendu na PostgreSQL 17**, **367 na TimescaleDB**, pełny zestaw H2, **42 testy frontendu**, lint, build i regresje UI. Sprawdzono aktualizacje V8/V9 → V10 z zachowaniem danych i hypertabel oraz izolowany profil produkcyjny z rzeczywistym API. Kontrola online potwierdza `200 UP`, prywatne API `401`, CORS `200` dla frontendu i `403` dla obcej domeny, przekierowanie chronionych tras oraz komunikat backendu po błędnym logowaniu bez błędów JS/CORS. Test na rzeczywistym telefonie i pełny zapis na zalogowanym koncie produkcyjnym pozostają do odbioru; nie zamyka to całej Definition of Done. Szczegóły: [SPRINT4.md](SPRINT4.md), [publikacja i odbiór S4](SPRINTY.md#publikacja-i-odbiór-s4).
 
 ---
 
@@ -206,7 +209,7 @@ plan_assignments (id, group_id, user_id, source_plan_id NULL, copied_plan_id NUL
                   assigned_by, plan_name, assigned_at)
 
 -- Szeregi czasowe; klucz główny obu tabel: (id UUID, time TIMESTAMPTZ)
-exercise_results (id, time, user_id, exercise_id, exercise_name, plan_name, day_name, set_no, reps, weight)
+exercise_results (id, time, session_id UUID NULL, user_id, exercise_id, exercise_name, plan_name, day_name, set_no, reps, weight)
 body_metrics     (id, time, user_id, weight_kg, chest_cm, waist_cm, hips_cm, arm_cm, thigh_cm)
 
 -- Kalendarz (V9)
@@ -215,6 +218,9 @@ scheduled_workouts (id, user_id → users, plan_id → workout_plans NULL, day_i
 
 -- V7 wywołuje create_hypertable tylko, gdy serwer udostępnia TimescaleDB.
 -- Supabase PostgreSQL 17 zachowuje zwykłe tabele z indeksami użytkownika i czasu.
+-- V10: jeden POST wyników dostaje wspólny session_id; osobne zapisy o tym samym czasie są rozdzielone.
+-- Historia: wspólny UUID dla user/time/plan/day; identycznych dawnych POST nie da się odtworzyć.
+-- Nullable session_id pozwala nadal zapisywać dane przez starszy runtime po rollbacku.
 ```
 
 ---
@@ -317,7 +323,7 @@ Postęp oceniamy za pomocą następujących wskaźników:
   - [x] utworzenie grupy przez trenera, akceptacja zaproszenia, przypisanie kopii planu, wykonanie treningu z kopii i odebranie dostępu po opuszczeniu grupy
 - [ ] Aplikacja **poprawnie wyświetla się i działa na komputerach i urządzeniach mobilnych** — nowe ekrany sprawdzono przy 1280 × 900 i 375 × 812 bez poziomego przewijania i błędów JavaScript; test na prawdziwym telefonie pozostaje do wykonania
 - [x] Obecna aplikacja **uruchamia się w kontenerach Docker** (backend, baza danych, frontend, Mailpit); migracje V1–V7 oraz pełny przepływ rejestracja → plan → wynik → współpraca z trenerem sprawdzone lokalnie
-- [x] Aplikacja z funkcjami S3 jest dostępna online na Vercelu z bazą Supabase i wdrożeniami produkcyjnymi z `main`; 19.11 potwierdzono READY dla obu projektów, migracje do V7, dostępność, odczyt bazy, CORS i ochronę tras. Pełny pozytywny przepływ online jest osobnym punktem odbioru
+- [x] Aplikacja z funkcjami S4 jest dostępna online na Vercelu z bazą Supabase i wdrożeniami produkcyjnymi z `main`; 5.12 potwierdzono READY obu projektów dla `7091252`, migracje do V10, dostępność, CORS, ochronę tras i połączenie frontend–API. Pełny przepływ z zapisem na zalogowanym koncie produkcyjnym jest osobnym punktem odbioru
 - [ ] **Cotygodniowe podsumowanie postępów** w zespole, z odniesieniem do listy zadań
 
 ---
@@ -349,7 +355,7 @@ Harmonogram jest zgodny z operacyjnym podziałem zadań w [SPRINTY.md](SPRINTY.m
 | Brak doświadczenia z frameworkiem frontendowym | Wysoki | Szybki wybór w T1, nauka na małych zadaniach, gotowa biblioteka UI |
 | Szeroki zakres funkcjonalny | Średni | Realizacja etapami: **1)** web + konta + plany trenera/użytkownika, **2)** kalendarz, kalkulatory, statystyki, udostępnianie, **3)** social, mini-Fitatu, wydarzenia |
 | Nowa technologia: TimescaleDB | Średni | Standardowy PostgreSQL + `create_hypertable` tylko dla tabel pomiarów |
-| Dwa warianty bazy pomiarów | Średni | Hypertabele TimescaleDB w Dockerze oraz zwykłe tabele na Supabase PostgreSQL 17. V7 rozpoznaje rozszerzenie; oba warianty i aktualizację V4 → V7 sprawdzono lokalnie, wykonanie migracji produkcyjnych potwierdzono logami Flyway 19.11. Kolejne zmiany wymagają sprawdzenia obu wariantów ([szczegóły](DEPLOYMENT.md#preview-i-kolejne-migracje)) |
+| Dwa warianty bazy pomiarów | Średni | Hypertabele TimescaleDB w Dockerze oraz zwykłe tabele na Supabase PostgreSQL 17. V7 rozpoznaje rozszerzenie; oba warianty i aktualizacje V8/V9 → V10 sprawdzono, zachowując dane i hypertabele. Migracje produkcyjne do V10 potwierdzono logami Flyway 5.12. Kolejne zmiany od V11 wymagają sprawdzenia obu wariantów ([szczegóły](DEPLOYMENT.md#preview-i-kolejne-migracje)) |
 | Dostęp trenera do danych podopiecznych | Wysoki | Wymagana akceptacja zaproszenia; opuszczenie grupy odbiera podgląd. Testy izolacji kont, grup i usuwania relacji są częścią S3 |
 | Konfiguracja Dockera | Średni | Docker Compose uruchomiony już w T1, nie na koniec |
 
@@ -397,8 +403,8 @@ Zadanie uznajemy za skończone, gdy:
 | M2 Plany treningowe | | ✅ model, katalog, API, listy, kreator, edycja i usuwanie gotowe; pełny przepływ UI sprawdzony w Dockerze |
 | M3 Progres | | ✅ technicznie gotowe i sprawdzone lokalnie 19.11; publikacja i odbiór w osobnej checkliście S3 |
 | M4 Moduł trenera | | ✅ technicznie gotowe i sprawdzone lokalnie: zaproszenia z akceptacją i niezależne kopie planów; publikacja i odbiór w osobnej checkliście S3 |
-| M5 Udostępnianie i ocena planów | | 🟡 udostępnianie i kopiowanie zaimplementowane (S4-06); algorytm oceny w S5 |
-| M6 Moduły dodatkowe | | 🟡 kalkulatory, kalendarz z przypomnieniami i statystyki zaimplementowane (S4); testy do uruchomienia, review i telefon |
+| M5 Udostępnianie i ocena planów | | 🟡 udostępnianie i kopiowanie przetestowane i opublikowane 5.12 (S4-06); algorytm oceny w S5 |
+| M6 Moduły dodatkowe | | ✅ kalkulatory, kalendarz z agendą, statystyki i dashboard przetestowane, po review i opublikowane 5.12 (S4-01–S4-07); odbiór na telefonie i zalogowanym koncie produkcyjnym osobno |
 | Frontend (UI/UX, mobile) | | 🟡 konta, plany oraz nowe ekrany treningu, progresu i trenera sprawdzone na desktopie i w mobilnym widoku przeglądarki; rzeczywisty telefon pozostaje do sprawdzenia |
 
 ---
