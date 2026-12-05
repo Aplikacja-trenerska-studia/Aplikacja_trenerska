@@ -2,13 +2,22 @@
 
 ## Kontrola produkcji — 5 grudnia 2026
 
-Backend produkcyjny śledzi `main` (`164e80f`), ma status Vercel `READY`, a `/api/health` zwraca `UP`. Odczytowe zapytania w panelu rzeczywistego Supabase potwierdziły PostgreSQL **17.12**, **V1–V8** w historii Flyway, zero nieudanych migracji i katalog **48 ćwiczeń**. Schemat `training_app` zawiera 13 tabel; żadna tabela aplikacji nie występuje w `public`. Role `anon` i `authenticated` nie mają `USAGE` do schematu, a `anon` nie ma uprawnień do tabel. **Data API jest wyłączone**, zgodnie z architekturą opartą na własnym backendzie. Kontrola nie wykazała niepoprawnych indeksów ani niezwalidowanych ograniczeń.
+[PR #1](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/pull/1) scalono do `main` 5.12.2026 o **19:17 czasu polskiego**, commitem [`7091252`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/70912527539053fe3a15ca00bbe6d150826387f7). Poprawki review opublikowano wcześniej w [`1121a7d`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/1121a7dbfb9c7841088b959e7e1cfdebcc77074f). Produkcja obejmuje S4-01–S4-07: kalkulatory, kalendarz, przypomnienia na dashboardzie, statystyki i udostępnianie planów. Branch `MD-ZMIANY-S4` usunięto lokalnie i na GitHubie po scaleniu.
 
-To stan istniejącej produkcji. V9 (kalendarz i udostępnianie) oraz V10 (tożsamość sesji treningowych) należą do PR-a #1 i czekają na publikację. Nie wykonywano ich ręcznie w produkcji. Dla tej aplikacji miarodajna jest historia `training_app.flyway_schema_history`, również gdy strona główna panelu Supabase pokazuje „No migrations”.
+Oba projekty Vercela śledzą produkcyjny branch `main` i mają **READY** dla `7091252`. Po ustawieniu `VITE_API_URL` jako **Config / Production** wykonano ponowne wdrożenie frontendu i sprawdzono komunikację z API.
 
-Kontrolę wykonano w istniejącej sesji panelu, bez eksportu haseł bazy i bez odczytywania danych kont. Szczegóły V9/V10, zgodności ze starszym runtime i testów: [SPRINT4.md](SPRINT4.md).
+| Projekt | Aktualne wdrożenie produkcyjne | Kod |
+|---|---|---|
+| `aplikacja-trenerska-frontend` | `dpl_D958HmTyZcvdvsczVwPK2eETyZjr` — READY | `7091252` |
+| `aplikacja-trenerska-api` | `dpl_8NZaZGG1NBcPXPbQ2hLMJQ9AxNgW` — READY | `7091252` |
 
-**Preview wymaga osobnej konfiguracji.** Metadane Vercela wskazują, że hasła JDBC/Flyway, `APP_JWT_SECRET`, `APP_FRONTEND_URL` i `APP_MAIL_MODE` mają zakres tylko Production, a adresy i użytkownicy JDBC/Flyway obejmują jednocześnie Production i Preview. Sam status `READY` Preview potwierdza zbudowanie kontenera, nie uruchomienie aplikacji z bazą. Przed testami zdalnymi ustaw dla Preview odrębną bazę, osobne dane połączenia, sekret JWT i adres frontendu. Nie rozszerzaj po prostu sekretów produkcyjnych na Preview — jego migracje nie powinny zmieniać produkcyjnej bazy.
+**Supabase jest na V10.** Logi Flyway pierwszego wdrożenia S4 (`dpl_FQYyYfHJbR1ns6uzWF53oWie7Qoh`, ten sam commit `7091252`) potwierdziły 5.12 o **19:19:01** aktualizację `training_app` z V8 do V10: wykonano **dwie migracje w 0,141 s**. Kolejny start rozpoznał wersję 10 bez nowych migracji. V9 dodała udostępnianie i kalendarz, a V10 identyfikatory sesji treningowych. Nie uruchamiano ich ręcznie w produkcji; następna wolna wersja to **V11**. Miarodajna jest historia `training_app.flyway_schema_history`, również gdy strona główna Supabase pokazuje „No migrations”.
+
+Sprawdzenia online po wdrożeniu i redeployu: frontend i nowe ścieżki SPA zwracają `200`, paczka zawiera moduły S4 oraz właściwy adres backendu, `/api/health` zwraca `UP`, chronione API bez JWT zwraca `401`, a kalendarz i panel administratora kierują anonimowego użytkownika do logowania. Formularz logowania otrzymuje prawidłowy komunikat API dla losowego nieistniejącego konta, bez błędów JavaScript i CORS. Preflight z originu frontendu przechodzi, a obcy origin jest odrzucany (`403`). Pełne operacje po zalogowaniu i test na rzeczywistym telefonie pozostają do odbioru.
+
+**Kontrola przed wdrożeniem S4:** przy produkcyjnym `164e80f` odczytowe zapytania w panelu Supabase potwierdziły PostgreSQL **17.12**, **V1–V8** bez nieudanych migracji i katalog **48 ćwiczeń**. Prywatny schemat `training_app` zawierał wówczas 13 tabel; żadna tabela aplikacji nie występowała w `public`. Role `anon` i `authenticated` nie miały `USAGE` do schematu, a `anon` nie miał uprawnień do tabel. Data API było wyłączone; nie znaleziono niepoprawnych indeksów ani niezwalidowanych ograniczeń. Kontrola nie wymagała eksportu haseł ani odczytywania danych kont.
+
+**Preview rozliczamy osobno.** Nie potwierdzono pełnego działania podglądów z osobną bazą. Do czasu ich przygotowania zalecane jest **Settings → Build and Deployment → Ignored Build Step → Only build production** w obu projektach. Działające Preview wymaga odrębnej bazy, danych połączenia, sekretu JWT i adresów frontendu/API; jego migracje nie powinny zmieniać produkcyjnej bazy. Sam status `READY` podglądu nie potwierdza połączenia z bazą. Szczegóły V9/V10 i testów: [SPRINT4.md](SPRINT4.md).
 
 ## Stan wdrożenia — 19 listopada 2026
 
@@ -20,7 +29,7 @@ Wdrożenie działa publicznie. Zadanie **S3-11** należy do **Sprintu 3 (23–29
 
 Sprawdzone wdrożenia kodu: API `dpl_FZ3j8aACrkDVQ6dJqVdHUXAS37RP`, frontend `dpl_ZhuuVuPRipQkPZcqjwQkTqnwzYrR`. Potwierdzenie migracji pochodzi z Runtime Logs backendu połączonego z Supabase PostgreSQL 17.12 i jego poprawnego startu z walidacją Hibernate; nie wykonywano dodatkowego SQL w panelu Supabase.
 
-| Część | Działające wdrożenie |
+| Część | Wdrożenie zweryfikowane 19.11.2026 |
 |---|---|
 | Frontend | [aplikacja-trenerska.vercel.app](https://aplikacja-trenerska.vercel.app), projekt `aplikacja-trenerska-frontend` |
 | Backend | [aplikacja-trenerska-api.vercel.app](https://aplikacja-trenerska-api.vercel.app), Java 21 / Container Runtime, region `dub1` |
@@ -148,7 +157,9 @@ W projekcie frontendowym ustaw dla **Production**:
 VITE_API_URL=https://<BACKEND>.vercel.app
 ```
 
-Podaj wyłącznie origin backendu: bez końcowego `/api`, ścieżki, parametrów i fragmentu. To publiczny adres API, a nie sekret. Na Vercel wymagane jest HTTPS. Build sprawdza ustawienie i zgłasza błąd, jeżeli jest niepoprawne lub go brakuje.
+Podaj wyłącznie origin backendu: bez końcowego `/api`, ścieżki, parametrów i fragmentu. Dla obecnej produkcji jest to `https://aplikacja-trenerska-api.vercel.app`. Wybierz **Type: Config**, **Environment: Production** i zachowaj prefiks `VITE_`: frontend odczytuje tę zmienną, a publiczny adres API trafia do paczki przeglądarkowej. Na Vercel wymagane jest HTTPS. Build sprawdza ustawienie i zgłasza błąd, jeżeli jest niepoprawne lub go brakuje.
+
+Zapisany wcześniej typ Secret ukrywa bieżącą wartość w edytorze; puste pole nie oznacza braku wartości w działającym wdrożeniu. Secret nie można zmienić w Config bezpośrednio: usuń tylko dotychczasowe `VITE_API_URL` i dodaj je ponownie z powyższym adresem jako Config / Production. Hasła bazy oraz `APP_JWT_SECRET` pozostają typu Secret. [Typy zmiennych i edycja](https://vercel.com/docs/environment-variables/sensitive-environment-variables#edit-environment-variables).
 
 Zmienne są zapisywane w paczce podczas budowania frontendu. Po zmianie `VITE_API_URL` wykonaj **Redeploy**. Nie wystarczy odświeżyć kartę przeglądarki. Sposób dostarczenia wiadomości konfiguruje wyłącznie backend.
 
@@ -158,20 +169,21 @@ Lokalne Vite i Docker zachowują dotychczasowe działanie: przy pustym `VITE_API
 
 ## 5. Sprawdź wdrożenie
 
-- [x] Oba projekty działają pod publicznymi adresami HTTPS i wdrażają `main`.
-- [x] Backend działa z profilem `prod`; `/api/health` zwraca `UP`. V5–V7 oraz późniejszą V8 wykonano 19.11; kolejne starty potwierdzają aktualny schemat bez ponawiania migracji. Profil produkcyjny nie tworzy konta developerskiego.
+- [x] PR #1 scalony; oba projekty mają produkcyjne READY dla `7091252`, publiczne adresy HTTPS i branch `main`.
+- [x] Backend działa z profilem `prod`; `/api/health` zwraca `UP`. Logi 5.12 potwierdzają wykonanie V9/V10 i kolejny start na wersji 10 bez ponawiania migracji. Profil produkcyjny nie tworzy konta developerskiego.
 - [x] Zapytanie logowania losowym nieistniejącym kontem zwraca `401` po odczycie bazy Supabase.
-- [x] Bez JWT endpointy profilu, ćwiczeń i planów zwracają `401`. Po aktualizacji 19.11 sprawdzono również wyniki, pomiary, grupy, zaproszenia, przypisania oraz endpointy administratora (`401`).
+- [x] Bez JWT chronione API zwraca `401`; 5.12 sprawdzono plany, agendę kalendarza i statystyki. Widoki `/kalendarz` i `/admin` kierują anonimowego użytkownika do logowania. Wcześniejsze sprawdzenia pozostałych endpointów opisuje historia S3.
 - [x] CORS dopuszcza adres frontendu, a żądanie z obcego originu odrzuca kodem `403`.
-- [x] Frontend zwraca `200` dla `/`, `/trening`, `/progres`, `/trener`, `/wspolpraca`, `/rejestracja`. Paczka zawiera moduły S3 i używa standardowych komunikatów kont.
-- [x] W bazie jest 48 ćwiczeń oraz przeniesione konto `USER`; kopie danych pozostają prywatne.
+- [x] Frontend zwraca `200` dla `/`, `/kalendarz`, `/statystyki` i `/kalkulatory`. Paczka zawiera moduły S4 i właściwy adres API; `VITE_API_URL` ma typ Config i zakres Production.
+- [x] Prywatny schemat `training_app` jest na V10. Katalog 48 ćwiczeń i uprawnienia schematu potwierdzono podczas kontroli przed wdrożeniem S4; kopie danych pozostają poza repozytorium.
+- [x] Po redeployu formularz logowania w przeglądarce obsługuje odpowiedź API dla nieistniejącego konta bez błędów JavaScript i CORS.
 - [ ] Na osobnym fikcyjnym koncie online: rejestracja zapisuje link w prywatnych logach, potwierdzenie aktywuje konto i można się zalogować.
 - [ ] Po zalogowaniu online: katalog pokazuje ćwiczenia i można utworzyć, odczytać, edytować oraz usunąć własny plan.
 - [ ] Online: reset hasła działa, a wcześniejsza sesja traci dostęp.
 - [ ] Online: usunięcie konta wymaga hasła i potwierdzenia przez jednorazowy link.
 - [ ] Podczas powyższych testów w przeglądarce nie występują błędy CORS ani próby połączenia z `localhost`.
 
-Sprawdzenia oznaczone jako wykonane dotyczą wdrożenia z 16 listopada 2026. Pełne scenariusze rejestracji, resetu hasła, usunięcia konta i CRUD planów sprawdzono lokalnie; nie wykonywano ich na przeniesionym koncie online. Weryfikacja lokalna obejmowała 157 testów backendu, 21 testów frontendu oraz build i lint frontendu. Pozycje online pozostają do ręcznego odbioru na osobnym fikcyjnym koncie.
+Powyższy stan uwzględnia wdrożenie S4 i kontrolę po redeployu z 5.12.2026; wcześniejsze wdrożenia pozostają opisane w sekcjach historycznych. Pełne scenariusze konta, planów i modułów S4 sprawdzono lokalnie w zakresie testów integracyjnych i smoke. Przed publikacją przeszło po **367 testów backendu na PostgreSQL 17 i TimescaleDB**, pełny zestaw H2, **42 testy frontendu**, lint, build i regresje UI. Izolowany profil produkcyjny przeszedł test migracji V1–V10 oraz przepływów konta, planu, sesji, kalendarza i udostępniania. Zaznaczenie kontroli infrastruktury nie zastępuje otwartych pozycji pełnego odbioru online na osobnym koncie.
 
 Weryfikację linków i usuwania wykonuj wyłącznie na własnym koncie testowym, po jednoznacznym przypisaniu linku do tego konta. Lokalne skrypty smoke są przeznaczone do lokalnego stacku i Mailpit; nie uruchamiaj ich przeciw produkcji.
 
