@@ -63,7 +63,6 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              minLength={8}
             />
           </div>
           <Link to="/forgot-password" className="self-end text-sm text-primary hover:underline">Nie pamiętasz hasła?</Link>
