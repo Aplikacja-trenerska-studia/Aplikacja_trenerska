@@ -9,7 +9,7 @@ Implementację przygotowano 19.11.2026 na `feat/sprint-3`, wypchnięto i scalono
 - **Panel trenera** (`/trener`): trener tworzy grupę, zaprasza aktywne konto użytkownika po e-mailu, przypisuje własny plan osobie lub całej zaakceptowanej grupie i odczytuje progres podopiecznych.
 - **Współpraca** (`/wspolpraca`): użytkownik przyjmuje lub odrzuca zaproszenie, widzi plany od trenera i może zakończyć współpracę. Zaproszenie pojawia się w aplikacji i nie wymaga dodatkowego e-maila.
 
-Rola `TRAINER` nadal jest nadawana przez operatora zgodnie z [ACCOUNTS.md](ACCOUNTS.md#role-user--trainer). Rejestracja nie pozwala samodzielnie uzyskać tej roli.
+Rolę `TRAINER` nadaje administrator w [panelu administratora](ADMIN.md) lub operator zgodnie z [ACCOUNTS.md](ACCOUNTS.md#role-user--trainer). Rejestracja nie pozwala samodzielnie uzyskać tej roli.
 
 ## Wyniki i pomiary — API
 
@@ -38,7 +38,7 @@ Przykładowy zapis treningu (identyfikatory pobierz z własnego planu):
 }
 ```
 
-Odpowiedź zawiera tablicę zapisanych serii: `id` (UUID), `time`, `exerciseId`, `exerciseName`, `setNo`, `reps`, `weight`, `planName`, `dayName`. Dzień musi należeć do własnego planu, a ćwiczenia do wybranego dnia. Można zapisać część planowanych serii. Para ćwiczenie/numer serii nie może powtarzać się w jednym żądaniu. Nieprawidłowa seria odrzuca cały zapis.
+Odpowiedź zawiera tablicę zapisanych serii: `id` (UUID), `sessionId` (wspólny UUID jednego zapisu treningu), `time`, `exerciseId`, `exerciseName`, `setNo`, `reps`, `weight`, `planName`, `dayName`. Osobne zapisy o tym samym czasie pozostają osobnymi sesjami. Dzień musi należeć do własnego planu, a ćwiczenia do wybranego dnia. Można zapisać część planowanych serii. Para ćwiczenie/numer serii nie może powtarzać się w jednym żądaniu. Nieprawidłowa seria odrzuca cały zapis. Pełny aktualny kontrakt wszystkich modułów: [API.md](API.md).
 
 Pomiary mają `time` i dowolne z pól `weightKg`, `chestCm`, `waistCm`, `hipsCm`, `armCm`, `thighCm`; odpowiedź dodaje UUID `id`. Niewypełnione pola mogą mieć `null`. Wymagany jest przynajmniej jeden pomiar.
 

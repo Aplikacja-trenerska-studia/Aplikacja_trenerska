@@ -117,6 +117,27 @@ class StatsApiIntegrationTests {
     }
 
     @Test
+    void highRepSetsPreserveActualRecordsAndVolumeWithoutInflatingEstimatedOneRepMax() throws Exception {
+        String owner = token("range@stats.example", UserRole.USER);
+        long ownerId = userId("range@stats.example");
+        Instant time = at(currentWeek, 8);
+        result(ownerId, benchId, benchName, time, 1, 20, "60");
+        result(ownerId, benchId, benchName, time, 2, 21, "100");
+        result(ownerId, benchId, benchName, time, 3, 1000, "200");
+        result(ownerId, pushUpId, pushUpName, time, 1, 21, "50");
+        mvc.perform(auth(get("/api/stats/summary").param("weeks", "1").param("zone", "Europe/Warsaw"), owner))
+                .andExpect(status().isOk()).andExpect(jsonPath("summary.sets").value(4))
+                .andExpect(jsonPath("summary.reps").value(1062)).andExpect(jsonPath("summary.volume").value(204350.0))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + benchId + ")].estimatedOneRepMax").value(contains(100.0)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + benchId + ")].maxWeight").value(contains(200.0)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + benchId + ")].maxWeightReps").value(contains(1000)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + benchId + ")].maxReps").value(contains(1000)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + benchId + ")].totalSets").value(contains(3)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + pushUpId + ")].estimatedOneRepMax").value(contains((Object) null)))
+                .andExpect(jsonPath("$.records[?(@.exerciseId == " + pushUpId + ")].maxWeight").value(contains(50.0)));
+    }
+
+    @Test
     void recentSessionsAreAggregatedNewestFirstWithLimit() throws Exception {
         String token = token("owner@stats.example", UserRole.USER);
         seed(userId("owner@stats.example"));

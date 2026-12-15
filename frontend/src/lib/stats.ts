@@ -28,6 +28,13 @@ export function formatVolume(value: number): string {
   return `${new Intl.NumberFormat('pl-PL', { maximumFractionDigits: value >= 1000 ? 0 : 1 }).format(value)} kg`
 }
 
+export function formatTonnage(value: number): string {
+  if (value < 1000) return formatVolume(value)
+  return `${new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(value / 1000)} t`
+}
+
+export const volumeExplanation = 'Suma ciężaru zewnętrznego × powtórzenia we wszystkich seriach. Więcej treningów lub serii również zwiększa tę wartość; ćwiczenia zapisane jako 0 kg nie dodają tonażu.'
+
 export function volumeChange(weeks: WeekStats[]): number | null {
   if (weeks.length < 2) return null
   const current = weeks[weeks.length - 1].volume, previous = weeks[weeks.length - 2].volume

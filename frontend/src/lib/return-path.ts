@@ -3,7 +3,7 @@ export function loginReturnPath(value: unknown) {
   const url = new URL(value, 'http://local.invalid')
   if (url.origin !== 'http://local.invalid') return '/profil'
   if (['/profil', '/cwiczenia', '/plany', '/plany/nowy', '/trening', '/progres', '/wspolpraca', '/trener', '/admin', '/kalendarz', '/statystyki', '/kalkulatory'].includes(url.pathname)
-    || /^\/plany\/\d+(?:\/edytuj)?$/.test(url.pathname) || /^\/udostepnione\/[A-Za-z0-9_-]{43}$/.test(url.pathname)) {
+    || /^\/plany\/\d+(?:\/(?:edytuj|ocena))?$/.test(url.pathname) || /^\/cwiczenia\/\d+$/.test(url.pathname) || /^\/udostepnione\/[A-Za-z0-9_-]{43}$/.test(url.pathname)) {
     return url.pathname + url.search
   }
   return '/profil'

@@ -29,6 +29,7 @@ import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.StatsResponse;
 import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.Summary;
 import com.studia.aplikacja_trenerska.stats.dto.StatsDtos.Week;
 import com.studia.aplikacja_trenerska.stats.repository.StatsRepository;
+import com.studia.aplikacja_trenerska.calc.service.CalculatorService;
 import com.studia.aplikacja_trenerska.progress.entity.ExerciseResult;
 import com.studia.aplikacja_trenerska.user.entity.User;
 import com.studia.aplikacja_trenerska.user.repository.UserRepository;
@@ -180,6 +181,9 @@ public class StatsService {
                 maxWeightReps = reps;
                 maxWeightAt = time;
             }
+            // High-repetition sets still contribute to records and volume, but
+            // must not dominate 1RM with an extrapolation outside the calculator range.
+            if (reps > CalculatorService.MAX_REPS) return;
             BigDecimal estimate = reps == 1 ? weight
                     : weight.multiply(THIRTY.add(BigDecimal.valueOf(reps))).divide(THIRTY, 2, RoundingMode.HALF_UP);
             if (oneRepMax == null || estimate.compareTo(oneRepMax) > 0) {

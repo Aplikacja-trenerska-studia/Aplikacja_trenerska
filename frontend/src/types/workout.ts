@@ -1,12 +1,22 @@
 export type MuscleGroup = 'CHEST' | 'BACK' | 'SHOULDERS' | 'BICEPS' | 'TRICEPS' | 'FOREARMS' | 'QUADRICEPS' | 'HAMSTRINGS' | 'GLUTES' | 'CALVES' | 'CORE' | 'FULL_BODY'
 export type ExerciseType = 'STRENGTH' | 'HOME'
 
+export type ExerciseGuide = {
+  key: string
+  movementPattern: string
+  compound: boolean
+  equipment: string[]
+  instructions: string[]
+  tips: string[]
+}
+
 export type Exercise = {
   id: number
   name: string
   muscleGroup: MuscleGroup
   type: ExerciseType
   description: string | null
+  guide?: ExerciseGuide | null
 }
 
 export type PlanSummary = {

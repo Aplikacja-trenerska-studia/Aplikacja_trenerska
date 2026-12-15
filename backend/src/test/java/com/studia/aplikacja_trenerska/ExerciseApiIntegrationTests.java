@@ -26,6 +26,9 @@ import com.studia.aplikacja_trenerska.auth.service.JwtService;
 import com.studia.aplikacja_trenerska.user.entity.User;
 import com.studia.aplikacja_trenerska.user.entity.UserRole;
 import com.studia.aplikacja_trenerska.user.repository.UserRepository;
+import com.studia.aplikacja_trenerska.workout.entity.ExerciseType;
+import com.studia.aplikacja_trenerska.workout.entity.MuscleGroup;
+import com.studia.aplikacja_trenerska.workout.service.ExerciseGuideCatalog;
 
 import jakarta.persistence.EntityManager;
 
@@ -40,6 +43,41 @@ class ExerciseApiIntegrationTests {
     @Autowired JdbcTemplate jdbc;
     @Autowired EntityManager entityManager;
     @MockitoBean JavaMailSender mailSender;
+    @Autowired ExerciseGuideCatalog guides;
+
+    @Test
+    void allCanonicalExercisesHaveAnExactGuideAndDetailsDoNotExposeVisualInternals() throws Exception {
+        String jwt = token(UserRole.USER);
+        assertThat(guides.all()).hasSize(48);
+        assertThat(guides.all().stream().map(definition -> definition.guide().key())).doesNotHaveDuplicates();
+        for (var row : jdbc.queryForList("select id, name, muscle_group, type from exercises")) {
+            long id = ((Number) row.get("id")).longValue();
+            var guide = guides.find((String) row.get("name"), ExerciseType.valueOf((String) row.get("type")),
+                    MuscleGroup.valueOf((String) row.get("muscle_group"))).orElseThrow();
+            mvc.perform(get("/api/exercises/{id}", id).header("Authorization", "Bearer " + jwt))
+                    .andExpect(status().isOk()).andExpect(jsonPath("id").value(id))
+                    .andExpect(jsonPath("guide.key").value(guide.key()))
+                    .andExpect(jsonPath("guide.movementPattern").value(guide.movementPattern().name()))
+                    .andExpect(jsonPath("guide.instructions", hasSize(3))).andExpect(jsonPath("guide.tips", hasSize(2)))
+                    .andExpect(jsonPath("guide.equipment").isArray()).andExpect(jsonPath("guide.visual").doesNotExist())
+                    .andExpect(jsonPath("createdBy").doesNotExist());
+        }
+    }
+
+    @Test
+    void detailsRequireSessionAndUnknownExercisesNeverGetAnApproximateGuide() throws Exception {
+        long id = jdbc.queryForObject("select min(id) from exercises", Long.class);
+        mvc.perform(get("/api/exercises/{id}", id)).andExpect(status().isUnauthorized());
+        String jwt = token(UserRole.USER);
+        mvc.perform(get("/api/exercises/{id}", Long.MAX_VALUE).header("Authorization", "Bearer " + jwt))
+                .andExpect(status().isNotFound()).andExpect(jsonPath("message").value("Nie znaleziono ćwiczenia"));
+        jdbc.update("insert into exercises (name, muscle_group, type) values ('Pompki klasyczne', 'CORE', 'HOME')");
+        long custom = jdbc.queryForObject("select id from exercises where name = 'Pompki klasyczne' and muscle_group = 'CORE'", Long.class);
+        mvc.perform(get("/api/exercises/{id}", custom).header("Authorization", "Bearer " + jwt))
+                .andExpect(status().isOk()).andExpect(jsonPath("guide").isEmpty());
+        assertThat(guides.find("pompki klasyczne", ExerciseType.HOME, MuscleGroup.CHEST)).isEmpty();
+        assertThat(guides.find("Pompki klasyczne", ExerciseType.STRENGTH, MuscleGroup.CHEST)).isEmpty();
+    }
 
     @Test
     void requiresValidActiveSession() throws Exception {

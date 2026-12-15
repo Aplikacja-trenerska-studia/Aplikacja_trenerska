@@ -1,0 +1,945 @@
+[
+  {
+    "key": "barbell-bench-press",
+    "name": "Wyciskanie sztangi na ławce poziomej",
+    "muscleGroup": "CHEST",
+    "type": "STRENGTH",
+    "movementPattern": "HORIZONTAL_PUSH",
+    "compound": true,
+    "equipment": [
+      "Ławka pozioma",
+      "Sztanga"
+    ],
+    "instructions": [
+      "Połóż się na ławce, oprzyj stopy na podłożu i chwyć sztangę nieco szerzej niż barki.",
+      "Opuść sztangę w kierunku klatki piersiowej, prowadząc łokcie pod ciężarem.",
+      "Wyciśnij sztangę w górę i powtórz ruch w kontrolowanym tempie."
+    ],
+    "tips": [
+      "Utrzymuj pośladki na ławce i stabilne podparcie stóp.",
+      "Ustaw asekurację przed rozpoczęciem serii."
+    ]
+  },
+  {
+    "key": "dumbbell-fly",
+    "name": "Rozpiętki z hantlami na ławce",
+    "muscleGroup": "CHEST",
+    "type": "STRENGTH",
+    "movementPattern": "HORIZONTAL_PUSH",
+    "compound": false,
+    "equipment": [
+      "Ławka pozioma",
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Połóż się na ławce i ustaw hantle nad klatką piersiową.",
+      "Rozłóż ramiona na boki z lekko ugiętymi łokciami.",
+      "Zbliż hantle nad klatką, zachowując podobny kąt ugięcia łokci."
+    ],
+    "tips": [
+      "Wybierz zakres ruchu, w którym kontrolujesz barki.",
+      "Nie zamieniaj rozpiętek w wyciskanie."
+    ]
+  },
+  {
+    "key": "classic-push-up",
+    "name": "Pompki klasyczne",
+    "muscleGroup": "CHEST",
+    "type": "HOME",
+    "movementPattern": "HORIZONTAL_PUSH",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ustaw dłonie nieco szerzej niż barki i oprzyj ciało na dłoniach oraz palcach stóp.",
+      "Ugnij łokcie, zbliżając klatkę piersiową do podłoża.",
+      "Odepchnij podłoże i wróć do podporu."
+    ],
+    "tips": [
+      "Utrzymuj tułów i biodra w jednej linii.",
+      "Prowadź łokcie ukośnie w tył zamiast szeroko na boki."
+    ]
+  },
+  {
+    "key": "wall-push-up",
+    "name": "Pompki przy ścianie",
+    "muscleGroup": "CHEST",
+    "type": "HOME",
+    "movementPattern": "HORIZONTAL_PUSH",
+    "compound": true,
+    "equipment": [
+      "Ściana"
+    ],
+    "instructions": [
+      "Stań przed ścianą i oprzyj dłonie na wysokości klatki piersiowej.",
+      "Ugnij łokcie i zbliż całe ciało do ściany.",
+      "Wyprostuj ramiona i wróć do ustawienia początkowego."
+    ],
+    "tips": [
+      "Utrzymuj stopy na podłożu i prostą linię tułowia.",
+      "Odległość od ściany dobierz do kontroli ruchu."
+    ]
+  },
+  {
+    "key": "barbell-row",
+    "name": "Wiosłowanie sztangą w opadzie",
+    "muscleGroup": "BACK",
+    "type": "STRENGTH",
+    "movementPattern": "HORIZONTAL_PULL",
+    "compound": true,
+    "equipment": [
+      "Sztanga"
+    ],
+    "instructions": [
+      "Cofnij biodra, lekko ugnij kolana i ustaw tułów w opadzie.",
+      "Przyciągnij sztangę w kierunku brzucha, prowadząc łokcie w tył.",
+      "Opuść sztangę do wyprostu ramion, zachowując pozycję tułowia."
+    ],
+    "tips": [
+      "Nie prostuj gwałtownie bioder przy każdym powtórzeniu.",
+      "Trzymaj ciężar blisko ciała."
+    ]
+  },
+  {
+    "key": "lat-pulldown",
+    "name": "Ściąganie drążka wyciągu górnego",
+    "muscleGroup": "BACK",
+    "type": "STRENGTH",
+    "movementPattern": "VERTICAL_PULL",
+    "compound": true,
+    "equipment": [
+      "Wyciąg górny",
+      "Siedzisko z blokadą ud"
+    ],
+    "instructions": [
+      "Usiądź przy wyciągu, zabezpiecz uda i chwyć drążek nachwytem.",
+      "Przyciągnij drążek przed sobą do górnej części klatki piersiowej.",
+      "Wróć do wyprostu ramion bez puszczania napięcia linki."
+    ],
+    "tips": [
+      "Prowadź drążek przed głową.",
+      "Unikaj bujania tułowiem i odchylania go daleko w tył."
+    ]
+  },
+  {
+    "key": "seated-band-row",
+    "name": "Wiosłowanie gumą w siadzie",
+    "muscleGroup": "BACK",
+    "type": "HOME",
+    "movementPattern": "HORIZONTAL_PULL",
+    "compound": true,
+    "equipment": [
+      "Długa guma oporowa"
+    ],
+    "instructions": [
+      "Usiądź, lekko ugnij kolana i oprzyj środek gumy o stopy.",
+      "Przyciągnij końce gumy do boków tułowia.",
+      "Wyprostuj ramiona i spokojnie wróć do początku ruchu."
+    ],
+    "tips": [
+      "Upewnij się, że guma stabilnie opiera się o stopy.",
+      "Nie zaokrąglaj pleców przy oddawaniu ruchu."
+    ]
+  },
+  {
+    "key": "overhand-pull-up",
+    "name": "Podciąganie nachwytem na drążku",
+    "muscleGroup": "BACK",
+    "type": "HOME",
+    "movementPattern": "VERTICAL_PULL",
+    "compound": true,
+    "equipment": [
+      "Stabilnie zamontowany drążek"
+    ],
+    "instructions": [
+      "Zawiśnij na drążku nachwytem i ustabilizuj tułów.",
+      "Przyciągnij ciało do drążka, kierując łokcie w dół.",
+      "Opuść ciało w kontrolowany sposób do pozycji początkowej."
+    ],
+    "tips": [
+      "Nie rozpędzaj ruchu zamachem nóg.",
+      "Użyj podestu do bezpiecznego wejścia i zejścia."
+    ]
+  },
+  {
+    "key": "dumbbell-overhead-press",
+    "name": "Wyciskanie hantli nad głowę",
+    "muscleGroup": "SHOULDERS",
+    "type": "STRENGTH",
+    "movementPattern": "VERTICAL_PUSH",
+    "compound": true,
+    "equipment": [
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Stań stabilnie i ustaw hantle na wysokości barków.",
+      "Wyciśnij hantle nad głowę, prostując łokcie.",
+      "Opuść hantle do barków i powtórz ruch."
+    ],
+    "tips": [
+      "Nie wyginaj nadmiernie dolnej części pleców.",
+      "Zachowuj kontrolę obu ciężarów."
+    ]
+  },
+  {
+    "key": "dumbbell-lateral-raise",
+    "name": "Unoszenie hantli bokiem",
+    "muscleGroup": "SHOULDERS",
+    "type": "STRENGTH",
+    "movementPattern": "SHOULDER_ISOLATION",
+    "compound": false,
+    "equipment": [
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Stań z hantlami przy bokach i lekko ugnij łokcie.",
+      "Unieś ramiona na boki do wysokości barków.",
+      "Powoli opuść hantle wzdłuż ciała."
+    ],
+    "tips": [
+      "Nie unoś barków w kierunku uszu.",
+      "Dobierz ciężar, który pozwala uniknąć zamachu."
+    ]
+  },
+  {
+    "key": "pike-push-up",
+    "name": "Pompki w pozycji pike",
+    "muscleGroup": "SHOULDERS",
+    "type": "HOME",
+    "movementPattern": "VERTICAL_PUSH",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ustaw dłonie i stopy na podłożu, unosząc biodra wysoko.",
+      "Ugnij łokcie i kieruj głowę w stronę podłoża przed dłońmi.",
+      "Odepchnij podłoże i wróć do uniesionych bioder."
+    ],
+    "tips": [
+      "Utrzymuj dłonie stabilnie oparte na podłożu.",
+      "Nie opieraj ciężaru ciała na głowie."
+    ]
+  },
+  {
+    "key": "bottle-lateral-raise",
+    "name": "Unoszenie ramion bokiem z butelkami",
+    "muscleGroup": "SHOULDERS",
+    "type": "HOME",
+    "movementPattern": "SHOULDER_ISOLATION",
+    "compound": false,
+    "equipment": [
+      "Dwie zamknięte butelki z wodą"
+    ],
+    "instructions": [
+      "Stań z butelkami przy bokach i lekko ugnij łokcie.",
+      "Unieś ramiona na boki do wysokości barków.",
+      "Opuść butelki w kontrolowanym tempie."
+    ],
+    "tips": [
+      "Użyj butelek o podobnej masie.",
+      "Zachowaj spokojny tułów bez kołysania."
+    ]
+  },
+  {
+    "key": "barbell-curl",
+    "name": "Uginanie ramion ze sztangą",
+    "muscleGroup": "BICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "ELBOW_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Sztanga"
+    ],
+    "instructions": [
+      "Stań i chwyć sztangę podchwytem, trzymając łokcie przy tułowiu.",
+      "Ugnij łokcie, zbliżając sztangę do barków.",
+      "Powoli opuść sztangę do pozycji początkowej."
+    ],
+    "tips": [
+      "Nie odchylaj tułowia, aby poderwać ciężar.",
+      "Utrzymuj stabilne ustawienie nadgarstków."
+    ]
+  },
+  {
+    "key": "hammer-curl",
+    "name": "Uginanie ramion z hantlami chwytem młotkowym",
+    "muscleGroup": "BICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "ELBOW_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Stań z hantlami przy bokach, kierując dłonie do siebie.",
+      "Ugnij łokcie bez obracania chwytu.",
+      "Opuść hantle i wróć do początku ruchu."
+    ],
+    "tips": [
+      "Utrzymuj ramiona przy tułowiu.",
+      "Nie rozpędzaj ciężaru ruchem bioder."
+    ]
+  },
+  {
+    "key": "band-curl",
+    "name": "Uginanie ramion z gumą",
+    "muscleGroup": "BICEPS",
+    "type": "HOME",
+    "movementPattern": "ELBOW_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Długa guma oporowa"
+    ],
+    "instructions": [
+      "Stań na środku gumy i chwyć oba końce.",
+      "Ugnij łokcie, zbliżając dłonie do barków.",
+      "Wyprostuj ramiona, kontrolując naciąg gumy."
+    ],
+    "tips": [
+      "Sprawdź gumę i jej podparcie przed ćwiczeniem.",
+      "Utrzymuj łokcie blisko tułowia."
+    ]
+  },
+  {
+    "key": "bottle-curl",
+    "name": "Uginanie ramion z butelkami",
+    "muscleGroup": "BICEPS",
+    "type": "HOME",
+    "movementPattern": "ELBOW_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Dwie zamknięte butelki z wodą"
+    ],
+    "instructions": [
+      "Stań z butelkami w dłoniach i ramionami przy tułowiu.",
+      "Ugnij łokcie i zbliż butelki do barków.",
+      "Powoli opuść butelki do wyprostu ramion."
+    ],
+    "tips": [
+      "Wybierz butelki o podobnej masie.",
+      "Utrzymuj stabilny tułów."
+    ]
+  },
+  {
+    "key": "cable-triceps-pushdown",
+    "name": "Prostowanie ramion na wyciągu górnym",
+    "muscleGroup": "TRICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "ELBOW_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Wyciąg górny z uchwytem"
+    ],
+    "instructions": [
+      "Stań przed wyciągiem i trzymaj łokcie przy bokach.",
+      "Wyprostuj łokcie, kierując uchwyt w dół.",
+      "Wróć do ugięcia łokci bez unoszenia ramion."
+    ],
+    "tips": [
+      "Ruch wykonuj w łokciach, utrzymując ramiona przy tułowiu.",
+      "Nie dociskaj uchwytu całym ciężarem ciała."
+    ]
+  },
+  {
+    "key": "overhead-dumbbell-extension",
+    "name": "Wyciskanie francuskie hantla oburącz",
+    "muscleGroup": "TRICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "ELBOW_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Jeden hantel"
+    ],
+    "instructions": [
+      "Chwyć hantel oburącz i ustaw go nad głową.",
+      "Ugnij łokcie, opuszczając hantel za głowę.",
+      "Wyprostuj łokcie i wróć do pozycji początkowej."
+    ],
+    "tips": [
+      "Zachowaj stabilny tułów i spokojne barki.",
+      "Dobierz ciężar do bezpiecznego chwytu oburącz."
+    ]
+  },
+  {
+    "key": "close-grip-push-up",
+    "name": "Pompki z wąskim ustawieniem dłoni",
+    "muscleGroup": "TRICEPS",
+    "type": "HOME",
+    "movementPattern": "HORIZONTAL_PUSH",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ustaw dłonie węziej niż w klasycznej pompce i oprzyj się na palcach stóp.",
+      "Ugnij łokcie, prowadząc je blisko tułowia.",
+      "Odepchnij podłoże i wróć do podporu."
+    ],
+    "tips": [
+      "Utrzymuj biodra w linii tułowia.",
+      "Dopasuj szerokość dłoni do wygodnej pracy nadgarstków."
+    ]
+  },
+  {
+    "key": "overhead-band-extension",
+    "name": "Prostowanie ramienia z gumą nad głową",
+    "muscleGroup": "TRICEPS",
+    "type": "HOME",
+    "movementPattern": "ELBOW_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Guma oporowa"
+    ],
+    "instructions": [
+      "Przytrzymaj jeden koniec gumy za plecami, a drugi chwyć nad głową.",
+      "Wyprostuj górny łokieć, napinając gumę.",
+      "Powoli wróć do ugięcia i wykonaj serię na drugą stronę."
+    ],
+    "tips": [
+      "Utrzymuj górne ramię możliwie stabilnie.",
+      "Nie puszczaj napiętej gumy."
+    ]
+  },
+  {
+    "key": "underhand-wrist-curl",
+    "name": "Uginanie nadgarstków z hantlami podchwytem",
+    "muscleGroup": "FOREARMS",
+    "type": "STRENGTH",
+    "movementPattern": "WRIST_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Hantle",
+      "Podparcie przedramion"
+    ],
+    "instructions": [
+      "Oprzyj przedramiona, ustawiając dłonie podchwytem poza krawędzią podparcia.",
+      "Unieś dłonie przez ugięcie nadgarstków.",
+      "Opuść hantle w kontrolowanym zakresie ruchu."
+    ],
+    "tips": [
+      "Pozostaw przedramiona oparte przez całą serię.",
+      "Wybierz mały ciężar pozwalający kontrolować nadgarstek."
+    ]
+  },
+  {
+    "key": "overhand-wrist-extension",
+    "name": "Prostowanie nadgarstków z hantlami nachwytem",
+    "muscleGroup": "FOREARMS",
+    "type": "STRENGTH",
+    "movementPattern": "WRIST_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Hantle",
+      "Podparcie przedramion"
+    ],
+    "instructions": [
+      "Oprzyj przedramiona z dłońmi skierowanymi w dół.",
+      "Unieś hantle przez wyprost nadgarstków.",
+      "Opuść dłonie, nie odrywając przedramion."
+    ],
+    "tips": [
+      "Ruch ma być niewielki i kontrolowany.",
+      "Nie zastępuj pracy nadgarstka ruchem łokcia."
+    ]
+  },
+  {
+    "key": "towel-twist",
+    "name": "Skręcanie ręcznika w dłoniach",
+    "muscleGroup": "FOREARMS",
+    "type": "HOME",
+    "movementPattern": "GRIP",
+    "compound": false,
+    "equipment": [
+      "Zwinięty ręcznik"
+    ],
+    "instructions": [
+      "Chwyć zwinięty ręcznik obiema dłońmi przed tułowiem.",
+      "Skręć dłonie w przeciwne strony, jak przy wyżymaniu ręcznika.",
+      "Zwolnij skręt i zmień kierunek ruchu."
+    ],
+    "tips": [
+      "Utrzymuj spokojne barki.",
+      "Wykonuj ruch w wygodnym zakresie nadgarstków."
+    ]
+  },
+  {
+    "key": "bottle-wrist-extension",
+    "name": "Prostowanie nadgarstka z butelką",
+    "muscleGroup": "FOREARMS",
+    "type": "HOME",
+    "movementPattern": "WRIST_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Zamknięta butelka z wodą"
+    ],
+    "instructions": [
+      "Usiądź i oprzyj przedramię na udzie z dłonią skierowaną w dół.",
+      "Unieś butelkę przez wyprost nadgarstka.",
+      "Opuść butelkę i wykonaj serię na drugą stronę."
+    ],
+    "tips": [
+      "Nie odrywaj przedramienia od uda.",
+      "Upewnij się, że butelka jest zamknięta i łatwa do chwycenia."
+    ]
+  },
+  {
+    "key": "barbell-back-squat",
+    "name": "Przysiad ze sztangą na plecach",
+    "muscleGroup": "QUADRICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "KNEE_DOMINANT",
+    "compound": true,
+    "equipment": [
+      "Sztanga",
+      "Stojak z asekuracją"
+    ],
+    "instructions": [
+      "Ustaw sztangę na górnej części pleców i stań stabilnie.",
+      "Ugnij biodra oraz kolana, schodząc do przysiadu.",
+      "Odepchnij podłoże i wróć do stania."
+    ],
+    "tips": [
+      "Utrzymuj całą stopę na podłożu.",
+      "Ustaw belki asekuracyjne przed rozpoczęciem ćwiczenia."
+    ]
+  },
+  {
+    "key": "machine-leg-extension",
+    "name": "Prostowanie nóg na maszynie",
+    "muscleGroup": "QUADRICEPS",
+    "type": "STRENGTH",
+    "movementPattern": "KNEE_DOMINANT",
+    "compound": false,
+    "equipment": [
+      "Maszyna do prostowania nóg"
+    ],
+    "instructions": [
+      "Ustaw siedzisko i wałek nad kostkami zgodnie z budową maszyny.",
+      "Wyprostuj kolana, unosząc wałek podudziami.",
+      "Powoli wróć do ugięcia kolan."
+    ],
+    "tips": [
+      "Utrzymuj biodra na siedzisku.",
+      "Dopasuj oś obrotu maszyny do ustawienia kolan."
+    ]
+  },
+  {
+    "key": "bodyweight-squat",
+    "name": "Przysiad z masą ciała",
+    "muscleGroup": "QUADRICEPS",
+    "type": "HOME",
+    "movementPattern": "KNEE_DOMINANT",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Stań stabilnie, ustawiając stopy w wygodnym rozstawie.",
+      "Ugnij biodra i kolana, obniżając tułów.",
+      "Wyprostuj nogi i wróć do stania."
+    ],
+    "tips": [
+      "Kieruj kolana zgodnie z ustawieniem stóp.",
+      "Dobierz głębokość do kontroli ruchu."
+    ]
+  },
+  {
+    "key": "reverse-lunge",
+    "name": "Zakroki z masą ciała",
+    "muscleGroup": "QUADRICEPS",
+    "type": "HOME",
+    "movementPattern": "KNEE_DOMINANT",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Stań prosto i wykonaj krok jedną nogą w tył.",
+      "Ugnij oba kolana, obniżając tułów.",
+      "Wróć do stania i powtórz na drugą stronę."
+    ],
+    "tips": [
+      "Utrzymuj stabilną przednią stopę.",
+      "Zachowaj odstęp między stopami ułatwiający równowagę."
+    ]
+  },
+  {
+    "key": "dumbbell-romanian-deadlift",
+    "name": "Martwy ciąg rumuński z hantlami",
+    "muscleGroup": "HAMSTRINGS",
+    "type": "STRENGTH",
+    "movementPattern": "HIP_HINGE",
+    "compound": true,
+    "equipment": [
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Stań z hantlami przed udami i lekko ugnij kolana.",
+      "Cofnij biodra, pochylając tułów i prowadząc hantle blisko nóg.",
+      "Wyprostuj biodra i wróć do stania."
+    ],
+    "tips": [
+      "Utrzymuj podobne ugięcie kolan w trakcie ruchu.",
+      "Nie szukaj większego zakresu kosztem zaokrąglania pleców."
+    ]
+  },
+  {
+    "key": "lying-machine-leg-curl",
+    "name": "Uginanie nóg na maszynie leżąc",
+    "muscleGroup": "HAMSTRINGS",
+    "type": "STRENGTH",
+    "movementPattern": "KNEE_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Maszyna do uginania nóg leżąc"
+    ],
+    "instructions": [
+      "Połóż się przodem na maszynie i ustaw wałek nad piętami.",
+      "Ugnij kolana, przyciągając wałek w stronę pośladków.",
+      "Powoli opuść wałek do pozycji początkowej."
+    ],
+    "tips": [
+      "Utrzymuj biodra na podparciu.",
+      "Dopasuj ustawienie maszyny do długości nóg."
+    ]
+  },
+  {
+    "key": "bodyweight-good-morning",
+    "name": "Skłony good morning bez obciążenia",
+    "muscleGroup": "HAMSTRINGS",
+    "type": "HOME",
+    "movementPattern": "HIP_HINGE",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Stań stabilnie, lekko ugnij kolana i skrzyżuj ręce na klatce.",
+      "Cofnij biodra i pochyl tułów bez pogłębiania przysiadu.",
+      "Wyprostuj biodra i wróć do pionu."
+    ],
+    "tips": [
+      "Utrzymuj plecy w stabilnej pozycji.",
+      "Ruch rozpoczynaj cofnięciem bioder."
+    ]
+  },
+  {
+    "key": "sliding-leg-curl",
+    "name": "Uginanie nóg ze ślizgiem pięt",
+    "muscleGroup": "HAMSTRINGS",
+    "type": "HOME",
+    "movementPattern": "KNEE_FLEXION",
+    "compound": true,
+    "equipment": [
+      "Dwa ręczniki pod pięty",
+      "Gładkie podłoże"
+    ],
+    "instructions": [
+      "Połóż się na plecach, oprzyj pięty na ręcznikach i unieś biodra.",
+      "Przesuń pięty w kierunku pośladków, uginając kolana.",
+      "Kontrolując biodra, odsuń pięty do początku ruchu."
+    ],
+    "tips": [
+      "Sprawdź możliwość ślizgu przed rozpoczęciem.",
+      "Skróć ruch, jeśli tracisz ustawienie bioder."
+    ]
+  },
+  {
+    "key": "barbell-hip-thrust",
+    "name": "Hip thrust ze sztangą",
+    "muscleGroup": "GLUTES",
+    "type": "STRENGTH",
+    "movementPattern": "HIP_EXTENSION",
+    "compound": true,
+    "equipment": [
+      "Ławka",
+      "Sztanga z osłoną na biodra"
+    ],
+    "instructions": [
+      "Oprzyj górną część pleców o ławkę, a sztangę ustaw na biodrach.",
+      "Unieś biodra do ustawienia tułowia i ud w jednej linii.",
+      "Opuść biodra w kontrolowanym tempie."
+    ],
+    "tips": [
+      "Utrzymuj stopy stabilnie na podłożu.",
+      "Nie kończ ruchu przeprostem dolnej części pleców."
+    ]
+  },
+  {
+    "key": "cable-hip-extension",
+    "name": "Prostowanie biodra na wyciągu dolnym",
+    "muscleGroup": "GLUTES",
+    "type": "STRENGTH",
+    "movementPattern": "HIP_EXTENSION",
+    "compound": false,
+    "equipment": [
+      "Wyciąg dolny",
+      "Mankiet na kostkę"
+    ],
+    "instructions": [
+      "Załóż mankiet na kostkę i stań przodem do wyciągu.",
+      "Poprowadź nogę w tył, utrzymując stabilną miednicę.",
+      "Wróć do początku ruchu i zmień stronę po serii."
+    ],
+    "tips": [
+      "Nie obracaj tułowia za nogą.",
+      "Dobierz zakres bez wyginania pleców."
+    ]
+  },
+  {
+    "key": "glute-bridge",
+    "name": "Most biodrowy",
+    "muscleGroup": "GLUTES",
+    "type": "HOME",
+    "movementPattern": "HIP_EXTENSION",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Połóż się na plecach i oprzyj stopy na podłożu przy ugiętych kolanach.",
+      "Unieś biodra do linii tułowia i ud.",
+      "Powoli opuść biodra na podłoże."
+    ],
+    "tips": [
+      "Utrzymuj kolana w linii stóp.",
+      "Zakończ ruch pracą bioder bez przeprostu pleców."
+    ]
+  },
+  {
+    "key": "quadruped-hip-extension",
+    "name": "Prostowanie biodra w klęku podpartym",
+    "muscleGroup": "GLUTES",
+    "type": "HOME",
+    "movementPattern": "HIP_EXTENSION",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ustaw dłonie pod barkami, a kolana pod biodrami.",
+      "Unieś jedną nogę w tył, zachowując ugięte kolano.",
+      "Opuść nogę i po serii wykonaj ruch na drugą stronę."
+    ],
+    "tips": [
+      "Utrzymuj nieruchomy tułów i miednicę.",
+      "Nie unoś nogi kosztem wyginania pleców."
+    ]
+  },
+  {
+    "key": "standing-machine-calf-raise",
+    "name": "Wspięcia na palce na maszynie stojąc",
+    "muscleGroup": "CALVES",
+    "type": "STRENGTH",
+    "movementPattern": "CALF_RAISE",
+    "compound": false,
+    "equipment": [
+      "Maszyna do wspięć stojąc"
+    ],
+    "instructions": [
+      "Ustaw barki pod poduszkami maszyny, a przodostopie na platformie.",
+      "Unieś pięty i przejdź na palce.",
+      "Powoli opuść pięty w kontrolowanym zakresie."
+    ],
+    "tips": [
+      "Utrzymuj stabilne kolana bez ich blokowania.",
+      "Nie odbijaj ciężaru w dolnej pozycji."
+    ]
+  },
+  {
+    "key": "seated-machine-calf-raise",
+    "name": "Wspięcia na palce na maszynie siedząc",
+    "muscleGroup": "CALVES",
+    "type": "STRENGTH",
+    "movementPattern": "CALF_RAISE",
+    "compound": false,
+    "equipment": [
+      "Maszyna do wspięć siedząc"
+    ],
+    "instructions": [
+      "Usiądź, ustaw obciążenie nad kolanami, a przodostopie na platformie.",
+      "Unieś pięty, wspinając się na palce.",
+      "Powoli opuść pięty i powtórz ruch."
+    ],
+    "tips": [
+      "Nie przesuwaj stóp w trakcie serii.",
+      "Kontroluj ruch także podczas opuszczania."
+    ]
+  },
+  {
+    "key": "bodyweight-calf-raise",
+    "name": "Wspięcia na palce z masą ciała",
+    "muscleGroup": "CALVES",
+    "type": "HOME",
+    "movementPattern": "CALF_RAISE",
+    "compound": false,
+    "equipment": [],
+    "instructions": [
+      "Stań stabilnie i oprzyj ciężar na obu stopach.",
+      "Unieś pięty, przechodząc na palce.",
+      "Powoli opuść pięty na podłoże."
+    ],
+    "tips": [
+      "Unoś obie pięty równomiernie.",
+      "W razie potrzeby wykorzystaj lekkie podparcie dłoni."
+    ]
+  },
+  {
+    "key": "single-leg-calf-raise",
+    "name": "Wspięcia na palce jednonóż",
+    "muscleGroup": "CALVES",
+    "type": "HOME",
+    "movementPattern": "CALF_RAISE",
+    "compound": false,
+    "equipment": [
+      "Ściana jako opcjonalne podparcie"
+    ],
+    "instructions": [
+      "Stań na jednej nodze i lekko oprzyj dłoń o ścianę.",
+      "Unieś piętę nogi podporowej.",
+      "Opuść piętę i po serii zmień nogę."
+    ],
+    "tips": [
+      "Podparcie dłoni wykorzystaj do równowagi.",
+      "Utrzymuj ciężar nad stopą podporową."
+    ]
+  },
+  {
+    "key": "cable-crunch",
+    "name": "Spięcia brzucha na wyciągu",
+    "muscleGroup": "CORE",
+    "type": "STRENGTH",
+    "movementPattern": "CORE_FLEXION",
+    "compound": false,
+    "equipment": [
+      "Wyciąg górny z liną"
+    ],
+    "instructions": [
+      "Uklęknij przodem do wyciągu i trzymaj linę przy głowie.",
+      "Zbliż klatkę piersiową do miednicy przez zgięcie tułowia.",
+      "Powoli wróć do pozycji początkowej."
+    ],
+    "tips": [
+      "Nie wykonuj ruchu samym przyciąganiem rąk.",
+      "Unikaj kołysania biodrami w przód i w tył."
+    ]
+  },
+  {
+    "key": "hanging-knee-raise",
+    "name": "Unoszenie kolan w zwisie",
+    "muscleGroup": "CORE",
+    "type": "STRENGTH",
+    "movementPattern": "CORE_FLEXION",
+    "compound": true,
+    "equipment": [
+      "Stabilnie zamontowany drążek"
+    ],
+    "instructions": [
+      "Zawiśnij na drążku i ustabilizuj tułów.",
+      "Unieś ugięte kolana w kierunku klatki piersiowej.",
+      "Powoli opuść nogi do zwisu."
+    ],
+    "tips": [
+      "Nie rozpędzaj nóg zamachem.",
+      "Użyj podestu do bezpiecznego wejścia na drążek."
+    ]
+  },
+  {
+    "key": "dead-bug",
+    "name": "Dead bug",
+    "muscleGroup": "CORE",
+    "type": "HOME",
+    "movementPattern": "CORE_STABILITY",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Połóż się na plecach i unieś ręce oraz nogi ugięte w biodrach i kolanach.",
+      "Opuść przeciwległą rękę i nogę w kierunku podłoża.",
+      "Wróć do początku i wykonaj ruch drugą parą kończyn."
+    ],
+    "tips": [
+      "Utrzymuj spokojny tułów bez wyginania lędźwi.",
+      "Skróć zasięg kończyn, jeśli tracisz kontrolę."
+    ]
+  },
+  {
+    "key": "reverse-crunch",
+    "name": "Odwrotne spięcia brzucha",
+    "muscleGroup": "CORE",
+    "type": "HOME",
+    "movementPattern": "CORE_FLEXION",
+    "compound": false,
+    "equipment": [],
+    "instructions": [
+      "Połóż się na plecach i unieś ugięte nogi.",
+      "Zbliż kolana do tułowia, lekko unosząc miednicę.",
+      "Powoli opuść miednicę i wróć do początku ruchu."
+    ],
+    "tips": [
+      "Wykonuj niewielki ruch bez zamachu nóg.",
+      "Pozostaw głowę i barki oparte na podłożu."
+    ]
+  },
+  {
+    "key": "dumbbell-thruster",
+    "name": "Thruster z hantlami",
+    "muscleGroup": "FULL_BODY",
+    "type": "STRENGTH",
+    "movementPattern": "FULL_BODY",
+    "compound": true,
+    "equipment": [
+      "Dwa hantle"
+    ],
+    "instructions": [
+      "Stań z hantlami na wysokości barków i wykonaj przysiad.",
+      "Wstań, płynnie wyciskając hantle nad głowę.",
+      "Opuść hantle do barków i rozpocznij następne powtórzenie."
+    ],
+    "tips": [
+      "Utrzymuj całe stopy na podłożu w przysiadzie.",
+      "Zachowaj stabilny tułów przy wyciskaniu."
+    ]
+  },
+  {
+    "key": "two-hand-kettlebell-swing",
+    "name": "Wymach kettlebell oburącz",
+    "muscleGroup": "FULL_BODY",
+    "type": "STRENGTH",
+    "movementPattern": "FULL_BODY",
+    "compound": true,
+    "equipment": [
+      "Kettlebell"
+    ],
+    "instructions": [
+      "Chwyć kettlebell oburącz i cofnij biodra, prowadząc ciężar między nogami.",
+      "Dynamicznie wyprostuj biodra, wprawiając ciężar w wymach.",
+      "Pozwól ciężarowi wrócić między nogi i ponownie cofnij biodra."
+    ],
+    "tips": [
+      "Ruch napędzają biodra, ramiona prowadzą ciężar.",
+      "Zachowaj wolną przestrzeń przed sobą."
+    ]
+  },
+  {
+    "key": "burpee-without-push-up",
+    "name": "Burpee bez pompki",
+    "muscleGroup": "FULL_BODY",
+    "type": "HOME",
+    "movementPattern": "FULL_BODY",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ze stania przejdź do przysiadu i oprzyj dłonie na podłożu.",
+      "Przenieś stopy w tył do podporu, bez wykonywania pompki.",
+      "Wróć stopami do dłoni i wstań z niewielkim wyskokiem."
+    ],
+    "tips": [
+      "Ląduj miękko i zachowuj kontrolę kolejnych faz.",
+      "Dostosuj tempo do stabilnego podporu."
+    ]
+  },
+  {
+    "key": "mountain-climber",
+    "name": "Przyciąganie kolan w podporze mountain climber",
+    "muscleGroup": "FULL_BODY",
+    "type": "HOME",
+    "movementPattern": "CORE_STABILITY",
+    "compound": true,
+    "equipment": [],
+    "instructions": [
+      "Ustaw dłonie pod barkami i przyjmij podpór na dłoniach oraz stopach.",
+      "Przyciągnij jedno kolano w kierunku klatki piersiowej.",
+      "Odstaw nogę i powtórz ruch drugą stroną."
+    ],
+    "tips": [
+      "Utrzymuj biodra na podobnej wysokości.",
+      "Zacznij powoli, zachowując stabilne barki."
+    ]
+  }
+]

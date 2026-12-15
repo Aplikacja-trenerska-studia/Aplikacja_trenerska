@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { registerUser } from '@/lib/auth-api'
@@ -39,7 +39,7 @@ export function RegisterPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Rejestracja</CardTitle>
+        <h1 className="page-heading">Rejestracja</h1>
         <CardDescription>{message ? 'Jeszcze jeden krok — potwierdź adres e-mail.' : 'Utwórz konto w aplikacji trenerskiej.'}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
