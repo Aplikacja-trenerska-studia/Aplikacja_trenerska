@@ -11,6 +11,8 @@
 
 > **Legenda:** sekcje oznaczone 📄 pochodzą wprost z formularza SMART. Sekcje oznaczone 💡 to propozycje techniczne (do uzgodnienia w zespole).
 
+> **Stan checklist S5: 15.12.2026.** Funkcje `66f8565` scalono przez `3fc3257`, a poprawkę logowania `6b57b36` przez [`eca265c`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/eca265cb53cb191aa6f4f5cba316a81e680a6676). Oba zweryfikowane produkcyjne wdrożenia Vercela mają **READY** dla `eca265c` i śledzą `main`. API/CORS oraz logi nowego backendu potwierdzają **V10 bez nowych migracji**. Zaliczone online: anonimowe widoki 1440/375 px, guardy, 100 zasobów, logowanie i odczyt katalogu, szczegółów ćwiczenia, własnego planu, trzech ocen i panelu trenera. Nie zmieniano haseł, planów ani grup, nie przenoszono lokalnych danych i nie wykonywano operatorowych SQL. Branch `feat/sprint-5` pozostaje zachowany. Pełny produkcyjny scenariusz zapisu, fizyczny telefon i review zespołu pozostają otwarte. [Stan S5](SPRINT5.md), [dowody publikacji](DEPLOYMENT.md#publikacja-s5--15-grudnia-2026).
+
 > **Stan checklist: 5.12.2026.** S4-01–S4-07 są wykonane, przetestowane i opublikowane po review PR-a #1. Produkcyjne wdrożenia frontendu i API z `main` (`7091252`) mają `READY`; logi API potwierdzają migracje Supabase do V10. Test na rzeczywistym telefonie (S4-08), pełny odbiór na zalogowanym koncie produkcyjnym i pozostałe kryteria zespołowej Definition of Done są nadal otwarte. Zakres testów oraz osobne potwierdzenia push, scalenia i wdrożenia: [checklista S4](SPRINTY.md#publikacja-i-odbiór-s4).
 
 > **Historia — stan na 19.11.2026.** Konta i plany ze Sprintu 2 oraz funkcje progresu i trenera ze Sprintu 3 były technicznie gotowe i sprawdzone lokalnie. `feat/sprint-3` wypchnięto i scalono do `main` przez commit `f40d008`; wdrożenia obu projektów Vercela oraz wykonanie migracji Supabase do V7 potwierdzono 19.11. Publikację i pełny odbiór funkcji rozliczamy osobno w [checkliście S3](SPRINTY.md#publikacja-i-odbiór-s3). Harmonogram **S3: 23–29.11** pozostaje bez zmian. Pierwsze wdrożenie Vercel/Supabase (**S3-11**) wykonano **16.11.2026**. `[x]` potwierdza opisany zakres techniczny; pełny odbiór i zespołowa Definition of Done wymagają osobnego potwierdzenia. Szczegóły: [SPRINTY.md](SPRINTY.md), [SPRINT3.md](SPRINT3.md).
@@ -172,7 +174,7 @@ Nowe funkcje M4 zaimplementowano i sprawdzono na `feat/sprint-3` 19.11.2026. Prz
 ### M5. Udostępnianie i ocena planów (P2)
 
 - [x] Udostępnianie planów linkiem: włączanie i wyłączanie przez właściciela, podgląd dla zalogowanych, niezależna kopia na własnym koncie; testy współbieżności zaliczone, kod opublikowany 5.12 (S4-06, V9)
-- [x] **Algorytm oceny planów** — wybór celu, jawne składowe wyniku, pokrycie głównych obszarów, serie w cyklu, rozpoznane ruchy push/pull, ograniczenia dziennika i konkretne propozycje. Każdy dzień liczony raz jako cykl, bez założenia tygodniowej częstotliwości. Implementacja i testy S5 zakończone; status publikacji jest rozliczany oddzielnie. [Reguły](PLAN_ASSESSMENT.md), [stan S5](SPRINT5.md).
+- [x] **Algorytm oceny planów** — wybór celu, jawne składowe wyniku, pokrycie głównych obszarów, serie w cyklu, rozpoznane ruchy push/pull, ograniczenia dziennika i konkretne propozycje. Każdy dzień liczony raz jako cykl, bez założenia tygodniowej częstotliwości. Implementację i testy lokalne zakończono 14.12; publikację na produkcji potwierdzono 15.12 (`3fc3257`, oba projekty READY). [Reguły](PLAN_ASSESSMENT.md), [stan S5 i zakres odbioru](SPRINT5.md).
 
 ### M6. Moduły dodatkowe (P2/P3)
 
@@ -403,9 +405,9 @@ Zadanie uznajemy za skończone, gdy:
 | M2 Plany treningowe | | ✅ model, katalog, API, listy, kreator, edycja i usuwanie gotowe; pełny przepływ UI sprawdzony w Dockerze |
 | M3 Progres | | ✅ technicznie gotowe i sprawdzone lokalnie 19.11; publikacja i odbiór w osobnej checkliście S3 |
 | M4 Moduł trenera | | ✅ technicznie gotowe i sprawdzone lokalnie: zaproszenia z akceptacją i niezależne kopie planów; publikacja i odbiór w osobnej checkliście S3 |
-| M5 Udostępnianie i ocena planów | | ✅ udostępnianie opublikowane w S4; implementacja i testy oceny planu z celami i wskazówkami zakończone w S5; status rozpoczętej 15.12 publikacji w SPRINT5 i DEPLOYMENT |
+| M5 Udostępnianie i ocena planów | | ✅ udostępnianie opublikowane w S4; ocena planu z celami i wskazówkami opublikowana w S5 15.12. Zweryfikowane wdrożenia kodu `eca265c` mają READY; odczyt własnego planu i oceny dla trzech celów zaliczony online. Zakres odbioru w SPRINT5 i DEPLOYMENT |
 | M6 Moduły dodatkowe | | ✅ kalkulatory, kalendarz z agendą, statystyki i dashboard przetestowane, po review i opublikowane 5.12 (S4-01–S4-07); odbiór na telefonie i zalogowanym koncie produkcyjnym osobno |
-| Frontend (UI/UX, mobile) | | 🟡 Implementacja S5 zakończona: 48 indywidualnych rysunków WebP z fazami ruchu, mięśniami, miniaturami i poradnikami, spokojniejszy interfejs, dwie fotografie editorial oraz ekran oceny. Kontrola 100 WebP (22,57 MiB), 50/50 testów, lint i build Docker zaliczone; test 48 miniatur i 48 pełnych rysunków oraz przegląd przy 1440 i 375 px zaliczone. Wcześniejsze 8/8 scenariuszy z lokalnym API opisuje SPRINT5. Status rozpoczętej 15.12 publikacji w SPRINT5 i DEPLOYMENT; rzeczywisty telefon oraz review zespołu pozostają do odbioru |
+| Frontend (UI/UX, mobile) | | 🟡 S5 i poprawka logowania opublikowane 15.12; zweryfikowane frontend/API READY dla `eca265c`. Rysunki, fazy, mięśnie, poradniki, oprawa i ekran oceny gotowe. Lokalne kontrole 14.12: 100 WebP, 50/50 testów, lint, build Docker i widoki 1440/375 px zaliczone. Online 15.12: anonimowe widoki i guardy, 100 zasobów, logowanie i odczyty katalogu, planu, ocen oraz panelu trenera zaliczone bez błędów JS/overflow. Pełny produkcyjny scenariusz zapisu, fizyczny telefon i review zespołu pozostają do odbioru. Dowody w SPRINT5 i DEPLOYMENT |
 
 ---
 

@@ -1,6 +1,6 @@
 # Sprint 5 — końcowy zakres aplikacji
 
-Stan implementacji: **14.12.2026 — implementacja S5 zakończona**. Planowany termin sprintu 7–13.12 pozostaje w harmonogramie; poniżej opisano finalizację uzgodnionego zakresu. Status publikacji i odbioru jest rozliczany osobno poniżej oraz w [DEPLOYMENT.md](DEPLOYMENT.md).
+Stan implementacji: **14.12.2026 — implementacja S5 zakończona**. **Publikacja produkcyjna: 15.12.2026 — S5 i poprawka logowania opublikowane; oba zweryfikowane wdrożenia Vercela READY dla `main` (`eca265c`)**. Termin sprintu 7–13.12 pozostaje w harmonogramie. Poniżej oddzielono lokalne kontrole, dowody publikacji i pozostały odbiór; szczegóły infrastruktury: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Ćwiczenia i oprawa wizualna
 
@@ -50,13 +50,24 @@ Poniższe wyniki pochodzą z wcześniejszych lokalnych kontroli funkcjonalnych S
 
 ## Publikacja — 15.12.2026
 
-Na polecenie właściciela rozpoczęto publikację S5. Przegląd frontendu przed wdrożeniem nie wykazał blockerów. Scalenie do `main`, gotowość obu wdrożeń Vercela i odbiór online wymagają potwierdzenia po wykonaniu tych działań; rozpoczęcie publikacji nie oznacza statusu `READY`. Wynik wdrożenia zostanie uzupełniony tutaj i w [DEPLOYMENT.md](DEPLOYMENT.md).
+- [x] **Commit i push S5:** `66f8565` opublikowano z `feat/sprint-5`; pierwsze scalenie do `main`: [`3fc3257`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/3fc32571bb191f3e623c48f8e5067792aa1635b8).
+- [x] **Poprawka logowania:** `6b57b36` usuwa błędny minimalny limit z formularza logowania; scalenie i push `main`: [`eca265c`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/eca265cb53cb191aa6f4f5cba316a81e680a6676). Istniejące hasło 7-znakowe przechodzi formularz i logowanie `200`; rejestracja i reset nadal wymagają minimum 8 znaków.
+- [x] **Zweryfikowane wdrożenia kodu:** frontend `dpl_4WqMqEttcoCwbTEiEN1zUfeSPhPF` i backend `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` mają produkcyjne **READY** dla pełnego SHA `eca265cb53cb191aa6f4f5cba316a81e680a6676`; oba projekty śledzą `main`. Kolejne commity dokumentacji mogą utworzyć następne wdrożenia.
+- [x] **API i dostęp:** `200 UP`, chronione endpointy bez JWT `401`, CORS `200` dla frontendu i `403` dla obcego originu, Swagger/OpenAPI `404`.
+- [x] **Frontend online:** widoki anonimowe, głębokie adresy SPA i guardy przy 1440/375 px bez błędów JavaScript i poziomego przewijania. **100/100 WebP** odpowiada `200`; SHA trzech ilustracji i obu fotografii editorial zgodne. Produkcyjny `VITE_API_URL` jest prawidłowym originem HTTPS.
+- [x] **Logowanie i odczyt online:** przejście do profilu z rolą TRAINER, 48 ćwiczeń i 48 poradników, szczegóły ćwiczenia, własny plan i jego ocena dla trzech celów (`200`) oraz poprawny panel trenera. Nie zmieniano haseł, planów ani grup.
+- [x] **Supabase:** logi zweryfikowanego backendu `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` potwierdzają **V10 bez nowych migracji**. Nie dodano nowych zmiennych Vercela, nie przenoszono lokalnych danych i nie uruchamiano operatorowych SQL.
+
+Pierwsza publikacja `3fc3257` miała tego samego dnia READY dla frontendu `dpl_6yVbSoPxsKw1Grxon6Pggz1a68DJ` i backendu `dpl_9MoSdEForn3U8ZtweSqLeHiPE5ah`. Logi tego wcześniejszego backendu z **21:29:23 UTC / 22:29:23 czasu polskiego** potwierdzały V10 i brak nowych migracji; start trwał **18,712 s**. Następnie opublikowano i sprawdzono poprawkę `eca265c`.
+
+Branch `feat/sprint-5` pozostaje zachowany po scaleniu. Szczegóły: [DEPLOYMENT.md](DEPLOYMENT.md#publikacja-s5--15-grudnia-2026). Raporty online są w ignorowanym `backend/target/sprint5-production/`: `frontend-readonly-report.json` i `login-fix-report.json`. Kontrole po zalogowaniu potwierdzają odczyt, nie pełny produkcyjny scenariusz zapisu danych.
 
 ## Pozostały odbiór
 
+- [ ] Pełny przepływ produkcyjny: rejestracja → utworzenie planu → zapis wyniku → usunięcie danych.
 - [ ] Odbiór na rzeczywistym telefonie.
-- [ ] Review zespołu, commit/PR, scalenie i wdrożenie S5 na Vercelu; lokalne testy nie zastępują odbioru online.
+- [ ] Review zespołu.
 
-Logi i zrzuty pozostają w ignorowanym `backend/target/`; dane połączenia i testowe kopie poza repozytorium. Testy nie korzystały z produkcyjnego Supabase.
+Logi i zrzuty pozostają w ignorowanym `backend/target/`; dane połączenia i testowe kopie poza repozytorium. Lokalne testy z 14.12 nie korzystały z produkcyjnego Supabase. Kontrola wdrożenia z 15.12 potwierdza istniejącą produkcyjną bazę przez start backendu i logi Flyway; nie obejmuje zapisu danych użytkowników.
 
 Powtórzenie testów interfejsu: zainstaluj Playwright w lokalnym runnerze i Chromium, ustaw `PLAYWRIGHT_MODULE` na moduł runnera, `APP_URL`/`API_URL` na lokalne usługi oraz `UI_TEST_PASSWORD` fikcyjnego konta `uzytkownik@example.com` (lub `UI_TEST_EMAIL`). Uruchom `node tests/smoke-final-sprint-ui.mjs`. Test celowo odmawia zapisu poza localhost. Test mediów: `node tests/smoke-exercise-media-ui.mjs`, zgodnie z [instrukcją](EXERCISE_MEDIA.md). Oba wymagają uruchomionego frontendu; pełny test także izolowanej bazy z kontami i danymi z katalogu `tools/sample-data`.

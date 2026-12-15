@@ -6,7 +6,9 @@
 
 > **Stan na 5.12.2026:** S4-01–S4-07 są wykonane, przetestowane i opublikowane. PR #1 scalono do `main` przez `7091252`; oba projekty Vercela mają produkcyjne wdrożenia `READY`, a logi API potwierdzają migracje Supabase do V10. S4-08 (rzeczywisty telefon) oraz pełny odbiór na zalogowanym koncie produkcyjnym pozostają otwarte. Zakres kontroli: [publikacja i odbiór S4](#publikacja-i-odbiór-s4), [SPRINT4.md](SPRINT4.md).
 
-> **Stan implementacji na 14.12.2026:** implementacja końcowego zakresu S5 jest zakończona: 48 indywidualnych rysunków instruktażowych WebP z fazami i mięśniami, miniatury i poradniki, spokojniejszy interfejs, dwie fotografie editorial, ocena planów z wyborem celu, poprawki i pełny opis API. Kontrola 100 WebP (22,57 MiB), zgodności faz i mięśni z indeksem, 50/50 testów frontendu, lint i produkcyjny build Docker przeszły. Test wszystkich 48 miniatur i 48 pełnych rysunków oraz niezależny przegląd przy 1440 i 375 px zaliczone. Wcześniejsze testy funkcjonalne obejmowały po 386 testów PostgreSQL 17 i TimescaleDB oraz 8/8 scenariuszy z rzeczywistym lokalnym API; tych zestawów teraz nie powtarzano. Publikację rozpoczęto 15.12.2026; status scalenia i wdrożeń opisują [SPRINT5.md](SPRINT5.md) oraz [DEPLOYMENT.md](DEPLOYMENT.md). Odbiór na rzeczywistym telefonie pozostaje oddzielnym punktem.
+> **Stan S5 na 15.12.2026:** funkcje `66f8565` scalono przez `3fc3257`, a poprawkę logowania `6b57b36` przez [`eca265c`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/eca265cb53cb191aa6f4f5cba316a81e680a6676). Oba zweryfikowane produkcyjne wdrożenia Vercela mają **READY** dla kodu `eca265c` i śledzą `main`. API/CORS/ochrona dostępu oraz logi nowego backendu potwierdzają **V10 bez nowych migracji**. Online zaliczono anonimowe widoki 1440/375 px, guardy, wszystkie 100 zasobów, logowanie i odczyt ćwiczeń, własnego planu, ocen dla trzech celów i panelu trenera. Nie zmieniano haseł, planów ani grup i nie przenoszono lokalnych danych. Branch `feat/sprint-5` pozostaje zachowany. Pełny scenariusz produkcyjnego zapisu, fizyczny telefon i review zespołu pozostają do odbioru. [SPRINT5.md](SPRINT5.md), [DEPLOYMENT.md](DEPLOYMENT.md#publikacja-s5--15-grudnia-2026).
+
+> **Kontrole lokalne z 14.12.2026:** zakres obejmuje 48 rysunków z fazami i mięśniami, miniatury i poradniki, oprawę aplikacji, ocenę planów z wyborem celu, poprawki i pełny opis API. Zaliczone: 100 WebP (22,57 MiB), zgodność metadanych, 50/50 testów frontendu, lint, build Docker, wszystkie 48 miniatur i 48 pełnych rysunków oraz widoki przy 1440 i 375 px. Wcześniejsze testy funkcjonalne obejmowały po 386 testów PostgreSQL 17 i TimescaleDB oraz 8/8 scenariuszy z rzeczywistym lokalnym API; podczas publikacji nie powtarzano tych zestawów.
 
 **Legenda:** ✅ / `[x]` — technicznie wykonane i sprawdzone w opisanym zakresie; 🟡 — częściowo; ☐ / `[ ]` — pozostaje do wykonania albo potwierdzenia. Status funkcji nie zastępuje zespołowego review ani całej Definition of Done; scalenie i wdrożenie są raportowane osobno.
 
@@ -410,7 +412,7 @@ S4-01–S4-07 są technicznie wykonane i opublikowane. Powyższe otwarte punkty 
 
 ## Sprint 5 (7–13.12) — Stabilizacja i dokumentacja
 
-**Cel:** kompletny końcowy zakres aplikacji, czytelny interfejs i powtarzalne uruchomienie. Stan techniczny z finalizacji **14.12.2026**; publikacja rozliczana oddzielnie.
+**Cel:** kompletny końcowy zakres aplikacji, czytelny interfejs i powtarzalne uruchomienie. Implementację i kontrole lokalne zakończono **14.12.2026**. **15.12 opublikowano S5 i poprawkę logowania na `main`**; zweryfikowane wdrożenia Vercela mają READY dla `eca265c`. Zakres produkcyjnego odbioru opisano poniżej.
 
 | ID | Zadanie | Tor | Status |
 |---|---|---|---|
@@ -426,14 +428,21 @@ S4-01–S4-07 są technicznie wykonane i opublikowane. Powyższe otwarte punkty 
 
 ### Raport — Sprint 5
 
-- [x] Funkcje końcowego zakresu przygotowane lokalnie; reguły, wcześniejsze wyniki kontroli i pozostały odbiór w [SPRINT5.md](SPRINT5.md).
+- [x] Funkcje końcowego zakresu opublikowane na produkcji 15.12; reguły, wcześniejsze wyniki lokalne i pozostały odbiór w [SPRINT5.md](SPRINT5.md).
 - [x] Zaliczone pełne zestawy PostgreSQL 17 i TimescaleDB; dwie rzeczywiste hypertabele zachowane. Zmiany nie wymagają migracji powyżej V10.
 - [x] Wcześniejsze 8/8 scenariuszy z rzeczywistym API na izolowanej lokalnej bazie potwierdziło m.in. zapis planu i treningu oraz ochronę niezapisanych danych. Opis API odpowiada kontrolerom; DTO `guide` zachowuje dotychczasowe pola, a fazy i mięśnie są metadanymi frontendu.
 - [x] Wcześniejszy stan plików roboczych uruchomiono jako czysty katalog źródłowy w osobnym projekcie Compose, z nową bazą; wyniki i dokładna metoda w [SPRINT5.md](SPRINT5.md).
 - [x] Kontrola 100 statycznych WebP (22,57 MiB), wymiarów i sum kontrolnych oraz zgodności faz i mięśni z indeksem frontendu. Produkcyjny build Docker, lint i 50/50 testów frontendu zaliczone. Odświeżono tylko frontend na `localhost:3000`, zachowując backend i bazę użytkownika.
 - [x] Końcowa kontrola 48 miniatur i 48 ilustracji, faz, legendy i nazw mięśni, powiększenia, klawiatury oraz zachowania instrukcji przy błędzie obrazka. Niezależny przegląd katalogu, szczegółów, planu i treningu przy 1440/375 px zaliczony; brak błędów JavaScript i poziomego przewijania.
+- [x] **Commit i push:** `66f8565` opublikowano z `feat/sprint-5`; branch pozostaje zachowany.
+- [x] **Scalenie i push `main`:** [`3fc3257`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/3fc32571bb191f3e623c48f8e5067792aa1635b8).
+- [x] **Zweryfikowane wdrożenia kodu:** frontend `dpl_4WqMqEttcoCwbTEiEN1zUfeSPhPF` i backend `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` mają READY dla `eca265cb53cb191aa6f4f5cba316a81e680a6676`; oba projekty śledzą `main`. Kolejne commity dokumentacji mogą utworzyć następne wdrożenia.
+- [x] **Kontrola techniczna online:** API `200 UP`, chronione endpointy `401`, CORS `200` dla frontendu i `403` dla obcego originu, Swagger/OpenAPI `404`; strona i przykładowa ilustracja `200`.
+- [x] **Supabase:** logi backendu `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` potwierdzają `training_app` na V10 bez nowych migracji. Nie wykonywano operatorowych SQL ani przenoszenia lokalnej bazy. Historyczny start pierwszego wydania `3fc3257` (22:29:23 czasu polskiego, 18,712 s) opisuje DEPLOYMENT.
+- [x] **Frontend online:** anonimowe widoki i głębokie adresy SPA, guardy, 100/100 WebP (`200`), SHA trzech ilustracji i dwóch fotografii, prawidłowy produkcyjny `VITE_API_URL`; przy 1440/375 px brak błędów JavaScript i poziomego przewijania.
+- [x] **Poprawka logowania i odczyty:** `6b57b36` scalono i wypchnięto przez [`eca265c`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/eca265cb53cb191aa6f4f5cba316a81e680a6676); istniejące 7-znakowe hasło przechodzi formularz i logowanie `200`, rejestracja/reset nadal wymagają 8 znaków. Po zalogowaniu działają profil TRAINER, katalog 48 ćwiczeń i 48 poradników, szczegóły, własny plan, ocena dla trzech celów i panel trenera; bez zmian haseł, planów i grup.
+- [ ] Pełny przepływ produkcyjny: rejestracja → utworzenie planu → zapis wyniku → usunięcie danych.
 - [ ] Odbiór na fizycznym telefonie i review zespołu.
-- [ ] Commit/PR, scalenie do `main`, wdrożenie i sprawdzenie S5 online. Stan produkcji opisany wcześniej nie oznacza publikacji tego brancha.
 
 ---
 

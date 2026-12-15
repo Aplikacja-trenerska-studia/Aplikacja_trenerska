@@ -1,5 +1,42 @@
 # Wdrożenie: Vercel i Supabase
 
+## Publikacja S5 — 15 grudnia 2026
+
+Commit funkcji [`66f8565`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/66f8565) wypchnięto z `feat/sprint-5` i scalono do `main` przez [`3fc3257`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/3fc32571bb191f3e623c48f8e5067792aa1635b8). Następnie opublikowano poprawkę logowania `6b57b36` i scalono ją przez [`eca265c`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/eca265cb53cb191aa6f4f5cba316a81e680a6676). Oba projekty Vercela śledzą `main`. Branch `feat/sprint-5` pozostaje zachowany po scaleniu.
+
+### Zweryfikowane wdrożenia kodu
+
+Poniższe produkcyjne wdrożenia mają **READY** dla pełnego SHA `eca265cb53cb191aa6f4f5cba316a81e680a6676`. Tabela dokumentuje sprawdzony kod; kolejne commity dokumentacji mogą utworzyć następne wdrożenia.
+
+| Usługa | Domena produkcyjna | Zweryfikowane wdrożenie | Stan |
+|---|---|---|---|
+| Frontend | [aplikacja-trenerska.vercel.app](https://aplikacja-trenerska.vercel.app) | `dpl_4WqMqEttcoCwbTEiEN1zUfeSPhPF` | READY |
+| Backend | [aplikacja-trenerska-api.vercel.app](https://aplikacja-trenerska-api.vercel.app) | `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` | READY |
+
+S5 publikuje ocenę planów z wyborem celu, 48 rysunków ćwiczeń z fazami i mięśniami, oprawę aplikacji, poprawki wcześniejszych sprintów i dokumentację API. Lokalne wyniki z **14.12** (50/50 testów frontendu, lint, build Docker i test 48 miniatur oraz 48 pełnych ilustracji) opisuje [SPRINT5.md](SPRINT5.md). Poniższe kontrole wykonano osobno na produkcji 15.12.
+
+- [x] Frontend, głębokie adresy SPA i guardy sprawdzone przy **1440 i 375 px**; brak błędów JavaScript i poziomego przewijania.
+- [x] **100/100 zasobów WebP** odpowiada na `HEAD` kodem `200`. Sumy SHA trzech ilustracji i obu fotografii editorial zgadzają się z wersjonowanymi plikami. Paczka frontendu używa prawidłowego produkcyjnego originu HTTPS w `VITE_API_URL`.
+- [x] `/api/health` zwraca `200 UP`; szczegóły ćwiczenia i ocena planu bez JWT zwracają `401`.
+- [x] Preflight CORS dopuszcza origin frontendu (`200`, prawidłowy `Access-Control-Allow-Origin`) i odrzuca obcy (`403`). Swagger/OpenAPI pozostają wyłączone (`404`).
+- [x] **Poprawka logowania:** formularz pozwala wysłać istniejące hasło o długości 7 znaków; odpowiedź `200` prowadzi do profilu z właściwą rolą. Rejestracja i reset hasła nadal wymagają minimum 8 znaków.
+- [x] Po zalogowaniu odczytano **48 ćwiczeń i 48 poradników**, szczegóły ćwiczenia, własny plan i jego ocenę dla trzech celów (`200`); panel trenera wyświetla dane poprawnie.
+- [x] Logi nowego backendu `dpl_88etDYZW5tCzr23qtfWRz7nfNdEn` potwierdzają `training_app` na **V10** i brak nowych migracji.
+
+Kontrola po zalogowaniu obejmowała logowanie i odczyt. Nie wykonywano zmian haseł, planów ani grup. Pełnego produkcyjnego scenariusza rejestracji, utworzenia planu, zapisu wyniku i usunięcia danych nie zaliczamy na podstawie tych odczytów. Raporty techniczne pozostają w ignorowanym `backend/target/sprint5-production/` (`frontend-readonly-report.json`, `login-fix-report.json`), bez publikowania danych logowania.
+
+**Schemat pozostaje na V10.** Nie dodano migracji ani nowych zmiennych środowiskowych; następny numer migracji to V11. Podczas tej publikacji nie przenoszono lokalnej bazy i nie wykonywano operatorowych skryptów danych przykładowych z `tools/sample-data`. Istniejące dane Supabase pozostają bazą produkcyjnej aplikacji.
+
+**Pierwsze wdrożenie S5 tego samego dnia:** dla `3fc3257` potwierdzono READY frontendu `dpl_6yVbSoPxsKw1Grxon6Pggz1a68DJ` i backendu `dpl_9MoSdEForn3U8ZtweSqLeHiPE5ah`. Logi tego wcześniejszego backendu z **21:29:23 UTC (22:29:23 czasu polskiego)** pokazały wersję 10 schematu `training_app`, `No migration necessary` i start w **18,712 s**. Poprawkę walidacji formularza zweryfikowano następnie w wdrożeniach `eca265c` z tabeli powyżej.
+
+- [x] Commit i push funkcji oraz poprawki, scalenia i push `main`.
+- [x] Oba zweryfikowane wdrożenia produkcyjne READY dla tego samego SHA; `main` jako branch produkcyjny.
+- [x] Kontrole anonimowe, logowanie i odczyty po zalogowaniu w powyższym zakresie.
+- [ ] Pełny przepływ produkcyjny: rejestracja → utworzenie planu → zapis wyniku → usunięcie danych.
+- [ ] Fizyczny telefon i review zespołu.
+
+Poniższe sekcje zachowują historię wcześniejszych publikacji i instrukcję kolejnych wdrożeń.
+
 ## Kontrola produkcji — 5 grudnia 2026
 
 [PR #1](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/pull/1) scalono do `main` 5.12.2026 o **19:17 czasu polskiego**, commitem [`7091252`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/70912527539053fe3a15ca00bbe6d150826387f7). Poprawki review opublikowano wcześniej w [`1121a7d`](https://github.com/Aplikacja-trenerska-studia/Aplikacja_trenerska/commit/1121a7dbfb9c7841088b959e7e1cfdebcc77074f). Produkcja obejmuje S4-01–S4-07: kalkulatory, kalendarz, przypomnienia na dashboardzie, statystyki i udostępnianie planów. Branch `MD-ZMIANY-S4` usunięto lokalnie i na GitHubie po scaleniu.
