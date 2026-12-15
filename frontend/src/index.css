@@ -20,22 +20,23 @@
 }
 
 :root {
-  --background: oklch(0.98 0.005 265);
-  --foreground: oklch(0.2 0.02 260);
+  --background: #f7f6f2;
+  --foreground: #202b34;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 260);
-  --primary: oklch(0.45 0.18 265);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.96 0.01 260);
-  --secondary-foreground: oklch(0.25 0.02 260);
-  --muted: oklch(0.96 0.01 260);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --accent: oklch(0.95 0.02 265);
-  --accent-foreground: oklch(0.25 0.02 260);
+  --card-foreground: #202b34;
+  --primary: #243f4b;
+  --primary-foreground: #ffffff;
+  --secondary: #ebece7;
+  --secondary-foreground: #344840;
+  --muted: #eeefea;
+  --muted-foreground: #626c70;
+  --accent: #e5ece6;
+  --accent-foreground: #284c3f;
   --destructive: oklch(0.55 0.2 25);
-  --border: oklch(0.9 0.01 260);
-  --input: oklch(0.9 0.01 260);
-  --ring: oklch(0.45 0.18 265);
+  --border: #dcded7;
+  --input: #c5cbc6;
+  --ring: #386451;
+  --sport-ink: #202d37;
 }
 
 @layer base {
@@ -47,6 +48,8 @@
     @apply bg-background text-foreground antialiased;
     margin: 0;
     min-height: 100svh;
+    font-family: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'ss01' on;
   }
 
   #root {
@@ -62,4 +65,27 @@
     outline-offset: 4px;
     border-radius: 4px;
   }
+  select { min-height: 2.75rem; }
+  ::selection { background: #d8e6dc; color: #202d37; }
+  html { scroll-padding-top: 6rem; }
+  dialog::backdrop { background: rgb(20 30 38 / 55%); }
+  dialog { color: var(--foreground); }
+}
+
+@layer components {
+  .page-heading { font-size: clamp(1.8rem, 2.7vw, 2.35rem); line-height: 1.18; font-weight: 650; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .eyebrow { font-size: .78rem; font-weight: 500; line-height: 1.5; color: var(--muted-foreground); }
+  .app-nav-link { display: flex; min-height: 2.75rem; align-items: center; gap: .75rem; border-radius: .35rem; padding: .65rem .75rem; font-size: .84rem; font-weight: 450; color: #c1cbd2; transition: background .15s, color .15s; }
+  .app-nav-link:hover { background: #ffffff0c; color: white; }
+  .app-nav-link[aria-current='page'] { background: #344650; color: #fff; font-weight: 600; }
+  .app-sidebar { background: var(--sport-ink); color: white; }
+  .interactive-card { transition: border-color .15s, background .15s; }
+  .interactive-card:hover { border-color: #8daba0; background-color: #f2f5ef; }
+  .sport-panel { background: var(--sport-ink); color: #fff; border-radius: .6rem; position: relative; overflow: hidden; }
+  .metric-value { font-size: clamp(1.8rem, 2.8vw, 2.35rem); font-weight: 600; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .skip-link { position: fixed; left: 1rem; top: -6rem; z-index: 100; border-radius: .4rem; background: #d8e6dc; color: var(--sport-ink); padding: .8rem 1rem; font-weight: 600; }
+  .skip-link:focus { top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

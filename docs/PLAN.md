@@ -172,7 +172,7 @@ Nowe funkcje M4 zaimplementowano i sprawdzono na `feat/sprint-3` 19.11.2026. Prz
 ### M5. Udostępnianie i ocena planów (P2)
 
 - [x] Udostępnianie planów linkiem: włączanie i wyłączanie przez właściciela, podgląd dla zalogowanych, niezależna kopia na własnym koncie; testy współbieżności zaliczone, kod opublikowany 5.12 (S4-06, V9)
-- [ ] **Algorytm oceny planów** — *do zdefiniowania w zespole* (np. pokrycie grup mięśniowych, objętość tygodniowa, balans push/pull)
+- [x] **Algorytm oceny planów** — wybór celu, jawne składowe wyniku, pokrycie głównych obszarów, serie w cyklu, rozpoznane ruchy push/pull, ograniczenia dziennika i konkretne propozycje. Każdy dzień liczony raz jako cykl, bez założenia tygodniowej częstotliwości. Implementacja i testy S5 zakończone; status publikacji jest rozliczany oddzielnie. [Reguły](PLAN_ASSESSMENT.md), [stan S5](SPRINT5.md).
 
 ### M6. Moduły dodatkowe (P2/P3)
 
@@ -340,7 +340,7 @@ Harmonogram jest zgodny z operacyjnym podziałem zadań w [SPRINTY.md](SPRINTY.m
 | **S2** | 16–22.11 | Konta i plany | Potwierdzenie e-maila, reset hasła, usuwanie konta, role (M1); baza ćwiczeń, CRUD planów i widoki mobile (M2) |
 | **S3** | 23–29.11 | Progres, trener i wdrożenie | Wyniki, waga, obwody, wykresy (M3); grupy trenera i przypisywanie planów (M4); Vercel i Supabase (S3-11, wykonano z wyprzedzeniem 16.11) |
 | **S4** | 30.11–6.12 | Dodatki | Udostępnianie planów, kalkulatory, kalendarz, statystyki (M5, M6) |
-| **S5** | 7–13.12 | Stabilizacja | Algorytm oceny planów, testy mobile, poprawki, dokumentacja i dane przykładowe |
+| **S5** | 7–13.12 | Stabilizacja | Algorytm oceny planów, rysunki ćwiczeń z fazami i mięśniami, instrukcje, oprawa wizualna, testy mobile, poprawki, dokumentacja i dane przykładowe |
 | **Bufor** | 14–19.12 | Oddanie | Tylko poprawki, dokumentacja, finalny `docker compose up` i oddanie |
 
 > **Zasada:** po Sprincie 4 zamrażamy nowe moduły. Sprint 5 i bufor służą stabilizacji; priorytety P1 muszą być ukończone przed dodatkami.
@@ -403,9 +403,9 @@ Zadanie uznajemy za skończone, gdy:
 | M2 Plany treningowe | | ✅ model, katalog, API, listy, kreator, edycja i usuwanie gotowe; pełny przepływ UI sprawdzony w Dockerze |
 | M3 Progres | | ✅ technicznie gotowe i sprawdzone lokalnie 19.11; publikacja i odbiór w osobnej checkliście S3 |
 | M4 Moduł trenera | | ✅ technicznie gotowe i sprawdzone lokalnie: zaproszenia z akceptacją i niezależne kopie planów; publikacja i odbiór w osobnej checkliście S3 |
-| M5 Udostępnianie i ocena planów | | 🟡 udostępnianie i kopiowanie przetestowane i opublikowane 5.12 (S4-06); algorytm oceny w S5 |
+| M5 Udostępnianie i ocena planów | | ✅ udostępnianie opublikowane w S4; implementacja i testy oceny planu z celami i wskazówkami zakończone w S5; status rozpoczętej 15.12 publikacji w SPRINT5 i DEPLOYMENT |
 | M6 Moduły dodatkowe | | ✅ kalkulatory, kalendarz z agendą, statystyki i dashboard przetestowane, po review i opublikowane 5.12 (S4-01–S4-07); odbiór na telefonie i zalogowanym koncie produkcyjnym osobno |
-| Frontend (UI/UX, mobile) | | 🟡 konta, plany oraz nowe ekrany treningu, progresu i trenera sprawdzone na desktopie i w mobilnym widoku przeglądarki; rzeczywisty telefon pozostaje do sprawdzenia |
+| Frontend (UI/UX, mobile) | | 🟡 Implementacja S5 zakończona: 48 indywidualnych rysunków WebP z fazami ruchu, mięśniami, miniaturami i poradnikami, spokojniejszy interfejs, dwie fotografie editorial oraz ekran oceny. Kontrola 100 WebP (22,57 MiB), 50/50 testów, lint i build Docker zaliczone; test 48 miniatur i 48 pełnych rysunków oraz przegląd przy 1440 i 375 px zaliczone. Wcześniejsze 8/8 scenariuszy z lokalnym API opisuje SPRINT5. Status rozpoczętej 15.12 publikacji w SPRINT5 i DEPLOYMENT; rzeczywisty telefon oraz review zespołu pozostają do odbioru |
 
 ---
 

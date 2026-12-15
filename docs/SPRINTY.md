@@ -6,6 +6,8 @@
 
 > **Stan na 5.12.2026:** S4-01–S4-07 są wykonane, przetestowane i opublikowane. PR #1 scalono do `main` przez `7091252`; oba projekty Vercela mają produkcyjne wdrożenia `READY`, a logi API potwierdzają migracje Supabase do V10. S4-08 (rzeczywisty telefon) oraz pełny odbiór na zalogowanym koncie produkcyjnym pozostają otwarte. Zakres kontroli: [publikacja i odbiór S4](#publikacja-i-odbiór-s4), [SPRINT4.md](SPRINT4.md).
 
+> **Stan implementacji na 14.12.2026:** implementacja końcowego zakresu S5 jest zakończona: 48 indywidualnych rysunków instruktażowych WebP z fazami i mięśniami, miniatury i poradniki, spokojniejszy interfejs, dwie fotografie editorial, ocena planów z wyborem celu, poprawki i pełny opis API. Kontrola 100 WebP (22,57 MiB), zgodności faz i mięśni z indeksem, 50/50 testów frontendu, lint i produkcyjny build Docker przeszły. Test wszystkich 48 miniatur i 48 pełnych rysunków oraz niezależny przegląd przy 1440 i 375 px zaliczone. Wcześniejsze testy funkcjonalne obejmowały po 386 testów PostgreSQL 17 i TimescaleDB oraz 8/8 scenariuszy z rzeczywistym lokalnym API; tych zestawów teraz nie powtarzano. Publikację rozpoczęto 15.12.2026; status scalenia i wdrożeń opisują [SPRINT5.md](SPRINT5.md) oraz [DEPLOYMENT.md](DEPLOYMENT.md). Odbiór na rzeczywistym telefonie pozostaje oddzielnym punktem.
+
 **Legenda:** ✅ / `[x]` — technicznie wykonane i sprawdzone w opisanym zakresie; 🟡 — częściowo; ☐ / `[ ]` — pozostaje do wykonania albo potwierdzenia. Status funkcji nie zastępuje zespołowego review ani całej Definition of Done; scalenie i wdrożenie są raportowane osobno.
 
 ## Założenia
@@ -408,39 +410,32 @@ S4-01–S4-07 są technicznie wykonane i opublikowane. Powyższe otwarte punkty 
 
 ## Sprint 5 (7–13.12) — Stabilizacja i dokumentacja
 
-**Cel:** aplikacja działa stabilnie i da się ją uruchomić jedną komendą na czystej maszynie.
+**Cel:** kompletny końcowy zakres aplikacji, czytelny interfejs i powtarzalne uruchomienie. Stan techniczny z finalizacji **14.12.2026**; publikacja rozliczana oddzielnie.
 
-
-| ID    | Zadanie                                                                                                      | Tor         | Kto |
-| ----- | ------------------------------------------------------------------------------------------------------------ | ----------- | --- |
-| S5-01 | **Algorytm oceny planów** (prosty scoring: pokrycie grup mięśniowych, objętość tygodniowa, balans push/pull) | BE-2        |     |
-| S5-02 | Poprawki UI: test na prawdziwym telefonie i na komputerze                                                    | FE-1 / FE-2 |     |
-| S5-03 | Bugfixy z listy z S4-08                                                                                      | wszyscy     |     |
-| S5-04 | Dokumentacja: `README`, instrukcja uruchomienia, opis API (springdoc / Swagger)                              | BE-1        |     |
-| S5-05 | Dane przykładowe (użytkownik, trener, przykładowe plany i wyniki)                                            | BE-2        |     |
-| S5-06 | Test „od zera": czysty clone → `docker compose up` → działa                                                  | OPS         |     |
-| S5-07 | *(opcjonalnie, tylko gdy wszystko wyżej gotowe)* mały moduł social/DM lub lista wydarzeń sportowych          | —           |     |
-
-
-
+| ID | Zadanie | Tor | Status |
+|---|---|---|---|
+| S5-01 | Ocena planu: cel, pokrycie głównych partii, serie w cyklu, rozpoznany balans ruchów i propozycje zmian | BE-2 / FE | ✅ jawne reguły, API właściciela, ekran oceny i testy; bez założenia, że cykl oznacza tydzień |
+| S5-02 | Test interfejsu na komputerze i telefonie | FE | 🟡 kontrole desktopowe i emulacja przy 375 px zaliczone; rzeczywisty telefon do odbioru |
+| S5-03 | Poprawki błędów wcześniejszych sprintów | wszyscy | ✅ niezapisane formularze i wylogowanie, nieaktualne wyniki kalkulatorów, zakres 1RM, powroty po logowaniu i opisy tonażu |
+| S5-04 | Dokumentacja API, Swagger i instrukcje | BE-1 | ✅ 56 operacji, JWT, schematy, przykłady, limity, błędy i test kontraktu |
+| S5-05 | Dane przykładowe użytkownika i trenera | BE-2 | ✅ operatorowe SQL, historia i statystyki, grupy i przypisanie; testowane na osobnej bazie, bez automatycznego seeda produkcji |
+| S5-06 | Uruchomienie od zera w Dockerze | OPS | ✅ czysty katalog źródłowy bez zależności i `.env`, build bez cache, nowy wolumen i 4 usługi; to materializacja zmian roboczych, nie clone opublikowanego brancha |
+| S5-07 | Opcjonalny social/DM lub wydarzenia | — | — poza ustalonym zakresem końcowego wydania |
+| S5-08 | Ilustracje ćwiczeń, fazy, mięśnie i instrukcje | FE / BE | ✅ 48 indywidualnych rysunków z miniaturami, dwie fazy (burpee: pięć w układzie 3 + 2), nazwy mięśni i legenda tekstowa, poradniki, manifest i narzędzie; kompletność, metadane i test wszystkich mediów w przeglądarce zaliczone |
+| S5-09 | Oprawa wizualna aplikacji | FE | ✅ spokojniejszy jasny interfejs, odstępy, prostsza hierarchia i dwie fotografie editorial na home/pulpicie; 50/50 testów, lint, build Docker i przegląd aktualnych widoków przy 1440/375 px zaliczone |
 
 ### Raport — Sprint 5
 
-```markdown
-## Raport: Sprint 5 (7–13.12)
-### Zrobione
-- [ ] S5-01 ...
-### Nie zrobione / przeniesione
--
-### Plan na ostatni tydzień (14–19.12)
-- Tylko poprawki błędów i dokumentacja (bez nowych funkcji)
-- Finalny test uruchomienia w Dockerze
-- Przygotowanie do oddania projektu
-```
+- [x] Funkcje końcowego zakresu przygotowane lokalnie; reguły, wcześniejsze wyniki kontroli i pozostały odbiór w [SPRINT5.md](SPRINT5.md).
+- [x] Zaliczone pełne zestawy PostgreSQL 17 i TimescaleDB; dwie rzeczywiste hypertabele zachowane. Zmiany nie wymagają migracji powyżej V10.
+- [x] Wcześniejsze 8/8 scenariuszy z rzeczywistym API na izolowanej lokalnej bazie potwierdziło m.in. zapis planu i treningu oraz ochronę niezapisanych danych. Opis API odpowiada kontrolerom; DTO `guide` zachowuje dotychczasowe pola, a fazy i mięśnie są metadanymi frontendu.
+- [x] Wcześniejszy stan plików roboczych uruchomiono jako czysty katalog źródłowy w osobnym projekcie Compose, z nową bazą; wyniki i dokładna metoda w [SPRINT5.md](SPRINT5.md).
+- [x] Kontrola 100 statycznych WebP (22,57 MiB), wymiarów i sum kontrolnych oraz zgodności faz i mięśni z indeksem frontendu. Produkcyjny build Docker, lint i 50/50 testów frontendu zaliczone. Odświeżono tylko frontend na `localhost:3000`, zachowując backend i bazę użytkownika.
+- [x] Końcowa kontrola 48 miniatur i 48 ilustracji, faz, legendy i nazw mięśni, powiększenia, klawiatury oraz zachowania instrukcji przy błędzie obrazka. Niezależny przegląd katalogu, szczegółów, planu i treningu przy 1440/375 px zaliczony; brak błędów JavaScript i poziomego przewijania.
+- [ ] Odbiór na fizycznym telefonie i review zespołu.
+- [ ] Commit/PR, scalenie do `main`, wdrożenie i sprawdzenie S5 online. Stan produkcji opisany wcześniej nie oznacza publikacji tego brancha.
 
 ---
-
-
 
 ## Bufor (14–19.12)
 

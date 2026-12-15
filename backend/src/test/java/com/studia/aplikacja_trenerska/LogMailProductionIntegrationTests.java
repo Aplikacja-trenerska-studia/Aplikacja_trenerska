@@ -96,6 +96,16 @@ class LogMailProductionIntegrationTests {
     }
 
     @Test
+    void productionDoesNotExposeGeneratedSpecificationOrSwaggerUi() throws Exception {
+        assertThat(environment.getProperty("springdoc.api-docs.enabled", Boolean.class)).isFalse();
+        assertThat(environment.getProperty("springdoc.swagger-ui.enabled", Boolean.class)).isFalse();
+        mvc.perform(get("/api-docs")).andExpect(status().isNotFound());
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isNotFound());
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/health")).andExpect(status().isOk());
+    }
+
+    @Test
     void productionStartsWithoutSmtpAndKeepsConfirmationResetAndDeletionProtected() throws Exception {
         assertThat(delivery.mode()).isEqualTo(MailDeliveryProperties.Mode.LOG);
         assertThat(account.mailFrom()).isEmpty();

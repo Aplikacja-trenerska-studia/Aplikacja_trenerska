@@ -6,13 +6,13 @@ import { ResourceStatus } from '@/components/ui/resource-status'
 import { useApiResource } from '@/hooks/use-api-resource'
 import type { PlanSummary } from '@/types/workout'
 import { Notice } from '@/components/ui/notice'
+import { PageHeader } from '@/components/layout/PageHeader'
 
 export function PlansPage() {
   const { state } = useLocation()
   const { data, loading, error, reload } = useApiResource<PlanSummary[]>('/api/plans')
   return <div className="space-y-6">
-    <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Twój trening</p><h1 className="text-3xl font-semibold tracking-tight">Moje plany</h1><p className="mt-2 text-sm text-muted-foreground">Twoje plany treningowe, od najnowszego. Wybierz plan, aby zobaczyć dni i ćwiczenia.</p></div>
-    <Button asChild><Link to="/plany/nowy"><Plus size={16} aria-hidden="true" />Nowy plan</Link></Button>
+    <PageHeader eyebrow="Od planu do działania" title="Moje plany" description="Twoje zestawy ćwiczeń w jednym miejscu. Otwórz plan, sprawdź jego ocenę lub ułóż nowy cykl." action={<Button asChild><Link to="/plany/nowy"><Plus size={16} aria-hidden="true" />Nowy plan</Link></Button>} />
     {typeof state?.notice === 'string' && <Notice>{state.notice}</Notice>}
     <ResourceStatus loading={loading} error={error} onRetry={reload} label="Wczytywanie planów…" />
     {!loading && !error && data && (data.length === 0 ?

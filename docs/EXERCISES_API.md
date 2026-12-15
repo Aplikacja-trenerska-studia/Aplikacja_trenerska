@@ -2,6 +2,8 @@
 
 `GET /api/exercises` zwraca wspólny katalog ćwiczeń dla zalogowanych kont `USER`, `TRAINER` i `ADMIN`. Wymagany nagłówek: `Authorization: Bearer <JWT>`. Dostęp wymaga aktywnego konta i aktualnej sesji; chroni go filtr JWT oraz `@PreAuthorize`.
 
+`GET /api/exercises/{id}` zwraca pojedynczy `ExerciseResponse` z tego samego katalogu i wymaga tych samych uprawnień. Nieznane ID daje `404`; błędny format ID `400`. Pełna referencja wraz z OpenAPI: [API.md](API.md).
+
 ## Filtry
 
 Wszystkie parametry są opcjonalne i łączą się warunkiem AND.
@@ -36,12 +38,20 @@ Przy przesyłaniu zapytania klient powinien kodować parametry URL, np. przez `U
     "name": "Pompki klasyczne",
     "muscleGroup": "CHEST",
     "type": "HOME",
-    "description": "W podporze na dłoniach i stopach opuszczaj tułów przez ugięcie łokci, następnie wracaj do pozycji wyjściowej. Bez dodatkowego sprzętu."
+    "description": "W podporze na dłoniach i stopach opuszczaj tułów przez ugięcie łokci, następnie wracaj do pozycji wyjściowej. Bez dodatkowego sprzętu.",
+    "guide": {
+      "key": "classic-push-up",
+      "movementPattern": "HORIZONTAL_PUSH",
+      "compound": true,
+      "equipment": [],
+      "instructions": ["Pozycja początkowa", "Wykonanie ruchu", "Powrót"],
+      "tips": ["Pierwsza wskazówka", "Druga wskazówka"]
+    }
   }
 ]
 ```
 
-Zwracane pola to `id`, `name`, `muscleGroup`, `type`, `description`; opis może być `null` dla wpisów bez opisu. Odpowiedź nie zawiera relacji do autora ani danych konta. Brak dopasowań daje `[]` ze statusem `200`.
+Zwracane pola to `id`, `name`, `muscleGroup`, `type`, `description`, `guide`; opis może być `null` dla wpisów bez opisu, a `guide` może być `null` dla ćwiczenia bez dopasowanej instrukcji. Powyższe teksty instrukcji ilustrują kształt odpowiedzi; treść pobieraj z API. Instrukcja zawiera klucz poradnika i lokalnej ilustracji, wzorzec ruchu, oznaczenie ruchu wielostawowego oraz tablice sprzętu, kroków i wskazówek. Rysunek z fazami i miniatura WebP są dostarczonymi zasobami frontendu, opisanymi w [EXERCISE_MEDIA.md](EXERCISE_MEDIA.md); publiczny manifest `tools/exercise-media.manifest.json` zawiera ich pliki, prompty i źródła. Nazwy mięśni i etykiety faz należą do wygenerowanego indeksu TypeScript frontendu, bez nowych pól backendowego DTO `guide`; endpoint nie generuje obrazów. Odpowiedź nie zawiera relacji do autora ani danych konta. Brak dopasowań daje `[]` ze statusem `200`.
 
 Lista jest sortowana rosnąco po nazwie bez rozróżniania wielkości liter, z ID jako rozstrzygnięciem remisu. Kolejność znaków zależy od ustawień porównywania tekstu w bazie. Endpoint zwraca wszystkie dopasowania; obecny katalog startowy ma 48 wpisów i nie używa paginacji.
 

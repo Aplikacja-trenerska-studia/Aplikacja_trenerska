@@ -12,7 +12,7 @@ Wszystkie operacje wymagają `Authorization: Bearer <JWT>`. Role `USER`, `TRAINE
 | PUT | `/api/plans/{id}` | `200`, szczegóły po pełnym zastąpieniu nazwy, opisu, dni i wpisów ćwiczeń. |
 | DELETE | `/api/plans/{id}` | `204`, bez treści; usuwa plan oraz jego dni i wpisy ćwiczeń. Katalog pozostaje. |
 
-Brak planu i próba dostępu do cudzego planu dają ten sam `404` z komunikatem `Nie znaleziono planu`. Dotyczy to również cudzego planu z `is_shared=true` w bazie; udostępnianie jest zakresem S4. Kolejne usunięcie już usuniętego planu daje `404`.
+Brak planu i próba dostępu do cudzego planu dają ten sam `404` z komunikatem `Nie znaleziono planu`. Dotyczy to również cudzego planu z `is_shared=true` w bazie; podgląd linku używa odrębnego API opisanego w [SPRINT4.md](SPRINT4.md#udostępnianie-planów). Kolejne usunięcie już usuniętego planu daje `404`.
 
 ## Treść POST / PUT
 
@@ -49,9 +49,11 @@ PUT wymaga kompletnej zawartości planu. Plan zachowuje ID, właściciela i czas
 
 ## Odpowiedzi
 
-Lista zwraca podsumowania: `id`, `name`, `description`, `createdAt`.
+Lista zwraca podsumowania: `id`, `name`, `description`, `createdAt`, `shared`.
 
-POST, GET szczegółów i PUT zwracają dodatkowo `days`. Każdy dzień ma `id`, `name`, `dayIndex` i `exercises`. Wpis ćwiczenia ma `id`, `orderIndex`, `sets`, `reps`, `weight` oraz `exercise` z polami `id`, `name`, `muscleGroup`, `type`, `description`. Odpowiedzi nie zawierają encji ani danych konta właściciela/autora.
+POST, GET szczegółów i PUT zwracają dodatkowo `shareToken` (lub `null`) oraz `days`. Każdy dzień ma `id`, `name`, `dayIndex` i `exercises`. Wpis ćwiczenia ma `id`, `orderIndex`, `sets`, `reps`, `weight` oraz `exercise` z polami `id`, `name`, `muscleGroup`, `type`, `description` i opcjonalnym `guide`. Odpowiedzi nie zawierają encji ani danych konta właściciela/autora. PUT zachowuje `shared` i `shareToken`; zmienia je odrębne API udostępniania.
+
+`GET /api/plans/{id}/assessment?goal=GENERAL_FITNESS` zwraca ocenę struktury własnego planu dla celu `GENERAL_FITNESS`, `STRENGTH` lub `HYPERTROPHY`. Domyślny cel to `GENERAL_FITNESS`; operacja nie zmienia planu. Zakres to jeden cykl planu, bez założenia częstotliwości tygodniowej. Kontrakt składowych, założeń i sugestii: [API.md](API.md#ocena-planu).
 
 Mapowanie DTO odbywa się w transakcji serwisu. Dni i ćwiczenia są zwracane w kolejności indeksów również bezpośrednio po zapisie.
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Notice } from '@/components/ui/notice'
+import { UnsavedChangesDialog } from '@/components/ui/UnsavedChangesDialog'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { ExercisePicker } from '@/components/workout/ExercisePicker'
 import { apiFetch } from '@/lib/api'
 import { moveItem, newDraftDay, newDraftEntry, planToDraft, validatePlanDraft, type DraftDay, type PlanDraft } from '@/lib/plan-draft'
@@ -27,12 +29,7 @@ export function PlanEditor({ catalog, plan }: { catalog: Exercise[]; plan?: Work
   const summary = useRef<HTMLDivElement>(null)
   const dirty = JSON.stringify(initial) !== JSON.stringify(draft)
 
-  useEffect(() => {
-    if (!dirty) return
-    function warn(event: BeforeUnloadEvent) { event.preventDefault(); event.returnValue = '' }
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
+  const guard = useUnsavedChanges(dirty)
 
   function change(update: (current: PlanDraft) => PlanDraft) {
     setDraft(update); setErrors({}); setError('')
@@ -52,6 +49,7 @@ export function PlanEditor({ catalog, plan }: { catalog: Exercise[]; plan?: Work
     setSaving(true); setErrors({}); setError('')
     try {
       const saved = await apiFetch<WorkoutPlan>(plan ? `/api/plans/${plan.id}` : '/api/plans', { method: plan ? 'PUT' : 'POST', body: JSON.stringify(result.payload) })
+      guard.allowLeave()
       navigate(`/plany/${saved.id}`, { replace: true, state: { notice: plan ? 'Zmiany zostały zapisane.' : 'Plan został utworzony.' } })
     } catch (failure) {
       const problem = failure as ApiError
@@ -59,10 +57,11 @@ export function PlanEditor({ catalog, plan }: { catalog: Exercise[]; plan?: Work
     } finally { setSaving(false) }
   }
   function cancel() {
-    if (!dirty || window.confirm('Odrzucić niezapisane zmiany w planie?')) navigate(plan ? `/plany/${plan.id}` : '/plany')
+    navigate(plan ? `/plany/${plan.id}` : '/plany')
   }
 
   return <form onSubmit={submit} noValidate className="space-y-6">
+    <UnsavedChangesDialog blocker={guard.blocker} />
     <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Twój trening</p><h1 className="text-3xl font-semibold tracking-tight">{plan ? 'Edytuj plan' : 'Nowy plan'}</h1><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Nazwij plan, dodaj dni i wybierz ćwiczenia. Kolejność możesz zmieniać strzałkami.</p></div>
     {error && <div ref={summary} tabIndex={-1}><Notice variant="error">{error} Wpisane dane pozostają w formularzu.</Notice></div>}
     <fieldset disabled={saving} className="min-w-0 space-y-6">

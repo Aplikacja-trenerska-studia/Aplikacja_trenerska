@@ -4,10 +4,20 @@ Projekt studencki (UE Katowice). Stack: Spring Boot, PostgreSQL/TimescaleDB, Rea
 
 Wersja online: **[aplikacja-trenerska.vercel.app](https://aplikacja-trenerska.vercel.app)**.
 
+## Końcowy sprint
+
+Implementacja S5 została zakończona i obejmuje 48 indywidualnie wygenerowanych rysunków instruktażowych z fazami ruchu, zaznaczonymi mięśniami i osobnymi instrukcjami, spokojniejszy interfejs na komputer i telefon, dwie fotografie editorial na stronie głównej i pulpicie oraz ocenę struktury planu z wyborem celu i propozycjami zmian. Kontrola 100 plików WebP, 50/50 testów frontendu, lint i produkcyjny build Docker przeszły; test wszystkich 48 miniatur i 48 pełnych ilustracji oraz niezależny odbiór przy 1440 i 375 px zakończyły się powodzeniem. Opis funkcji i faktycznie wykonanych kontroli: [SPRINT5.md](docs/SPRINT5.md). Publikację rozpoczęto 15.12.2026; jej osobny status jest w [SPRINT5.md](docs/SPRINT5.md) i [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+- **Ćwiczenia**: otwórz kartę w `/cwiczenia`, aby zobaczyć rysunek z fazami ruchu, legendę i nazwy mięśni, potrzebny sprzęt, kroki wykonania oraz wskazówki. Ilustrację można powiększyć. Poradniki są też w szczegółach planu i formularzu treningu.
+- **Ocena planu**: w szczegółach własnego planu wybierz **Oceń plan**. Analiza dotyczy jednego pełnego cyklu dni, z celem ogólnej sprawności, siły lub rozbudowy mięśni. [Reguły punktacji](docs/PLAN_ASSESSMENT.md).
+- **API**: pełny [opis endpointów](docs/API.md), lokalny Swagger `http://localhost:8080/swagger-ui` i OpenAPI `http://localhost:8080/api-docs`. Swagger ma autoryzację JWT; profil produkcyjny nadal wyłącza oba adresy dokumentacji.
+
+Ilustracje WebP lossless 1536 × 1024 px, miniatury 640 × 427 px (jakość 90) i poradniki są dostarczonymi lokalnymi zasobami aplikacji. Rysunki powstały osobno we wbudowanym `image_gen` według wzorca użytkownika; aplikacja nie wywołuje API generowania ani zewnętrznego API mediów podczas działania. Czarno-białe rysunki pokazują dwie fazy i pomarańczowe pola mięśni; burpee bez pompki ma pięć faz w układzie 3 + 2. Nazwy mięśni i etykiety faz są tekstem frontendu, a kroki wykonania pozostają osobnym poradnikiem. Backendowe DTO `guide` zachowuje dotychczasowe pola. Ta zmiana nie wymaga nowych zmiennych Vercela ani migracji Supabase; schemat pozostaje na V10. Wdrożenie kodu rozliczamy osobno od sprawdzeń lokalnych.
+
 ## Wymagania
 
 - Java 21, Maven (wrapper w `backend/`)
-- Node.js 22+ (frontend)
+- Node.js 22.12+ lub 24+ (frontend)
 - Docker Desktop (opcjonalnie — pełny stack)
 
 ## Uruchomienie (Docker)
@@ -121,4 +131,9 @@ Konfiguracja i [checklista wdrożenia](docs/DEPLOYMENT.md#5-sprawdź-wdrożenie)
 - [WORKOUT_FRONTEND.md](docs/WORKOUT_FRONTEND.md) — listy, kreator, edycja i usuwanie planów, walidacja i pełny test przeglądarkowy
 - [SPRINT3.md](docs/SPRINT3.md) — wyniki, pomiary, wykresy, grupy, zaproszenia i przypisywanie planów; API i testy
 - [SPRINT4.md](docs/SPRINT4.md) — kalkulatory, kalendarz z przypomnieniami, statystyki, udostępnianie planów i dashboard; API i testy
+- [SPRINT5.md](docs/SPRINT5.md) — końcowy sprint, poprawki, oprawa wizualna i stan weryfikacji
+- [API.md](docs/API.md) — pełna dokumentacja API, JWT, przykłady, limity i błędy
+- [PLAN_ASSESSMENT.md](docs/PLAN_ASSESSMENT.md) — cele, reguły i ograniczenia oceny planu
+- [EXERCISE_MEDIA.md](docs/EXERCISE_MEDIA.md) — 48 ilustracji ćwiczeń, fazy, mięśnie, miniatury, poradniki i kontrola lokalnych zasobów
+- [Dane przykładowe](tools/sample-data/README.md) — operatorowe SQL dla kont użytkownika i trenera oraz kontrola statystyk
 - [DEPLOYMENT.md](docs/DEPLOYMENT.md) — Vercel, Supabase, SMTP, zmienne środowiskowe i sprawdzenie wdrożenia

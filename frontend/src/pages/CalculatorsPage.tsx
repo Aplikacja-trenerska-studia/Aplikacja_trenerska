@@ -32,6 +32,7 @@ function OneRepMaxCard() {
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (busy) return
+    setResult(null)
     const { query, error: invalid } = oneRepMaxQuery(weight, reps)
     if (!query) { setError(invalid || ''); return }
     setBusy(true); setError('')
@@ -48,8 +49,8 @@ function OneRepMaxCard() {
     <CardContent className="space-y-5">
       <form onSubmit={submit} noValidate>
         <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <div className="min-w-0 space-y-2"><Label htmlFor="orm-weight">Ciężar (kg)</Label><Input id="orm-weight" inputMode="decimal" placeholder="np. 80" value={weight} onChange={(event) => setWeight(event.target.value)} /></div>
-          <div className="min-w-0 space-y-2"><Label htmlFor="orm-reps">Powtórzenia (1–20)</Label><Input id="orm-reps" inputMode="numeric" placeholder="np. 5" value={reps} onChange={(event) => setReps(event.target.value)} /></div>
+          <div className="min-w-0 space-y-2"><Label htmlFor="orm-weight">Ciężar (kg)</Label><Input id="orm-weight" inputMode="decimal" placeholder="np. 80" value={weight} onChange={(event) => { setWeight(event.target.value); setResult(null); setError('') }} /></div>
+          <div className="min-w-0 space-y-2"><Label htmlFor="orm-reps">Powtórzenia (1–20)</Label><Input id="orm-reps" inputMode="numeric" placeholder="np. 5" value={reps} onChange={(event) => { setReps(event.target.value); setResult(null); setError('') }} /></div>
           <Button type="submit">{busy ? 'Liczenie…' : 'Oblicz'}</Button>
         </fieldset>
       </form>
@@ -77,11 +78,12 @@ function CaloriesCard() {
   const [result, setResult] = useState<CalorieResult | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const update = (change: Partial<CalorieForm>) => setForm((current) => ({ ...current, ...change }))
+  const update = (change: Partial<CalorieForm>) => { setForm((current) => ({ ...current, ...change })); setResult(null); setError('') }
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (busy) return
+    setResult(null)
     const { query, error: invalid } = caloriesQuery(form)
     if (!query) { setError(invalid || ''); return }
     setBusy(true); setError('')

@@ -31,6 +31,11 @@ public class ExerciseService {
         this.mapper = mapper;
     }
 
+    public ExerciseResponse get(Long id) {
+        return exercises.findById(id).map(mapper::toResponse)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono ćwiczenia"));
+    }
+
     public List<ExerciseResponse> findExercises(MuscleGroup muscleGroup, ExerciseType type, String q) {
         String query = q == null ? "" : q.strip();
         if (query.length() > 160) {

@@ -1,0 +1,1707 @@
+{
+  "version": 1,
+  "generator": "image_gen",
+  "style": {
+    "primaryMuscleColor": "#e87532",
+    "secondaryMuscleColor": "#f5bf91",
+    "background": "#ffffff"
+  },
+  "assets": [
+    {
+      "key": "barbell-bench-press",
+      "name": "Wyciskanie sztangi na ławce poziomej",
+      "file": "frontend/public/exercise-illustrations/barbell-bench-press.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/barbell-bench-press-thumb.webp",
+      "sha256": "b3eb01b8bf92fc698c8dfa7df6bdcb2900f23f991219133dbea4b8f7caa2f105",
+      "thumbnailSha256": "5a8cbdf5b57c4ea39dd7143fce5b05053d30ff8de81625a534d403fb243adce6",
+      "phaseLabels": [
+        "Wyprost ramion",
+        "Opuszczanie sztangi"
+      ],
+      "primaryMuscles": [
+        "mięsień piersiowy większy"
+      ],
+      "secondaryMuscles": [
+        "mięsień trójgłowy ramienia",
+        "przednia część mięśnia naramiennego"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-d985356d-a43e-4b0c-b486-eb9aa96c7e8e.png",
+        "prompt": "Use case: scientific-educational. Reference1 is an EDIT TARGET. Keep its exact two-panel line-art style, left drawing, white background, spacing, athlete identity, chest orange and assistance paleorange, all equipment and dimensions1536x1024. Change ONLY right drawing bench-press lower phase: lower its same continuous barbell until just2cmabove LOWER STERNUM at lower chest, with both elbows bent and below the upper torso line beside bench, wrists straight and vertically over elbows. Hands grip bar slightly wider than shoulders. Both shoulders/head/glutes stay on bench and feet flat. The right phase must show a clearly larger elbow bend and bar close to chest compared with the left straight-arm phase. Preserve anatomical muscle boundaries and all other details. No text/arrows/labels, no extra limbs or bars."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dumbbell-fly",
+      "name": "Rozpiętki z hantlami na ławce",
+      "file": "frontend/public/exercise-illustrations/dumbbell-fly.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dumbbell-fly-thumb.webp",
+      "sha256": "019ed0db11c02932a71d3b4b703906b8c5f0d7b5c1d6609389c55fe27f2d13aa",
+      "thumbnailSha256": "2585edb8043125a5eaef1a8cc886f26d7448a328ea16d6de57515dabddabc57c",
+      "phaseLabels": [
+        "Hantle nad klatką",
+        "Ramiona rozłożone"
+      ],
+      "primaryMuscles": [
+        "Mięśnie piersiowe większe"
+      ],
+      "secondaryMuscles": [
+        "Przednie części mięśni naramiennych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-88d78c94-98cf-4c9a-a94a-a6fb16315a42.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. DUMBBELL FLY ON FLAT BENCH. Elevated three-quarter front view from foot end so both arms and both weights clearly visible. Same flat horizontal bench each half. Head, back, butt supported, both shoes planted. LEFT: two dumbbells together above chest, elbows gently flexed 20 degrees, palms facing each other. RIGHT: arms opened symmetrically wide to sides at chest height, same gentle elbow bend, one dumbbell far to each side. Do not depict press with sharply bent elbows. Primary orange: two anatomically bounded pectoralis major chest muscles only. Secondary pale orange: small anterior deltoid shoulder caps. Crucial distinction from pressing: RIGHT pose BOTH elbows are ALMOST STRAIGHT, only 15–20degrees of flexion. Draw each arm as a long gently curved line extending WIDE horizontally from shoulder to dumbbell. Both dumbbells must be at CHEST LEVEL, far OUTSIDE the elbows, not high above elbows; do not make forearms point upward. Use an elevated overhead three-quarter view so both wide nearly straight arms and their dumbbells are unoccluded. This is fly horizontal adduction, not a chest press. All four dumbbells (two in each phase) and every arm visible.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/21/lying-chest-fly/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "classic-push-up",
+      "name": "Pompki klasyczne",
+      "file": "frontend/public/exercise-illustrations/classic-push-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/classic-push-up-thumb.webp",
+      "sha256": "d8bdb9f33bfa786597ea1f42af1d41478cc48c1c5d03c7fdda68ae56fdb6070f",
+      "thumbnailSha256": "79082cd56164c6b9b58992845b3904fe8c569849701da242f654b43a3531fbaa",
+      "phaseLabels": [
+        "Podpór przodem",
+        "Opuszczenie klatki"
+      ],
+      "primaryMuscles": [
+        "Mięśnie piersiowe większe"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie trójgłowe ramion",
+        "Przednie części mięśni naramiennych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-1121f53d-8e8c-432f-8bea-4b530fc699ea.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. CLASSIC PUSH-UP. Same low three-quarter front-side viewpoint both halves, reveals chest, shoulders and backs of arms. Feet away to left, head to right within each half. LEFT: straight-arm plank, palms slightly wider than shoulders, body supported on palms and toes. RIGHT: lowered chest hovering above floor, elbows bent 90 degrees diagonally back at about 45 degrees from torso, both hands stay at same spacing. Head, shoulders, hips, knees, heels in one straight line in both phases. Primary orange: pectoralis major chest muscles. Secondary pale orange: triceps backs of upper arms and anterior deltoid caps. No colored abdomen.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/push-up"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "wall-push-up",
+      "name": "Pompki przy ścianie",
+      "file": "frontend/public/exercise-illustrations/wall-push-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/wall-push-up-thumb.webp",
+      "sha256": "13d58976f24136f020d38b88fa93f19b77acb34679436a2cf5723930b0a99a68",
+      "thumbnailSha256": "82ce0278babf65887d19b3cdd27dadb821b901133879c6b19adb6d96ea116309",
+      "phaseLabels": [
+        "Podpór o ścianę",
+        "Zbliżenie do ściany"
+      ],
+      "primaryMuscles": [
+        "Mięśnie piersiowe większe"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie trójgłowe ramion",
+        "Przednie części mięśni naramiennych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-9ac48bc5-cdcc-4cc5-959a-6e1ca0066bf1.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. WALL PUSH-UP. Each half includes a short simple vertical grey wall plane ONLY as required equipment. Male faces wall on right, shown from three-quarter front-side view to see chest. Both feet flat on ground well back from wall, same location each half, torso aligned with legs. LEFT: both palms on wall at chest height, arms extended, straight body tilted toward wall. RIGHT: elbows visibly bent backward, straight entire body inclines toward wall, chest and face near wall. No bending at hips, no raised heels. Primary orange: pectoralis major chest muscles only. Secondary pale orange: anterior deltoid and triceps.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/push-up"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "barbell-row",
+      "name": "Wiosłowanie sztangą w opadzie",
+      "file": "frontend/public/exercise-illustrations/barbell-row.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/barbell-row-thumb.webp",
+      "sha256": "2a4ff00936bb2258d932e627487c7562f34bf3b93e32823d6142f19dd53cec6b",
+      "thumbnailSha256": "99165871ac46f47d949c6fbddcf7f99e1795ac7bc441b51f233dac81caa5ada9",
+      "phaseLabels": [
+        "Ramiona wyprostowane",
+        "Sztanga przy brzuchu"
+      ],
+      "primaryMuscles": [
+        "Mięśnie najszersze grzbietu",
+        "Mięśnie równoległoboczne",
+        "Środkowe części mięśni czworobocznych"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie dwugłowe ramion",
+        "Tylne części mięśni naramiennych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-9fa8d659-de69-43c2-a7ff-84ce9a6a1104.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey.  STRICT BENT OVER BARBELL ROW, camera at EXACT SIDE VIEW with a slight FRONT angle. Both figures face right. Strong hip hinge, back nearly horizontal, knees softly bent, feet grounded. LEFT: both arms straight down vertically, bar hanging below shoulders at knee height. RIGHT: BOTH elbows deeply bent about90degrees; BOTH upper arms are pulled BACK and point almost horizontally backward toward hip; the NEAR elbow is visibly behind and ABOVE the ribcage, and the NEAR forearm points vertically DOWN to hand at the abdomen. Bar touches abdomen at same height as bent forearm bottom. Show a clear triangular bend in the near arm, not a straight arm. Same fixed torso and legs in both panels. Each barbell has two grey plates and both hands gripping same straight bar overhand; hands offset in perspective but connected. Anatomical orange patches only on the visible latissimus at lateral back and visible rhomboid/middle trapezius surface, paleorange on posterior deltoid and biceps where visible. Do not rotate around to a back view; prioritize accurate elbow flexion and bar against belly.",
+        "references": [
+          "https://acefitnessmediastorage.blob.core.windows.net/webcontent/April2018/ACE_BackExerStudy.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "lat-pulldown",
+      "name": "Ściąganie drążka wyciągu górnego",
+      "file": "frontend/public/exercise-illustrations/lat-pulldown.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/lat-pulldown-thumb.webp",
+      "sha256": "20065cb0a844aa2a69a7be541daee8167283167dab35016f83666b3481279f08",
+      "thumbnailSha256": "4cad267b3e1e060ec0a3b19574378d4e4d1a3f586b85afb1d83d9b066ec87165",
+      "phaseLabels": [
+        "Drążek nad głową",
+        "Drążek przy klatce"
+      ],
+      "primaryMuscles": [
+        "Mięśnie najszersze grzbietu"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie dwugłowe ramion",
+        "Mięśnie obłe większe"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-05883258-5d25-4b4c-9071-5d2a42d4fc1e.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey.  FRONT LAT PULLDOWN, viewed from THREE-QUARTER FRONT-SIDE, NEVER from behind. We must see athlete's FACE, pectoral outline and chest, so bar in front is unambiguous. Full seated figure with feet flat, thighs secured under thigh pad, high lat machine with visible top pulley, cable connected to center of wide bar and weight stack, all equipment visible each half. LEFT arms nearly straight overhead, wide OVERHAND pronated grip, torso upright. RIGHT elbows bent down at sides, bar visibly IN FRONT of upper chest below the chin and BELOW face, no bar behind neck. Both forearms near vertical. Only slight backward torso lean. Primary orange must color visible lateral portions of LATISSIMUS DORSI just below posterior armpits and along side of back, NOT pectorals/chest and NOT whole abdomen. Secondary paleorange biceps on front upper arms and teresmajor small patches where visible. The same side-front camera and same machine in both panels, do not rotate camera.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "seated-band-row",
+      "name": "Wiosłowanie gumą w siadzie",
+      "file": "frontend/public/exercise-illustrations/seated-band-row.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/seated-band-row-thumb.webp",
+      "sha256": "3813be73062b99d833c5fdae1e989181ce48689532c2201026cea7362b86e881",
+      "thumbnailSha256": "5782b4896d122039239323b2103641a58e9065bccd33c38df51baa2988935a91",
+      "phaseLabels": [
+        "Ramiona przed sobą",
+        "Dłonie przy bokach"
+      ],
+      "primaryMuscles": [
+        "Mięśnie najszersze grzbietu",
+        "Mięśnie równoległoboczne",
+        "Środkowe części mięśni czworobocznych"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie dwugłowe ramion",
+        "Tylne części mięśni naramiennych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-6dc14bff-9c88-4665-9078-7fc18717ba7d.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. SEATED RESISTANCE BAND ROW ON FLOOR. Same three-quarter REAR-SIDE view shows back, both hands, whole legs and band. Sitting tall, legs extended forward with knees mildly bent, neutral back does not change angle. One long grey resistance band anchored securely around BOTH shoe midfeet, with two clearly visible continuous band strands reaching hands, not a cable machine. LEFT: arms extended toward feet, one band end in each hand. RIGHT: hands beside waist, elbows pulled backward tight to ribs, band taut. Orange actual latissimus and rhomboid/middle trapezius areas on back, not the whole torso. Pale orange posterior deltoid caps and visible biceps.",
+        "references": [
+          "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/seated-row/vid-20084688"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "overhand-pull-up",
+      "name": "Podciąganie nachwytem na drążku",
+      "file": "frontend/public/exercise-illustrations/overhand-pull-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/overhand-pull-up-thumb.webp",
+      "sha256": "5f0ad95d06bf427905b2324132dc1cdcd56bc6297030770f2c0bf5cba6039fff",
+      "thumbnailSha256": "4e96f023df6f564666073644bf9e3d552a8ad1b66db12535797cc315433c429d",
+      "phaseLabels": [
+        "Zwis na drążku",
+        "Podciągnięcie do drążka"
+      ],
+      "primaryMuscles": [
+        "Mięśnie najszersze grzbietu"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie dwugłowe ramion",
+        "Mięśnie ramienne",
+        "Mięśnie obłe większe"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-e35f8cc5-e558-4f05-8dba-efbec5cf0d88.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. STRICT OVERHAND PULL-UP ON FIXED BAR. Rear three-quarter view both halves reveals muscular back. Simple securely mounted horizontal overhead pull-up bar on sturdy minimal grey supports, whole bar visible. LEFT: passive-to-active stable hanging position, both arms straight overhead, wide pronated overhand grip, body suspended, legs gently bent back and feet not touching ground. RIGHT: body pulled upward until chin is above the same bar, elbows bent down toward ribs, legs in same stable position, no swinging. Orange: clearly anatomically bounded latissimus dorsi on outer back, not all upper back or arms. Pale orange: small teres major at posterior armpits and visible biceps/brachialis upper-arm portions. Two arms, both hands securely over bar.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/pull-up"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dumbbell-overhead-press",
+      "name": "Wyciskanie hantli nad głowę",
+      "file": "frontend/public/exercise-illustrations/dumbbell-overhead-press.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dumbbell-overhead-press-thumb.webp",
+      "sha256": "b541e7e381aa0ea4e101b16e7f1c0c6adb0083567fbe2cceacecb7d7436202ac",
+      "thumbnailSha256": "da0fdc84d3bfc191f5f86d2d85497692730b4af0bdaa741a4ffce8703327a42c",
+      "phaseLabels": [
+        "Hantle przy barkach",
+        "Wyciskanie nad głowę"
+      ],
+      "primaryMuscles": [
+        "Przednie części mięśni naramiennych",
+        "Środkowe części mięśni naramiennych"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie trójgłowe ramion"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-d4b4fd1d-1b94-462d-9287-76d9b4dc3c46.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. STANDING DUMBBELL OVERHEAD SHOULDER PRESS. Front three-quarter viewpoint. Feet planted hip width, upright neutral spine, ribs down, no arch. Exactly two dumbbells, one in each hand. LEFT: dumbbells at shoulder height, elbows bent about 90 degrees below weights, forearms vertical. RIGHT: both dumbbells pressed overhead, elbows almost fully extended, arms beside ears, wrists stacked above shoulders. Same feet and trunk posture. Orange primary only anatomically bounded anterior and middle deltoid shoulder caps; do not color chest or whole arms orange. Pale orange triceps along backs of upper arms where visible. Entire dumbbells above head in frame.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/9074/smart-shoulder-solutions-an-evidence-based-approach-to-training-the-deltoids/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dumbbell-lateral-raise",
+      "name": "Unoszenie hantli bokiem",
+      "file": "frontend/public/exercise-illustrations/dumbbell-lateral-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dumbbell-lateral-raise-thumb.webp",
+      "sha256": "8807606d56b013b7de565b392a407e86721744792126049ef769b6d76d0957de",
+      "thumbnailSha256": "1c7ef2f09fe79268102a01c8500a4c0975df382c1cfd428a24a2f56a622ddd5a",
+      "phaseLabels": [
+        "Hantle przy bokach",
+        "Ramiona na wysokości barków"
+      ],
+      "primaryMuscles": [
+        "Środkowe części mięśni naramiennych"
+      ],
+      "secondaryMuscles": [
+        "Górne części mięśni czworobocznych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-6bfba61f-f760-4d75-8ad9-7b1f5746d1ef.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. STANDING DUMBBELL LATERAL RAISE. Front view slightly turned three-quarter. LEFT: two small grey dumbbells alongside thighs, arms relaxed with slight 15 degree elbow bend, palms facing thighs. RIGHT: both arms lifted out to the sides at shoulder height, elbows softly bent, wrists neutral, hands slightly below elbows, shoulders down, no shrug, no torso swing. Full width of outstretched arms comfortably inside RIGHT half. Orange primary: lateral/middle deltoid rounded shoulder patches only, not chest or upper arms. Pale orange: limited upper trapezius muscle at neck-to-shoulder slope where visible. Same stable feet and upright body.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "pike-push-up",
+      "name": "Pompki w pozycji pike",
+      "file": "frontend/public/exercise-illustrations/pike-push-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/pike-push-up-thumb.webp",
+      "sha256": "03d320cea3d0315dbc37a73175adb34c2f1c5bdece714c6b206b09da91bd4923",
+      "thumbnailSha256": "0349e808430805e21c9b778ce3d9e7fac93487f61a81c755cfc14b045d9b1ce6",
+      "phaseLabels": [
+        "Biodra wysoko",
+        "Opuszczenie głowy"
+      ],
+      "primaryMuscles": [
+        "Przednie części mięśni naramiennych",
+        "Środkowe części mięśni naramiennych"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie trójgłowe ramion"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-c677bed0-04d6-4317-8737-b52812dcbdbe.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. PIKE PUSH-UP. Low three-quarter side view both phases. Both palms and both toes planted, hips very high in a clear inverted V, legs nearly straight with soft knees, heels lifted slightly. LEFT: elbows straight and torso slopes sharply downward from high hips to shoulders, head between arms. RIGHT: same high hips and feet position, elbows bent diagonally back, head lowered hovering just above floor slightly in front of hands, no weight on head. Do not show regular plank push-up, do not flatten hips, no headstand. Orange bounded anterior and middle deltoid shoulder muscle caps. Pale orange backs of upper arms triceps. Chest and abdomen white.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/pike-push-up"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bottle-lateral-raise",
+      "name": "Unoszenie ramion bokiem z butelkami",
+      "file": "frontend/public/exercise-illustrations/bottle-lateral-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bottle-lateral-raise-thumb.webp",
+      "sha256": "429a36269e2691991087032f8c1494f3a89e0a11093660139afc377c733ea8a9",
+      "thumbnailSha256": "ac134ecd28145a626d9bdc13f91100fbbf4148b8c8462fd7fa6496807659401a",
+      "phaseLabels": [
+        "Butelki przy bokach",
+        "Ramiona na wysokości barków"
+      ],
+      "primaryMuscles": [
+        "Środkowe części mięśni naramiennych"
+      ],
+      "secondaryMuscles": [
+        "Górne części mięśni czworobocznych"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-b92653cf-06b7-45c4-b017-fd0f80b20733.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. STANDING LATERAL RAISE WITH WATER BOTTLES, NOT DUMBBELLS. Front view slightly turned three-quarter. Exactly TWO identical closed water bottles drawn as light-grey transparent plastic outlines with caps, no labels, one held in each hand. LEFT: bottles alongside thighs, arms relaxed with slight elbow bend, palms facing thighs. RIGHT: both arms out to sides at shoulder height, elbows softly bent, wrists neutral, hands slightly below elbows, shoulders down. Full width fits RIGHT half. Orange only anatomically bounded lateral/middle deltoid shoulder caps. Pale orange small upper trapezius at neck-to-shoulder slopes. Do not color chest or whole arms. Same stable feet and upright posture.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "barbell-curl",
+      "name": "Uginanie ramion ze sztangą",
+      "file": "frontend/public/exercise-illustrations/barbell-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/barbell-curl-thumb.webp",
+      "sha256": "9ce0411e708c3dad59be31e2273f11bd710bb67e209b160b02cada3787893f39",
+      "thumbnailSha256": "e2c5ee7690ad90097dbdbe94b5af3e031f44eade6c7dafe529d4286a3b293f4d",
+      "phaseLabels": [
+        "Sztanga przy udach",
+        "Ugięcie łokci"
+      ],
+      "primaryMuscles": [
+        "Mięśnie dwugłowe ramion"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie ramienne",
+        "Mięśnie ramienno-promieniowe"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-58e08c21-755b-4913-b84f-d8c9aeeaa219.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey. STRICT STANDING BARBELL BICEPS CURL. Front three-quarter view. One straight grey barbell with modest identical plates at both ends per figure. Both hands shoulder-width SUPINATED UNDERHAND grip, palms up, elbows close to sides throughout, wrists straight. LEFT: arms nearly straight, bar just in front of upper thighs. RIGHT: elbows flexed about 110 degrees, bar near lower chest, upper arms remain vertical against torso. Same upright back and feet, no hip swing. Primary orange exactly biceps brachii on fronts of upper arms. Secondary pale orange small visible brachialis strips at outside of upper arms and brachioradialis on outer upper forearms. Shoulders, chest and abdomen white.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/9033/building-better-biceps-evidence-based-exercises-for-strength-and-function/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "hammer-curl",
+      "name": "Uginanie ramion z hantlami chwytem młotkowym",
+      "file": "frontend/public/exercise-illustrations/hammer-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/hammer-curl-thumb.webp",
+      "sha256": "5b5960221eb949200e0d206a48e233bcc7eacad1e9eba8f364ee7e1fb69c729b",
+      "thumbnailSha256": "7f496a0b640645474dbcca5bdc22dc256955dd415f73d2f6217f2e541da2a04c",
+      "phaseLabels": [
+        "Ramiona opuszczone",
+        "Ugięcie młotkowe"
+      ],
+      "primaryMuscles": [
+        "Mięsień ramienny",
+        "Mięsień ramienno-promieniowy"
+      ],
+      "secondaryMuscles": [
+        "Mięsień dwugłowy ramienia"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-57649d6b-28ab-4b70-b8df-2c0d41a98d03.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: STANDING TWO-DUMBBELL HAMMER CURL, both arms together. Same front three-quarter view on both figures so two arms and both separate dumbbells are visible. LEFT: upright with arms long down alongside hips, one dumbbell held in each hand with neutral grip, palms toward each other, dumbbell shafts vertical. RIGHT: elbows bent about110degrees and both dumbbells lifted near corresponding shoulders, palms still facing inward, thumbs up, no wrist rotation, upper arms pinned vertically beside ribs, trunk and hips perfectly still. Main ORANGE: visible brachialis strip on lateral lower upper arm and brachioradialis muscle belly on thumb-side proximal forearm; pale secondary: biceps brachii on front upper arm. Chest, abs, shoulders and legs white. Do not copy reference bench press pose/equipment.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/9033/building-better-biceps-evidence-based-exercises-for-strength-and-function/",
+          "https://www.theseus.fi/bitstream/10024/94472/1/Thesus.pdf",
+          "https://www.bodycraft.com/pdfs/exercise/PFTBook.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "band-curl",
+      "name": "Uginanie ramion z gumą",
+      "file": "frontend/public/exercise-illustrations/band-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/band-curl-thumb.webp",
+      "sha256": "6e226529c407bbc41e1367eac4ebc111997f79e83240d5bda7db86b75534faab",
+      "thumbnailSha256": "61324c614d42e61dcb2a4d33db8e3c0386744591d0ce21fd49dfc41cf8591cdd",
+      "phaseLabels": [
+        "Guma pod stopami",
+        "Ugięcie ramion"
+      ],
+      "primaryMuscles": [
+        "Mięsień dwugłowy ramienia"
+      ],
+      "secondaryMuscles": [
+        "Mięsień ramienny",
+        "Mięsień ramienno-promieniowy"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-e76daafb-860b-4865-aa1a-80dba614f36a.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: STANDING RESISTANCE BAND BICEPS CURL, same front three-quarter view on both figures. A long grey elastic band CENTER securely trapped UNDER BOTH FEET; one end in each hand, visible continuous band segments running from each foot up to its corresponding hand, no floating loose band. LEFT: upright tall with elbows almost straight and hands down beside thighs, palms facing forward/upward (supinated grip), light band tension. RIGHT: elbows flexed and hands brought near shoulders with palms facing body, bands stretched visibly longer, elbows stay close to ribs, upper arms vertical and torso still. ORANGE precisely both biceps brachii bellies on FRONT of upper arms; PALE ORANGE slim visible brachialis sides and brachioradialis proximal thumb-side forearms. No orange shoulders or chest. Entire feet, band and hands clearly visible. Reference supplied is visual style only.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/9033/building-better-biceps-evidence-based-exercises-for-strength-and-function/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bottle-curl",
+      "name": "Uginanie ramion z butelkami",
+      "file": "frontend/public/exercise-illustrations/bottle-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bottle-curl-thumb.webp",
+      "sha256": "b31c1ab562100a71d294412227cf23258c58eea51ab6bd8321a7ccac0e190475",
+      "thumbnailSha256": "6abed83a6de79d48fe97e539e8c67633f8037780bcfced28d71d9f4bcf00440a",
+      "phaseLabels": [
+        "Butelki opuszczone",
+        "Ugięcie ramion"
+      ],
+      "primaryMuscles": [
+        "Mięsień dwugłowy ramienia"
+      ],
+      "secondaryMuscles": [
+        "Mięsień ramienny",
+        "Mięsień ramienno-promieniowy"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-edf5d1a1-b2a4-49b0-a476-34b01715d1ee.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: STANDING BICEPS CURL WITH TWO WATER BOTTLES, one clearly recognizable closed capped water bottle in each hand, no dumbbells. Same front three-quarter view on both figures. LEFT: upright tall, arms almost straight down beside thighs, hands supinated with palms facing forward, each hand securely gripping middle of one bottle. RIGHT: elbows flexed about120degrees bringing the two separate capped bottles near shoulders, upper arms stay by ribs, palms toward body, no swinging or backward lean. Both feet flat and stationary. Orange anatomically bounded biceps brachii on front upper arms. Pale orange visible narrow brachialis and proximal brachioradialis, other body white. Bottles grey transparent-line rendering with simple cap, no writing. Reference is STYLE only, not bench press.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/9033/building-better-biceps-evidence-based-exercises-for-strength-and-function/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "cable-triceps-pushdown",
+      "name": "Prostowanie ramion na wyciągu górnym",
+      "file": "frontend/public/exercise-illustrations/cable-triceps-pushdown.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/cable-triceps-pushdown-thumb.webp",
+      "sha256": "c49b58cae9b6bfdaf3bb45b107777029ad9b747ad9efef7c61804a7ca64a00a4",
+      "thumbnailSha256": "22084676bdb80f9f335553868106a971783671713c9cf23604d4d05d4f8d8d70",
+      "phaseLabels": [
+        "Łokcie ugięte",
+        "Prostowanie łokci"
+      ],
+      "primaryMuscles": [
+        "Mięsień trójgłowy ramienia"
+      ],
+      "secondaryMuscles": [
+        "Mięsień łokciowy"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-0b50cd1e-144f-4a79-abd6-5f3258ac1a41.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: STANDING CABLE TRICEPS PUSHDOWN using short STRAIGHT BAR handle with overhand grip. Both figures shown SIDE-three-quarter enough to see posterior upper arm and both hands. Each figure has its OWN simple complete compact high-pulley cable tower, weight stack, upper pulley overhead. Taut cable runs from TOP pulley down to center of short straight bar actually held in both hands; connected physical mechanism. LEFT start: upright facing tower with slight hip hinge, elbows bent90degrees so forearms horizontal and bar near lower chest, upper arms alongside ribs. RIGHT work: same trunk and shoulder position, elbows now extended with short bar down at upper thighs, arms close to body; no shoulder swing or lean over handle. ORANGE triceps brachii on BACK of both upper arms, not biceps on front. Small PALE ORANGE anconeus area at outer back elbow only where visible. All other body white. Equipment not obscure working arms, full figure and entire tower contained in each half.",
+        "references": [
+          "https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "overhead-dumbbell-extension",
+      "name": "Wyciskanie francuskie hantla oburącz",
+      "file": "frontend/public/exercise-illustrations/overhead-dumbbell-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/overhead-dumbbell-extension-thumb.webp",
+      "sha256": "f5675f3b4e01957a5ce1366d19f38c4811d4bbf3e9f1ae8f19698aded3f16131",
+      "thumbnailSha256": "d5fd103f9c46a2ec0ab88d54b49b2df0d18e6919eab74068a6051417ee5bb50b",
+      "phaseLabels": [
+        "Hantel nad głową",
+        "Ugięcie za głowę"
+      ],
+      "primaryMuscles": [
+        "Mięsień trójgłowy ramienia (zwłaszcza głowa długa)"
+      ],
+      "secondaryMuscles": [
+        "Mięsień łokciowy"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-c1833fac-18e9-41c7-9b89-29815b9031fb.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: STANDING TWO-HAND OVERHEAD DUMBBELL TRICEPS EXTENSION with ONE SINGLE dumbbell held by both hands. Rear-side three-quarter view on both figures so triceps on back of arms and the dumbbell BEHIND head are visible; rotate face slightly into view but neutral head. Upper arms remain vertical beside ears in both poses, ribs down and trunk upright, feet hip width. LEFT start: both elbows fully extended overhead, two hands cup underside of upper dumbbell plate, single dumbbell oriented vertically above head. RIGHT work/stretch: bend ONLY elbows about90–110degrees so same single dumbbell descends behind head toward upper back, elbows still point upward beside ears, not flared wide; upper arms unchanged. Hands securely support same upper plate. ORANGE triceps brachii anatomical area along BACK of each upper arm (especially long head); PALE small anconeus outer-back elbow where visible. No orange shoulders, biceps, lats or whole torso. Both figures head-to-toe and dumbbell fully contained with margin.",
+        "references": [
+          "https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "close-grip-push-up",
+      "name": "Pompki z wąskim ustawieniem dłoni",
+      "file": "frontend/public/exercise-illustrations/close-grip-push-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/close-grip-push-up-thumb.webp",
+      "sha256": "32ea437773fb962ca86a8dc5f8a1cbd492c65f252787560f6838d2f42a50a66b",
+      "thumbnailSha256": "d545fa3f8eadf4487ede778f949c67175ab30a0880801e39c202151f3e22941f",
+      "phaseLabels": [
+        "Podpór wąski",
+        "Opuszczenie tułowia"
+      ],
+      "primaryMuscles": [
+        "Mięsień trójgłowy ramienia"
+      ],
+      "secondaryMuscles": [
+        "Mięsień piersiowy większy",
+        "Przednia część mięśnia naramiennego"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-f1b755c7-b00a-41e7-a13b-d29a1f1391f1.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: CLOSE-GRIP PUSH-UP on floor, no equipment, same adult man in both phases. Full-body side-three-quarter view facing left, body nearly horizontal, HEAD at left and feet at right within EACH separate half, no overlap between phase figures. LEFT START: high plank with straight elbows, hands close together just narrower than shoulders under center chest, both palms flat and both toes grounded. RIGHT WORK: lowered push-up with chest hovering just above hands/floor, elbows bent about90degrees and tucked CLOSE to ribcage rather than flared. Straight line ear-shoulder-hip-ankle in both phases, no sagging waist or knees on floor. Show both hands and both arms sufficiently separated to confirm narrow hand stance. ORANGE posterior upper-arm triceps brachii. PALE orange anatomically shaped pectoralis major chest and anterior deltoid shoulder caps. Abdomen, back and legs white. Keep each complete figure large, draw only short thin baseline under contact points, no floor scene.",
+        "references": [
+          "https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/",
+          "https://www.acefitness.org/groupfitnessresources/pdfs/GFI_Assessments.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "overhead-band-extension",
+      "name": "Prostowanie ramienia z gumą nad głową",
+      "file": "frontend/public/exercise-illustrations/overhead-band-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/overhead-band-extension-thumb.webp",
+      "sha256": "2a067357b3791c1164612c3c692c1cbab3e2a80a2aaa2880fd159afd867e28b9",
+      "thumbnailSha256": "53208d720e5ae39b9f47dc63d1dddc5e3ada63822fa4e20f277af61da22f274b",
+      "phaseLabels": [
+        "Guma za plecami",
+        "Wyprost nad głowę"
+      ],
+      "primaryMuscles": [
+        "Mięsień trójgłowy ramienia (zwłaszcza głowa długa)"
+      ],
+      "secondaryMuscles": [
+        "Mięsień łokciowy"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-f854e965-b49c-49d9-b946-71184a6a4bb6.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: ONE-ARM OVERHEAD RESISTANCE BAND TRICEPS EXTENSION with other hand anchoring band BEHIND BACK. Rear three-quarter view on both figures so two arms, two distinct hands and band route all visible. Same man upright with upper right arm vertical beside ear. LEFT start: right elbow flexed, right hand holding TOP end of short grey resistance band behind crown of head; LEFT arm bent behind lower back, LEFT hand securely holding BOTTOM band end at lower back. Band is a visible continuous strip between these TWO HANDS behind back, not attached to foot, wall, neck or head. RIGHT work: right elbow extends fully upward, right hand directly overhead stretching band longer while left hand stays anchored at same lower-back spot. Upper right arm stays fixed, trunk stable, no side bend. ORANGE ONLY right triceps brachii anatomical shape on posterior upper arm; PALE tiny anconeus outer-back right elbow where visible. Anchor arm and all back, shoulders, legs white. Full head-to-toe figures and both hand-held ends clear. Style reference only.",
+        "references": [
+          "https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "underhand-wrist-curl",
+      "name": "Uginanie nadgarstków z hantlami podchwytem",
+      "file": "frontend/public/exercise-illustrations/underhand-wrist-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/underhand-wrist-curl-thumb.webp",
+      "sha256": "864233262e55a2b8069967bebe6dc0127caeb8e19e44e8bc04b041675b0061fe",
+      "thumbnailSha256": "4e5cc84ceb2ed2166a390035e882c91fedb74ea77b8ea28fe954f823d21999cc",
+      "phaseLabels": [
+        "Nadgarstki neutralne",
+        "Zgięcie nadgarstków"
+      ],
+      "primaryMuscles": [
+        "Zginacze nadgarstka (zginacz promieniowy i łokciowy nadgarstka, mięsień dłoniowy długi)"
+      ],
+      "secondaryMuscles": [
+        "Zginacze palców"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-518848bf-f01e-40a9-a57f-9c0bad35b2b1.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: SUPINATED TWO-DUMBBELL WRIST FLEXION, instructional precision is critical. Use KNEELING FOREARM-SUPPORTED BENCH setup, NOT sitting with hanging arms. Each half shows entire man kneeling behind a low simple horizontal padded bench. Both knees and shins grounded behind bench, both elbows AND ENTIRE FOREARMS pressed flat on bench top, FOREARMS EXACTLY HORIZONTAL and parallel in both phases. Palms face UP, wrists project beyond front bench edge, one small dumbbell in each hand. LEFT: ONLY HANDS angled downward about30degrees at wrist joints beyond bench edge, still supinated. RIGHT: SAME EXACT forearm/elbow position on SAME bench, ONLY HANDS rotated upward about30degrees by wrist flexion. In right image all forearm underside stays physically in contact with horizontal pad, elbows do not lift. No elbow curl; no floating forearms. Show both hands and both dumbbells distinctly in threequarter side view. ORANGE wrist-flexor bellies on upward-facing inner forearms, pale finger-flexor strips, upper arms completely white. No additional panels; just2full-bodyfigures with2different wristangles. Entire bench and knees/feet inside frame. Precise correction to attached illustration: keep kneeling figures, bench support, spacing, anatomy, right working pose and colors. Correct LEFT STARTING HANDS ONLY: both hands must use an unmistakable UNDERHAND/SUPINATED grip, visibly showing palm-side fingers UNDER the handles and thumbs wrapping from outer sides. Put LEFT wrists NEUTRAL and LEVEL with horizontal forearms; do NOT angle them down. Both small dumbbells now held just beyond bench edge, horizontal across palms. Left palms should visibly FACE UP toward ceiling exactly as right palms do, no pronation. RIGHT remains wrist-flexed upward. The difference between phases is only neutral-versus-flexed wrist, never palm-down-versus-palm-up. No text.",
+        "references": [
+          "https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf",
+          "https://www.nsca.com/contentassets/e4159c35c1354d0db3dfb58fb9790d84/caoch2.3-effective_methods_of_grip_strength_development.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "overhand-wrist-extension",
+      "name": "Prostowanie nadgarstków z hantlami nachwytem",
+      "file": "frontend/public/exercise-illustrations/overhand-wrist-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/overhand-wrist-extension-thumb.webp",
+      "sha256": "a34bb870cca17601fd6f71ad8bc21196bfe7addee247327a16a7dc9d1ecadd62",
+      "thumbnailSha256": "fb3bbf265fd2410def68f3ec6b162187190019a0cad348418c9b796a789c806e",
+      "phaseLabels": [
+        "Nadgarstki opuszczone",
+        "Wyprost nadgarstków"
+      ],
+      "primaryMuscles": [
+        "Prostowniki nadgarstka (prostownik promieniowy długi i krótki oraz łokciowy nadgarstka)"
+      ],
+      "secondaryMuscles": [
+        "Prostownik palców"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-86ef16b5-06d4-44ed-9db5-96638293fcef.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: TWO-DUMBBELL OVERHAND REVERSE WRIST CURL / WRIST EXTENSION, strictly pronated PALMS DOWN in BOTH phases. Same full-body kneeling forearm-supported bench setup in both halves: man kneels behind a low padded grey bench, both elbows and entire forearms rest HORIZONTALLY on the bench top; both hands hang just beyond FRONT bench edge holding two small distinct dumbbells. FRONT-SIDE threequarter view shows BACKS OF HANDS and dorsal forearms. LEFT start: wrists mildly flexed down about25degrees and dumbbells slightly below forearm line, palms still DOWN. RIGHT work: extend ONLY wrists upward about25degrees so dumbbells rise a small distance above forearm line, palms still DOWN and knuckles/back of hands face camera/upwards. Elbows, forearms, torso and shoulders are identical and stay pressed into bench pad, no biceps curl or palm rotation. ORANGE distinct extensor muscle bellies on DORSAL/OUTER TOP forearm (extensor carpi radialis longus/brevis and extensor carpi ulnaris), pale adjacent extensor digitorum strips. Upper arms and all chest/shoulders white. Two whole kneeling athletes, bench and shoes entirely in frame.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/29/wrist-curl-extension/",
+          "https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "towel-twist",
+      "name": "Skręcanie ręcznika w dłoniach",
+      "file": "frontend/public/exercise-illustrations/towel-twist.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/towel-twist-thumb.webp",
+      "sha256": "b24e1d014cf9e0bc33f97419b425483e55f9a4f045cdf8cc8e9450a5f0951add",
+      "thumbnailSha256": "7e4aadd6e71a31c13c256c731f56e7ec899d665833d78405ffba1ad78ede1bac",
+      "phaseLabels": [
+        "Chwyt ręcznika",
+        "Skręt dłoni"
+      ],
+      "primaryMuscles": [
+        "Zginacze nadgarstka",
+        "Prostowniki nadgarstka"
+      ],
+      "secondaryMuscles": [
+        "Zginacze palców"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-48ac5405-c0f4-4d9d-9595-f1919f58bb6c.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: TOWEL WRING / TOWEL TWIST IN HANDS, no weights. Same FRONT-SIDE threequarter standing full-body man in both halves, relaxed shoulders, elbows bent about90degrees beside ribs, both forearms in front of waist. Both hands firmly grip opposite ends of ONE short thick rolled GREY TOWEL held HORIZONTALLY in front of torso, towel visible BETWEEN hands. LEFT START: wrists neutral and towel straight rolled cylinder, one hand at each end. RIGHT WORK: twist hands in OPPOSITE directions as if wringing out wet towel: one wrist flexes while other wrist extends; rolled towel visibly becomes tightly TWISTED/SPIRAL between hands. Elbow angles and shoulders remain steady, no biceps curl. Show both hands anatomically clear five fingers gripping cloth, not towels hanging from arms. ORANGE distinct bounded forearm wrist flexor and extensor muscle strips (inner and outer forearm visible surfaces); PALE small finger-flexor strips. Upper arms, shoulder, chest, abs, legs white. No arrows/water/drops/text. Whole models and both towel ends in frame.",
+        "references": [
+          "https://www.rehabhero.ca/exercise/towel-twist",
+          "https://www.nsca.com/contentassets/e4159c35c1354d0db3dfb58fb9790d84/caoch2.3-effective_methods_of_grip_strength_development.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bottle-wrist-extension",
+      "name": "Prostowanie nadgarstka z butelką",
+      "file": "frontend/public/exercise-illustrations/bottle-wrist-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bottle-wrist-extension-thumb.webp",
+      "sha256": "3436e705dfdbf6b402c5b2fedbcb71fd14252ce9dd86eddf56c72a76dc1fdb68",
+      "thumbnailSha256": "d99a7ba7939e01237c4e47d25cb98d25fe3508c0873c35cb10bbaba170d5827c",
+      "phaseLabels": [
+        "Nadgarstek opuszczony",
+        "Uniesienie butelki"
+      ],
+      "primaryMuscles": [
+        "Prostowniki nadgarstka (prostownik promieniowy długi i krótki oraz łokciowy nadgarstka)"
+      ],
+      "secondaryMuscles": [
+        "Prostownik palców"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-594df721-5bc9-4ba6-8e7c-a33dee8d1fe7.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: SINGLE-ARM BOTTLE WRIST EXTENSION, strictly PALM DOWN throughout, not a biceps curl. Man SITS on one simple grey padded bench in each half, feet flat apart, torso slightly inclined forward. Working RIGHT FOREARM lies firmly lengthwise on RIGHT THIGH, elbow supported near hip and wrist projecting beyond right knee. Right palm faces DOWN, back of hand and knuckles clearly visible, hand grips middle of ONE CLOSED CAPPED WATER BOTTLE horizontally across hand. Left hand rests relaxed on left thigh, no second bottle. LEFT START: right wrist gently flexed down about25degrees with bottle just below knee line. RIGHT WORK: right wrist extends upwards about25degrees so bottle lifts slightly above forearm line while ENTIRE right forearm remains resting on same thigh, elbow never bends or lifts. Correct side-threequarter view keeps the forearm-thigh contact visible and hands clear. Orange bounded wrist-extensor muscle bellies on DORSAL TOP of working right forearm; pale orange adjacent extensor digitorum strip. Other arm, upper arms, shoulder and torso white. Full athlete and bench in frame, bottle recognizable with cap and no label.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/29/wrist-curl-extension/",
+          "https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/mass-general-wrist-and-elbow-strengthening-exercises.pdf"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "barbell-back-squat",
+      "name": "Przysiad ze sztangą na plecach",
+      "file": "frontend/public/exercise-illustrations/barbell-back-squat.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/barbell-back-squat-thumb.webp",
+      "sha256": "5f05d2178213c3fbea9906e6d76db8ee8b1f86ee216edb6112b748a8c41cdbbd",
+      "thumbnailSha256": "1d426b59d0c153dd4bd1854e70f2eb8136f6b2c5d2e55e9dacc99ac9343c720c",
+      "phaseLabels": [
+        "Pozycja stojąca",
+        "Zejście do przysiadu"
+      ],
+      "primaryMuscles": [
+        "Mięsień czworogłowy uda"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Mięsień przywodziciel wielki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-79cecbd8-e33c-460f-b4e1-f39935e109f9.png",
+        "prompt": "Use case: scientific-educational. Create ONE landscape 1536x1024 exercise instructional ILLUSTRATION matching supplied reference STYLE ONLY. EXACTLY TWO LARGE distinct full-body figures of the SAME adult male: LEFT start pose, RIGHT working pose, separated by wide clear white gutter. Pure #ffffff background. Clean crisp black hand-drawn anatomical outlines, white/light-grey body, sparse tidy muscle contours, dark charcoal short shorts and trainers, bare upper body. Flat simple grey equipment. Anatomy natural with exactly 2 arms and 2 legs per figure and correctly gripping hands, whole athlete and required equipment inside frame with margin. No scenery, photography, 3D, shadows, text, letters, labels, numbers, logos, arrows or additional mini-panels. Main target muscle anatomical shapes colored flat orange #e87532, secondary visible muscles pale orange #f5bf91; color only actual muscle bellies, no entire shirt, torso or limbs, unworked body white. Exercise: BARBELL BACK SQUAT with real safety rack, front-side threequarter view so quadriceps anterior thighs visible. Exactly2phases, each has its OWN complete simple unobstructive grey squat rack with safety rails at suitable bottom height. Barbell lies on UPPER BACK/TRAPEZIUS behind neck, both hands grip bar wider than shoulders, equal small plates at both ends, complete bar and both plates visible. LEFT START: stand tall inside rack, feet shoulderwidth toes slightly out, both soles flat, knees and hips extended but not locked. RIGHT WORK: hips and knees bend to controlled squat bottom with thighs approximately parallel floor, knees track toes, entire feet and heels stay planted, neutral spine torso leaning moderately forward, head neutral. Bar remains across upper BACK not front throat and no change of grip. ORANGE distinct quadriceps muscle bellies on FRONT of both thighs (rectus femoris and visible vasti). PALE orange visible gluteus maximus and inner upper-thigh adductor magnus only where not covered by DARK SHORT SHORTS; no coloring clothes. Abdomen, chest, arms and calves white. Whole athlete/equipment fully within each half, avoid overlapping safety bar with knees or hands.",
+        "references": [
+          "https://cdnsm5-ss9.sharpschool.com/UserFiles/Servers/Server_3602/File/PE/Health%20Page%20Update%2025-26/Exercises.pdf",
+          "https://en.wikipedia.org/wiki/Squat_(exercise)"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "machine-leg-extension",
+      "name": "Prostowanie nóg na maszynie",
+      "file": "frontend/public/exercise-illustrations/machine-leg-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/machine-leg-extension-thumb.webp",
+      "sha256": "24df5e56619ac9445074035e0d526a96b6bd4a248432c364455bdf98c8f2e6b6",
+      "thumbnailSha256": "0d6e84214d82aea6fe2638aeac951c3be49772e3cb70330f3ed24c2a994851d3",
+      "phaseLabels": [
+        "Ugięte kolana",
+        "Wyprost kolan"
+      ],
+      "primaryMuscles": [
+        "Mięśnie czworogłowe uda"
+      ],
+      "secondaryMuscles": [],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-9e2bca8d-c859-4900-8a2f-9de7493a89a0.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching the supplied reference ONLY in line style, colors and two-phase layout; do not copy the bench exercise. Landscape 1536x1024, pure white #ffffff background. EXACTLY TWO large clearly separated drawings of the SAME adult male, LEFT start and RIGHT working phase, no overlap, each full body and whole machine visible with white margin. White/light gray skin with sparse muscle contours, crisp black outlines, short black sports shorts and dark shoes. Flat vector-like textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: SEATED MACHINE LEG EXTENSION. Same simple mechanically plausible gray leg-extension machine in both panels, padded seat and backrest, side handles, lever pivot aligned with knee joint, padded roller against FRONT of both lower shins just above ankles. Side three-quarter view exposes front thighs. LEFT: upright supported seated torso, hips and knees bent 90 degrees, lower legs hanging vertically, both hands hold handles. RIGHT: torso, hips and hands unchanged, BOTH knees straightened until lower legs align with thighs approximately horizontal; roller lifted forward by shins, do not hyperextend knees. Both thighs stay on seat. Exactly two arms and two legs per figure; all joints, hands, feet and machine fit frame. Muscle color: only visible quadriceps muscle bellies on FRONT of both thighs orange #e87532, bounded anatomical rectus femoris/vastus contours; NO secondary muscles for this isolated movement. Everything else white/lightgray or black shorts, never orange clothing, never orange entire torso.",
+        "references": [
+          "https://exrx.net/WeightExercises/Quadriceps/LVLegExtension"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bodyweight-squat",
+      "name": "Przysiad z masą ciała",
+      "file": "frontend/public/exercise-illustrations/bodyweight-squat.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bodyweight-squat-thumb.webp",
+      "sha256": "1a6c7363fdf1c36c7eec9a3a64047270f8de4e8198500eb66d1bfa14380b59f7",
+      "thumbnailSha256": "8f4ef757c1cbb8902742f699e01d840a4325c56ae5cd541bb48a0edcd2efd315",
+      "phaseLabels": [
+        "Pozycja stojąca",
+        "Zejście do przysiadu"
+      ],
+      "primaryMuscles": [
+        "Mięśnie czworogłowe uda"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Mięsień przywodziciel wielki",
+        "Mięsień płaszczkowaty"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-74093661-00cf-4b3c-97f8-0619a94757c3.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape 1536x1024, pure white #ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. No overlap, full body and shoes in each panel with margin. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: BODYWEIGHT SQUAT. Same front three-quarter view and same facing direction in both panels. LEFT: standing tall with feet shoulder-width, toes slightly out, both feet flat, both arms extended forward at shoulder height for balance. RIGHT: hips moved back and down into controlled squat, both hips and knees bent, thighs approximately parallel to ground, knees tracking in same direction as toes, both heels flat. Neutral straight back, natural small torso lean forward; arms extended forward at shoulder height, neck neutral. Do not bend knees inward. Exactly two arms and two legs in each figure, all hands/feet visible. Muscle highlight: anatomically bounded QUADRICEPS bellies on FRONT of both thighs orange #e87532; visible gluteus maximus on outer rear hip and adductor magnus upper inner thigh pale orange #f5bf91, a small visible soleus region in lower posterior calf pale orange. Only actual visible muscle shapes, no entire colored torso or clothing. Where shorts cover glute muscles use a small localized anatomical cutaway in shorts at outer rear hip, leaving all other fabric dark.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "reverse-lunge",
+      "name": "Zakroki z masą ciała",
+      "file": "frontend/public/exercise-illustrations/reverse-lunge.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/reverse-lunge-thumb.webp",
+      "sha256": "b6cdfa5b6619d691674c71be697ce907e3364614e7c53d56d0efedd03832b91c",
+      "thumbnailSha256": "f8be3befadd98abd17bebebc5186244801ea2528afd6ba192707ed290883a431",
+      "phaseLabels": [
+        "Pozycja stojąca",
+        "Zejście do zakroku"
+      ],
+      "primaryMuscles": [
+        "Mięśnie czworogłowe uda"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Mięsień przywodziciel wielki",
+        "Mięsień płaszczkowaty"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-92d10191-2a61-41af-b315-0514bbf89bfb.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape 1536x1024, pure white #ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. No overlap, full body and shoes in each panel with margin. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: BODYWEIGHT REVERSE LUNGE. Consistent three-quarter side view facing right, showing both legs clearly. LEFT: standing tall with both feet hip-width parallel and flat, hands on hips. RIGHT: the FAR leg has stepped BACK so both knees bend about90degrees; front thigh approximately horizontal, FRONT foot fully flat on ground, rear knee hovers just above ground with rear heel raised and rear toes supporting. Torso upright, hips facing same direction, front knee tracks with front toes. Feet are on parallel hip-width tracks, not crossed. Both hands remain on hips. Exactly two arms and two legs per figure, all joints/hands/feet visible. Muscle highlight: anatomically bounded QUADRICEPS bellies on FRONT of both thighs orange #e87532; visible gluteus maximus on outer rear hip, adductor magnus upper inner thigh and small soleus side lower calf patches pale orange #f5bf91. For glute under shorts use localized anatomical cutaway only at outer rear hip, other fabric stays black. Only actual muscle shapes, no entire colored torso or clothing.",
+        "references": [
+          "https://www.acefitness.org/resources/pros/expert-articles/5028/6-lower-body-exercises-to-do-instead-of-squats/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dumbbell-romanian-deadlift",
+      "name": "Martwy ciąg rumuński z hantlami",
+      "file": "frontend/public/exercise-illustrations/dumbbell-romanian-deadlift.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dumbbell-romanian-deadlift-thumb.webp",
+      "sha256": "6a84960bd12acd26bd9881e97abbca9175e04890243878555a093d691dd5206a",
+      "thumbnailSha256": "c4df71056a865f0bd8a805df6aba482c0a059940d76fe2eaf834ec8daea2cd3e",
+      "phaseLabels": [
+        "Pozycja stojąca",
+        "Cofnięcie bioder"
+      ],
+      "primaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Mięsień przywodziciel wielki",
+        "Prostowniki grzbietu"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-8ef8e5a7-b4ea-4162-9b7a-ac6794472c92.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape 1536x1024, pure white #ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. No overlap, full body and all weights in each panel with margin. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: DUMBBELL ROMANIAN DEADLIFT. Same REAR three-quarter SIDE view facing right, so posterior thighs, glutes and dumbbells are visible. LEFT: standing tall with two black dumbbells hanging in front of thighs, one in each hand, elbows straight, knees gently bent15degrees, feet hip-width flat. RIGHT: hips pushed BACK, torso hinges forward about60degrees at hips, spine straight and neutral from pelvis to head, knees retain same slight15degree bend (NOT a squat). Both dumbbells hang below shoulders close beside upper shins just below knees, arms straight. Feet remain flat, neck neutral looking down in line with spine. Exactly two arms and two legs and exactly two dumbbells per panel. Muscle highlight: POSTERIOR thigh hamstring muscle bellies orange #e87532 from below shorts to above back of knee, not front quads. Gluteus maximus on rear hip, adductor magnus upper inner posterior thigh and two narrow lumbar erector-spinae strips pale orange #f5bf91. For glute under shorts use localized anatomical cutaway only, other fabric stays black. Only true visible muscle shapes; do not color entire lower back or clothing.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "lying-machine-leg-curl",
+      "name": "Uginanie nóg na maszynie leżąc",
+      "file": "frontend/public/exercise-illustrations/lying-machine-leg-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/lying-machine-leg-curl-thumb.webp",
+      "sha256": "4102693c864ee2c64a77a216239aef389953b969daad50eab37463897bb26698",
+      "thumbnailSha256": "995e0c63460ec8bc10442fdfe126b14a7a1694717ee3506960044e89d5924100",
+      "phaseLabels": [
+        "Wyprostowane kolana",
+        "Ugięcie kolan"
+      ],
+      "primaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "secondaryMuscles": [
+        "Mięsień brzuchaty łydki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-fc951581-1115-486e-9756-92083905928c.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape1536x1024, pure white#ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. Each full body, both shoes and complete simple machine must fit inside its own half, no overlap. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: LYING MACHINE LEG CURL. Side three-quarter view, head toward left and feet toward right in BOTH panels. Athlete lies PRONE face-down on padded prone leg-curl bench; chest, hips and thighs supported. Hands grasp front handles, head neutral. Same simple gray plate-loaded leg-curl machine in both panels, padded roller rests across BACK of both lower ankles just ABOVE heels, connected to pivoting lever aligned with knees. LEFT: both knees nearly straight and shins in line with thighs, roller low. RIGHT: BOTH knees bend about90degrees, lower legs rise toward buttocks, heels up and roller still firmly across BACK of lower ankles. Hips and thighs stay on pad, no lifted pelvis or arched lower back. Exactly two arms and two legs per figure. Muscle highlight: anatomically bounded hamstring bellies on POSTERIOR thighs orange#e87532; gastrocnemius upper posterior calves pale orange#f5bf91. Glutes and quadriceps remain white/uncolored, other fabric stays black. Only actual visible muscle shapes.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl",
+          "https://www.acefitness.org/resources/everyone/exercise-library/131/prone-lying-hamstrings-curl/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bodyweight-good-morning",
+      "name": "Skłony good morning bez obciążenia",
+      "file": "frontend/public/exercise-illustrations/bodyweight-good-morning.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bodyweight-good-morning-thumb.webp",
+      "sha256": "95b17a24234756e09559dc501368af184da4e986ab9a2ad02950bdcfab992b61",
+      "thumbnailSha256": "2687ad0b0fec406fe4554a7804f492a8c8a7dca28594c8e7d5f52351602eb72d",
+      "phaseLabels": [
+        "Pozycja stojąca",
+        "Skłon z bioder"
+      ],
+      "primaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Prostowniki grzbietu"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-cce2f248-fb23-4f80-b549-430814c6f018.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape1536x1024, pure white#ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. No overlap, full body and shoes in each panel with margin. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: BODYWEIGHT GOOD MORNING, absolutely NO weights or equipment. Same REAR three-quarter SIDE view facing right, showing posterior thighs and spine. LEFT: standing tall with both feet hip-width flat, knees gently bent15degrees, forearms crossed comfortably in front of chest. RIGHT: hips push backward and torso hinges forward about60degrees at hips, spine straight and neutral from pelvis to head. Knees retain same slight15degree bend (do not squat). Both arms remain crossed on chest and both feet stay flat, head follows spine with eyes toward floor. Exactly two arms and two legs per figure, hands/feet fully visible. Muscle highlight: anatomically bounded hamstring bellies on POSTERIOR thighs orange#e87532, not front quads. Gluteus maximus on rear hip and two narrow lumbar erector-spinae strips pale orange#f5bf91. For glute under shorts use localized anatomical cutaway only, other fabric stays black. Only true visible muscle shapes; do not color entire lower back or clothing.",
+        "references": [
+          "https://www.nasm.org/resource-center/exercise-library/good-mornings"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "sliding-leg-curl",
+      "name": "Uginanie nóg ze ślizgiem pięt",
+      "file": "frontend/public/exercise-illustrations/sliding-leg-curl.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/sliding-leg-curl-thumb.webp",
+      "sha256": "4df4a81ce714191d5602b5f81d6dd854e0343f1a64437060eef393c64b736d87",
+      "thumbnailSha256": "92bc62ed32566e7ccf87edbfaaabb1e33ffbca54308a8e6f10b41ae06897154a",
+      "phaseLabels": [
+        "Odsunięte pięty",
+        "Przyciągnięcie pięt"
+      ],
+      "primaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "secondaryMuscles": [
+        "Mięsień pośladkowy wielki",
+        "Mięsień brzuchaty łydki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-467e0081-7b5c-4641-af54-ac81dcdea388.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape1536x1024, pure white#ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. Each full body, hands, shoes and two small towels fit inside its own half, no overlap. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: SLIDING HEEL HAMSTRING CURL on TWO towels. No machine, NO stability ball, no weights. Consistent side three-quarter view with head toward left and feet toward right in BOTH panels, showing both legs clearly. Athlete SUPINE, head/shoulders on a thin simple gray exercise mat, arms down beside body and both palms on floor. Both heels rest on TWO separate small flat folded towels on smooth white floor, toes lifted. LEFT: hips elevated, both legs almost straight with knees bent only15degrees and heels far from buttocks; trunk and thighs form stable straight diagonal. RIGHT: hips stay elevated while both heels have SLID inward toward buttocks, BOTH knees now bent90degrees; head/shoulders and palms stay on floor, no arching lower back. Exactly two arms and two legs per figure. Muscle highlight: anatomically bounded hamstring bellies on POSTERIOR/underside of thighs orange#e87532, NOT top/front quadriceps. Gluteus maximus rear hip cutaway and upper posterior calf gastrocnemius pale orange#f5bf91. Localized anatomical cutaway only where shorts cover muscle, other fabric stays black.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/59/stability-ball-hamstring-curl/",
+          "https://www.acefitness.org/continuing-education/certified/august-2025/8924/a-pro-s-guide-to-muscle-mechanics-the-hamstrings/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "barbell-hip-thrust",
+      "name": "Hip thrust ze sztangą",
+      "file": "frontend/public/exercise-illustrations/barbell-hip-thrust.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/barbell-hip-thrust-thumb.webp",
+      "sha256": "45f5fe879c2ca43be1579dce60902f7657a5c4341c778a3c3bf6e9db6a0f1c6c",
+      "thumbnailSha256": "be3363875289249766c095af5f2c0e15e26b02814821281e6ed223e0ab0a5e0d",
+      "phaseLabels": [
+        "Opuszczone biodra",
+        "Wyprost bioder"
+      ],
+      "primaryMuscles": [
+        "Mięsień pośladkowy wielki"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie kulszowo-goleniowe",
+        "Mięsień przywodziciel wielki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-e6acb30d-753b-4db1-b2e2-5b752e1cd9c6.png",
+        "prompt": "Create a clean TWO-PHASE instructional illustration of a BARBELL HIP THRUST, matching supplied image only for black outlines/white skin/orange muscle style. DO NOT COPY ITS BENCH PRESS. Pure white landscape1536x1024. Exactly two full-body drawings of same adult male, LEFT start, RIGHT finish, spaced apart with full equipment and shoes inside frame. Crisp black contours, sparse lightgray muscle lines, bare torso, short black shorts/shoes. Gray bench and gray barbell. Flat line illustration only, no shading, scenery, text, letters, labels, numbering, arrows, borders or logos. SIDE VIEW head toward left, feet toward right in both panels. Each panel: upper-back/shoulder blades supported against short stable bench edge; feet stay flat, knees bent, both hands steady ONE padded barbell across hip crease, not stomach. Entire bar with one round plate on each end must fit frame. LEFT starting position: pelvis lowered near floor with flexed hips, torso inclined from bench down to low pelvis. RIGHT FINISH IS CRITICAL: pelvis FULLY raised, HIP JOINT AT EXACT SAME HEIGHT AS KNEE JOINT AND SHOULDER JOINT; draw a straight HORIZONTAL line of torso and thighs from shoulders through pelvis to knees, like a flat tabletop bridge. No sagging hips, no sloping torso, no bent hip, no arched back. Both right-panel shins vertical, both knees90degrees; chin tucked, head follows flat torso. Do not support elbows on bench: only upper back touches bench and both hands hold bar at pelvis. Exactly two arms and two legs in each panel. Muscle highlight: anatomically bounded GLUTEUS MAXIMUS patch at lateral/posterior hip orange#e87532 using localized anatomical cutaway in shorts; posterior hamstrings and adductor magnus pale orange#f5bf91. Rest fabric black, front quadriceps/torso uncolored. RIGHT finish must show unmistakably complete hip extension and flat tabletop alignment.",
+        "references": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
+          "https://www.acefitness.org/resources/everyone/exercise-library/318/hip-bridge/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "cable-hip-extension",
+      "name": "Prostowanie biodra na wyciągu dolnym",
+      "file": "frontend/public/exercise-illustrations/cable-hip-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/cable-hip-extension-thumb.webp",
+      "sha256": "f5cd61891ce2db2ba1dcb53afffba4ed486bcd5d872158180c0038033e4a8f7c",
+      "thumbnailSha256": "5b3a1c9d88f6c2ef6c58d1946843805c411fbde6da7670a55e1b1f0ef57b9062",
+      "phaseLabels": [
+        "Noga pod biodrem",
+        "Wyprost biodra"
+      ],
+      "primaryMuscles": [
+        "Mięsień pośladkowy wielki"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-a844739a-3c08-48d8-9a53-638e749c7e59.png",
+        "prompt": "Create a clean instructional anatomical exercise drawing matching supplied reference ONLY in black outline style, white/lightgray skin, orange muscle highlights and two-phase layout; do not copy bench exercise. Landscape1536x1024, pure white#ffffff. EXACTLY TWO large clearly separated drawings of SAME adult male, LEFT start and RIGHT working phase. Each full body, shoes and entire SIMPLE low-pulley cable machine visible within its half, no overlap. Bare torso with sparse anatomical contours, short dark sports shorts, dark shoes, crisp black contours. Flat textbook illustration, no scenery, gradients, shadows, photorealism, text, letters, labels, numbers, arrows, borders or logos. Exercise: STANDING CABLE HIP EXTENSION WITH ANKLE CUFF. Same REAR three-quarter SIDE view, male faces LEFT toward simple gray cable machine in each panel. Both hands lightly hold chest-height support handles, torso tall with only small forward lean, hips square. Far leg is planted flat supporting body. A cuff is fastened around NEAR ankle, cable taut from ankle directly to LOW pulley near floor; show complete weight stack and low pulley. LEFT: near working leg is aligned under hip beside support leg, knee gently soft. RIGHT: NEAR working leg extends BACKWARD about25degrees from hip, foot lifted a short distance behind body, knee remains nearly straight. Far support leg remains vertical with foot flat, pelvis does not rotate, back remains neutral, do NOT kick high or arch lumbar spine. Exactly two arms and two legs per figure. Muscle highlight: anatomically bounded GLUTEUS MAXIMUS on NEAR working rear hip orange#e87532 using localized anatomical cutaway in shorts; near working posterior thigh hamstrings pale orange#f5bf91. Rest fabric black, torso and front thigh uncolored. Consistent model and working leg both phases.",
+        "references": [
+          "https://www.bodytrainer.tv/en/exercise/cable_standing_hip_extension",
+          "https://www.acefitness.org/resources/pros/expert-articles/8807/strength-training-the-glutes-an-evidence-based-approach/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "glute-bridge",
+      "name": "Most biodrowy",
+      "file": "frontend/public/exercise-illustrations/glute-bridge.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/glute-bridge-thumb.webp",
+      "sha256": "1a100e99000253cd33f4d554b5305368525ff0df1ad9a5295d2186b0a9f306f1",
+      "thumbnailSha256": "5fed285c65c3d48082f209c89755a3dd4acb8093db69f9bacaf5b7e7d4884801",
+      "phaseLabels": [
+        "Biodra na podłożu",
+        "Uniesienie bioder"
+      ],
+      "primaryMuscles": [
+        "Mięsień pośladkowy wielki"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie kulszowo-goleniowe",
+        "Mięsień przywodziciel wielki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-fcc1de2d-2547-4d8a-87ac-35a7a9a722da.png",
+        "prompt": "Create a clean TWO-PHASE instructional anatomical GLUTE BRIDGE illustration matching supplied reference ONLY in black outlines/white skin/orange muscle style. DO NOT COPY ITS BENCH PRESS. Landscape1536x1024, pure white#ffffff. Exactly two large separated full-body drawings of SAME adult male, LEFT start and RIGHT working phase, no overlap, full shoes and hands inside own half with margins. Bare torso with sparse lightgray anatomical contours, short black sports shorts and dark shoes. Flat vector-like textbook illustration, no gradients, shadows, scenery, photorealism, text, letters, labels, numbers, arrows, borders or logos. Same SIDE three-quarter view with head to left, feet to right in both panels. Athlete lies SUPINE on simple thin gray mat, both arms straight at sides and palms on floor; both feet hip-width flat with knees bent about90degrees. LEFT: hips and lower back resting on mat, head/shoulders relaxed on mat, both knees point up. RIGHT: hips raised until shoulders, HIP and knees form one straight diagonal line, no sagging hips, no lower-back arch; head/shoulders and both palms remain on mat, both feet same place flat, both shins vertical, knees90degrees. No bench, no barbell, no bands. Exactly two arms and two legs in each panel. Muscle highlight: anatomically bounded GLUTEUS MAXIMUS on lateral/posterior hip orange#e87532 using localized anatomical cutaway in shorts; posterior hamstring bellies and visible upper inner posterior thigh adductor magnus pale orange#f5bf91. Do not color front quads, abdomen or whole clothes. Clear large difference between hips-on-floor start and raised aligned bridge finish.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "quadruped-hip-extension",
+      "name": "Prostowanie biodra w klęku podpartym",
+      "file": "frontend/public/exercise-illustrations/quadruped-hip-extension.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/quadruped-hip-extension-thumb.webp",
+      "sha256": "cc7f62034cdaac8ab991b79bcac3414acab51f918c6150197995e6051861d406",
+      "thumbnailSha256": "eeb32007d5a9422363dab6673e5924e62e399dcd468d2063d81ea2dea4329aa2",
+      "phaseLabels": [
+        "Klęk podparty",
+        "Uniesienie ugiętej nogi"
+      ],
+      "primaryMuscles": [
+        "Mięsień pośladkowy wielki"
+      ],
+      "secondaryMuscles": [
+        "Mięśnie kulszowo-goleniowe"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-4ef72a57-a144-402b-aaea-5f83cee1455b.png",
+        "prompt": "Create a clean TWO-PHASE instructional anatomical QUADRUPED BENT-KNEE HIP EXTENSION illustration matching supplied reference ONLY in black outlines/white skin/orange muscle style. DO NOT COPY ITS BENCH PRESS. Landscape1536x1024, pure white#ffffff. Exactly two large separated full-body drawings of SAME adult male, LEFT start and RIGHT working phase, no overlap, full shoes and hands inside own half with margins. Bare torso with sparse lightgray anatomical contours, short black sports shorts and dark shoes. Flat vector-like textbook illustration, no gradients, shadows, scenery, photorealism, text, letters, labels, numbers, arrows, borders or logos. Same REAR three-quarter SIDE view facing LEFT in both panels, showing near hip and both legs. LEFT: hands-and-knees tabletop on simple thin gray mat, both palms under shoulders, straight arms, BOTH knees on mat directly below hips, each knee90degrees, back flat and neck neutral looking down. RIGHT: BOTH palms and FAR knee stay in exactly same support positions, NEAR thigh lifts BACKWARD until thigh aligns with torso horizontally, near knee STILL BENT90degrees so lower leg points UP and sole of shoe faces ceiling. Do not straighten working knee, do not raise any arm, do not rotate pelvis, do not arch low back. Far shin rests on mat. Exactly two arms and two legs in each panel. Muscle highlight: anatomically bounded GLUTEUS MAXIMUS on NEAR working lateral/posterior hip orange#e87532 using localized anatomical cutaway in shorts; near working posterior thigh hamstring bellies pale orange#f5bf91. Rest fabric black, torso and front thigh uncolored. Clear difference between both-knees-down setup and one bent-leg lifted finish.",
+        "references": [
+          "https://www.acefitness.org/resources/everyone/exercise-library/270/quadruped-bent-knee-hip-extensions/"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "standing-machine-calf-raise",
+      "name": "Wspięcia na palce na maszynie stojąc",
+      "file": "frontend/public/exercise-illustrations/standing-machine-calf-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/standing-machine-calf-raise-thumb.webp",
+      "sha256": "d8138d7d343ca923af261512ab29e4cb55347fa9dd75421bcaa78f4ded1a1bb6",
+      "thumbnailSha256": "06ab61ead291faf314e955d260f58839b75943f1bd9e58957d607455f4baa7e5",
+      "phaseLabels": [
+        "Opuszczone pięty",
+        "Wspięcie na palce"
+      ],
+      "primaryMuscles": [
+        "Mięsień brzuchaty łydki"
+      ],
+      "secondaryMuscles": [
+        "Mięsień płaszczkowaty"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-82d31a3e-a3b3-4415-9680-04d6f42cf772.png",
+        "prompt": "Create a clean TWO-PHASE instructional anatomical STANDING MACHINE CALF RAISE illustration matching supplied reference ONLY in black outlines/white skin/orange muscle style. DO NOT COPY ITS BENCH PRESS. Landscape1536x1024, pure white#ffffff. Exactly two large separated full-body drawings of SAME adult male, LEFT start and RIGHT working phase, no overlap, full shoes and complete simple machine inside own half with margins. Bare torso with sparse lightgray anatomical contours, short black sports shorts and dark shoes. Flat vector-like textbook illustration, no gradients, shadows, scenery, photorealism, text, letters, labels, numbers, arrows, borders or logos. Consistent REAR three-quarter SIDE view showing BOTH posterior calves. Same gray conventional standing calf raise machine in both panels: athlete upright with shoulders under two padded supports, both hands hold handles, lever connected to simple visible weight stack. Both forefeet on FRONT edge of low elevated foot block, arches and heels extend freely behind edge. Knees remain nearly straight with slight softness and hips straight. LEFT: both HEELS lowered below foot-block top, ankles flexed, calves lengthened; forefeet remain supported. RIGHT: both HEELS clearly elevated HIGH above forefeet into tiptoe position, ankles extended, feet angle downward toward toes; forefeet stay at exactly same place on block. Upper torso/knees unchanged, do not squat or lean. Exactly two arms and two legs in each panel. Muscle highlight: anatomically bounded TWO HEADS of GASTROCNEMIUS on upper POSTERIOR calves orange#e87532; visible SOLEUS strips beside/below gastrocnemius pale orange#f5bf91. Achilles tendon, shin/front lower leg, thighs, glutes and torso remain WHITE uncolored. Only genuine muscle bellies, no orange clothes. Make heel-down versus heel-up difference unmistakable.",
+        "references": [
+          "https://exrx.net/WeightExercises/Gastrocnemius/LVStandingCalfRaise"
+        ]
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "seated-machine-calf-raise",
+      "name": "Wspięcia na palce na maszynie siedząc",
+      "file": "frontend/public/exercise-illustrations/seated-machine-calf-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/seated-machine-calf-raise-thumb.webp",
+      "sha256": "4882f0c7178a21ebe54398b56abfd0e5739a0a9f1fcccb1ebdefd15a2762522b",
+      "thumbnailSha256": "7560b296aff83a8422822c36586237d75e8a99cb015c3249b02f50ece94f6325",
+      "phaseLabels": [
+        "Opuszczone pięty",
+        "Uniesione pięty"
+      ],
+      "primaryMuscles": [
+        "mięsień płaszczkowaty"
+      ],
+      "secondaryMuscles": [
+        "mięsień brzuchaty łydki"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-53b8ae82-f5a1-4b85-bd00-5559bfdf13a4.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise SEATED CALF RAISE MACHINE. Athlete seated upright with knees bent90degrees. A real low seated calf machine with thigh pads supported just above knees, hands hold handles, forefeet securely on raised footblock and heels free. LEFT heels below block with ankle bent, RIGHT raise heels by plantarflexion while forefeet stay on same block and knees stay90degrees. Clear rear-side view reveals both calves under knee pads; accurate machine pads, lever and frame with modest weight plate, no impossible beams through legs. Soleus is PRIMARY: orange bounded lower posterolateral calf muscle strips visible below/to sides of gastrocnemius, not shin, Achilles tendon or feet. Gastrocnemius upper calf bellies paleorange. Knee/thigh/restbodyremainwhite. Floor baseline only."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "bodyweight-calf-raise",
+      "name": "Wspięcia na palce z masą ciała",
+      "file": "frontend/public/exercise-illustrations/bodyweight-calf-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/bodyweight-calf-raise-thumb.webp",
+      "sha256": "8917b4078afe14ce3cda62f738dc466475800590ddd89a8eb88d13b7dc22b48c",
+      "thumbnailSha256": "307b46f6a82906bba638cb58fd3fa5d5cdaaf1f25f451886163191d85e32462d",
+      "phaseLabels": [
+        "Stopy na podłożu",
+        "Wspięcie na palce"
+      ],
+      "primaryMuscles": [
+        "mięsień brzuchaty łydki"
+      ],
+      "secondaryMuscles": [
+        "mięsień płaszczkowaty"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-27ae6075-25fc-4422-8478-6d5a64d8126c.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise STANDING BODYWEIGHT CALF RAISE, both legs. Rear3quarter side view showing both calves and feet. Upright torso, hands at hips, knees almoststraight. LEFT whole soles flat floor; RIGHT heels distinctly lifted5cm standing on balls of both feet, same straightknees, anklesextended. No dumbbells/machine/step/wall. PRIMARY gastrocnemius at BACK upper calves both medial/lateral muscle bellies orange, assistance soleus as lower-side calf strips paleorange; keep long narrow Achilles tendon WHITE, not orange shin. Clear actual ankle movement, full head and feet, simple baseline."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "single-leg-calf-raise",
+      "name": "Wspięcia na palce jednonóż",
+      "file": "frontend/public/exercise-illustrations/single-leg-calf-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/single-leg-calf-raise-thumb.webp",
+      "sha256": "e2283543635736a329b23c1790a3daede35d0c0a80f60dab8cb119199717d650",
+      "thumbnailSha256": "d05f1f3e2218111fa1968642b7ee622a5444d52b0a29ec9f3734af3715b0b1fc",
+      "phaseLabels": [
+        "Podparcie na jednej nodze",
+        "Uniesienie pięty"
+      ],
+      "primaryMuscles": [
+        "mięsień brzuchaty łydki"
+      ],
+      "secondaryMuscles": [
+        "mięsień płaszczkowaty"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-1c620836-4a1b-46a2-858a-2fe799a543b6.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise SINGLE LEG BODYWEIGHT CALF RAISE. Rear3quarter view showing workingcalf andfeet. Same adult stands on RIGHTleg, LEFTknee bent so leftfoot raised behind and NOT touchingfloor in bothposes. Righthandatright hip, lefthandlightly touches a thin plain vertical support for balance. LEFTdraw right heel flatfloor andrightkneealmoststraight; RIGHTdraw SAMErightheel lifted5cm standing onrightballoffoot, rightkneealmoststraight. Leftlegremainsbentbehindofffloor. Fullheadtofeet clearlyvisible, samebodyproportions. PRIMARY gastrocnemius back of RIGHTcalf orange boundedmedial/lateralbellies; assistanceRIGHTsoleuslowercalfsidepaleorange. NONWORKINGleftcalfremainwhite. Achilles tendonswhite. No machine/dumbbells/steps or extrafoot."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "cable-crunch",
+      "name": "Spięcia brzucha na wyciągu",
+      "file": "frontend/public/exercise-illustrations/cable-crunch.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/cable-crunch-thumb.webp",
+      "sha256": "add068fbdc06bd4aad396b36cdc70a1e0433aaca027b5543406dd03bb0635ea9",
+      "thumbnailSha256": "d422ebad056a3519aaa3832a3bb3ecccf66cd3f75ce2a7f7d47699a586ee7e7f",
+      "phaseLabels": [
+        "Klęk przed wyciągiem",
+        "Zgięcie tułowia"
+      ],
+      "primaryMuscles": [
+        "mięsień prosty brzucha"
+      ],
+      "secondaryMuscles": [
+        "mięśnie skośne brzucha"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-fd1db012-e0bd-4fce-9d0a-1853d8fd2947.png",
+        "prompt": "Use case: scientific-educational. Image1 is an EDIT TARGET, preserve its exact clean anatomical black line-art,whitebackground,orangeabdominals,paleorangeobliques,twophasesand1536x1024layout. IMPORTANTcorrection: inBOTHpanels thekneelingathlete must FACE THE CABLE COLUMN, notfaceawayfromit. ThecolumnremainsatLEFT ofeachpanel. REDRAWtheathleteTURNEDTOFACELEFTtowardthecolumn: kneecapsandfacepointLEFT, kneesinfrontofhips, shinsandshoestoRIGHTbehindknees. KeepthreequarterFRONTSIDEviewsoabdominalmusclesvisible. ThehighcablefromtheLEFTcolumnpulleyconnectstothebifurcatedropethattheathleteholdsbesidetemples,notaroundneck. LEFTphasekneelsuprightwithhipsnearlyoverknees,neutralback. RIGHTphaseSPINALCRUNCH(ribsdownandpelvisfixed),upperbackandabsroundedforwardtowardLEFTcolumn,elbowsloweredneartopofthighs,handsstillbesidetemples; visibletrunkflexion,notjustheadnoddingandNOTsittingbackonheels. Showfullathlete2arms2legsandcolumnineachpanel,nooverlaps,preciseconnectedcable. Preserveactualanatomicalcolorregions,clearwhitebackground,no words,numbers,letters,arrowsorlogos."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "hanging-knee-raise",
+      "name": "Unoszenie kolan w zwisie",
+      "file": "frontend/public/exercise-illustrations/hanging-knee-raise.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/hanging-knee-raise-thumb.webp",
+      "sha256": "18965edf0ecf5d9c984973e0d346852c4dc4bfbd9f1f0822894a10ed6a31c69a",
+      "thumbnailSha256": "a767ee5a95f9839bdbbacec1e7a03c76bc1c5b7f81d298561f81f9f68ddf247a",
+      "phaseLabels": [
+        "Zwieszenie na drążku",
+        "Kolana w górę i podwinięcie miednicy"
+      ],
+      "primaryMuscles": [
+        "mięsień prosty brzucha"
+      ],
+      "secondaryMuscles": [
+        "zginacze biodra",
+        "mięśnie skośne brzucha",
+        "mięśnie przedramion (chwyt)"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-ec6fad02-02b4-43a6-9edb-c100becf80e6.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise HANGING KNEE RAISE with posteriorpelviccurl attop. SAME adultathlete holdsonehorizontalpullupbar withpronatedhands slightlywiderthan shoulders, supportedoverheadbaron2simpleverticalposts. Clear3quarterFRONT/SIDE view revealsabdomen. LEFT deadhangwithstraightelbows, bodyquiet, legsnearlystraightandfeettogether slightly infront ofhips. RIGHTkeepelbowsstraightandhandsonthebar, bendBOTHknees anddrawthighsabovewaisthigh towardchest withsmallpelviccurl; no swing, shoulder shrug or armcurl. PRIMARY rectusabdominis FRONT sixpackboundedpairedsegmentsorange bothposes; obliquesatsidesandupperfrontthighhipflexorregionpaleorange, gripforearmssubtlepaleorange. Chest/deltoidremainwhite. Showbothhandsandentirebar,head,twolegsbothfeetunobstructed, logical2arms2legs."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dead-bug",
+      "name": "Dead bug",
+      "file": "frontend/public/exercise-illustrations/dead-bug.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dead-bug-thumb.webp",
+      "sha256": "26469c63feff64cf708d01be4ba8c1cd1835d562daf218a150362cacf0b5a889",
+      "thumbnailSha256": "4f12614f27bb0df1d0db0109b0fd0d97e15aacb9a089e0edd7ebb5c6f11378a0",
+      "phaseLabels": [
+        "Ręce w górze, kolana nad biodrami",
+        "Wyprost przeciwnej ręki i nogi"
+      ],
+      "primaryMuscles": [
+        "mięsień prosty brzucha",
+        "mięśnie skośne brzucha"
+      ],
+      "secondaryMuscles": [
+        "zginacze biodra"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-af06f67a-62c4-4a69-a99c-605ee463d6b4.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey.  DEAD BUG CORE EXERCISE. The priority is making CONTRALATERAL OPPOSITE ARM AND LEG unmistakable. Use a HIGH OVERHEAD OBLIQUE VIEW looking down from the FOOT END, with chest, BOTH shoulder sockets and BOTH hip/thigh attachments fully visible, not side view. Place both figures with head toward upper part and feet toward lower part of their own panel, aligned on a subtle light-grey flat mat. LEFT starting phase: lying on back, head/shoulders/pelvis on mat, both arms straight pointing toward ceiling, both hips and knees bent90degrees in tabletop, knees above hips, shins parallel floor. RIGHT working phase: EXTEND the arm on the VIEWER'S LEFT side of the body back overhead toward floor; simultaneously EXTEND the OPPOSITE leg on the VIEWER'S RIGHT side of body long and low toward floor. The diagonal extended arm and leg are on OPPOSITE SIDES. Keep the arm on the VIEWER'S RIGHT raised toward ceiling, keep the leg on VIEWER'S LEFT bent90degrees with knee over hip. Thus ONE arm overhead near ground, OPPOSITE leg straight near ground, OTHER arm vertical, OTHER leg bent tabletop. All four limbs separate and all shoulder/hip connections unobstructed. Pelvis, lower back and head remain steady supported, no bridge, no shoulder lift. Orange anatomical patches on rectus abdominis and abdominal obliques only; paleorange small hip flexor areas where visible. Do not color chest or whole torso. No side view, no matching same-side limb extension, no knee straightening on the bent leg."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "reverse-crunch",
+      "name": "Odwrotne spięcia brzucha",
+      "file": "frontend/public/exercise-illustrations/reverse-crunch.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/reverse-crunch-thumb.webp",
+      "sha256": "bc8d3ef26a343437da2fc53fe927be5643353da06cf9b64bf4a75bf2005e8464",
+      "thumbnailSha256": "2c8ecd7c4adfc94f8ba6a83087c4ecf0c6ab6106cb4a72de3857780063b58a97",
+      "phaseLabels": [
+        "Kolana nad biodrami",
+        "Podwinięcie miednicy"
+      ],
+      "primaryMuscles": [
+        "mięsień prosty brzucha"
+      ],
+      "secondaryMuscles": [
+        "mięśnie skośne brzucha",
+        "zginacze biodra"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-bade7634-e5d1-426e-94e4-4da6db09cae8.png",
+        "prompt": "Use case: scientific-educational. Create one exercise instruction drawing matching the supplied reference ONLY in its clean black anatomical outline drawing style, white/light grey body, dark shorts and shoes, and orange anatomical muscle patches. Do not copy its bench press movement unless explicitly requested. Landscape 1536x1024 canvas, pure clean white #ffffff background. EXACTLY TWO LARGE SEPARATE figures showing the SAME adult male model performing two phases of ONE exercise: LEFT starting position, RIGHT working position. Equal sizes, side-by-side, generous white gap, full body and whole needed equipment within each half, no cropped limbs. Clear confident black outlines, sparse grey anatomical contour marks, flat white/light grey skin, short black hair, dark charcoal short athletic shorts and trainers, bare upper torso. No room, scenery, photography, realism, texture, shadow, 3D rendering, arrows, text, letters, labels, numbering, frame, divider or logo. Correct connected equipment, natural proportions and exactly two arms and two legs per figure, correct grips and joints. Anatomic color patches follow the actual muscle borders, never a shirt-shaped fill, never entire torso. Primary muscles solid orange #e87532, secondary muscles pale orange #f5bf91 only if anatomically visible. Uninvolved body stays white/light grey.  REVERSE CRUNCH, clearly different start and work phases. Same LOW SIDE three-quarter view and same grey flat mat in both phases, head to left, feet to right. LEFT START: lying on back with head, shoulders, back and pelvis resting on mat. Arms straight alongside torso, palms down on mat. Hips flexed90degrees with knees directly above hips, knees bent90degrees and shins horizontal. RIGHT WORK: visibly CURL PELVIS TOWARD RIBCAGE, roll tailbone upward and lift the buttocks/lower pelvis about5–8cm above mat, with a CLEAR small WHITE GAP between lower pelvis and mat. Knees remain bent90degrees and move TOWARD CHEST, thighs tilt diagonally toward head rather than remaining vertical. Lower back rounds and rolls slightly off mat; upper back, both shoulder blades and HEAD stay flat supported on mat. Arms stay straight, palms stay on floor. Show obvious difference: RIGHT knees closer to chest and RIGHT hips distinctly lifted and tucked, LEFT hips flat. Not shoulderstand, not feet toward ceiling, not a straight-back bridge, not hip thrust. Spine curves from supported upper back into curled pelvis. Orange rectus abdominis bounded muscle patches only. Pale orange oblique muscle areas and small visible hip-flexor regions. Keep head neck neutral and grounded. Both feet and all limbs fully in each panel."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "dumbbell-thruster",
+      "name": "Thruster z hantlami",
+      "file": "frontend/public/exercise-illustrations/dumbbell-thruster.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/dumbbell-thruster-thumb.webp",
+      "sha256": "4c8c9e0d1aa16faac6b640c6bd16a4f9423fd8cfb94cd05f30781d86429d9d93",
+      "thumbnailSha256": "2581cd1bff9ec0e2b6444095ebda5cd272fa0cdc15b1bc23fe33f3dc63dfe18a",
+      "phaseLabels": [
+        "Przysiad z hantlami przy barkach",
+        "Wyprost nóg i wyciśnięcie hantli"
+      ],
+      "primaryMuscles": [
+        "mięśnie czworogłowe ud",
+        "mięśnie pośladkowe",
+        "mięśnie naramienne"
+      ],
+      "secondaryMuscles": [
+        "mięśnie trójgłowe ramion",
+        "mięśnie brzucha"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-8007d465-b297-4e74-bb24-059d65f4dbb0.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise DUMBBELL THRUSTER. SAMEadultmannequin side3quarterFRONTangle. ExactlyTWOseparatedfigures,eachholdsdumbbellinEACHhand,matchingpairofrealshortdumbbells. LEFT atbottomsquatwiththighsaboutparallelfloor,heelsflat,kneesalignedwithtoes,neutralback, dumbbellsheldfrontrackbesideshoulders,elbowsforwardunderweights. RIGHT fullstandingafterhip/kneeextensionwithBOTHarmsstraightoverheadholdingdumbbellsabovebothshoulders,ribsdownneutralspine, feetflatnotjumping. Entirebothweightsaboveheadandbothfeetinframewithmargin. PrimaryQUADRICEPSactualfrontthighmusclebelliesandDELTOIDcapsorange, gluteusmaximusbuttocksorangeviaSMALLanatomicalwindowoutlineincharcoalshorts(notwholeclothes). AssistanceTRICEPSbackupperarmsandrectusabdomen paleorange. No barbell, extraspots,bands ormachine. Distinctsquatversusoverheadphases,notafrontsquatonly."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "two-hand-kettlebell-swing",
+      "name": "Wymach kettlebell oburącz",
+      "file": "frontend/public/exercise-illustrations/two-hand-kettlebell-swing.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/two-hand-kettlebell-swing-thumb.webp",
+      "sha256": "30341cdcf6e217c481859b85a8fabb6529022e36ace3f40a43f582cdbfbda7dd",
+      "thumbnailSha256": "7e534ec50ffaba04c4b238b782f558863eed356905b36013c2d42e4bd1ee9410",
+      "phaseLabels": [
+        "Cofnięcie bioder i kettlebell między nogami",
+        "Wyprost bioder i wymach do wysokości klatki"
+      ],
+      "primaryMuscles": [
+        "mięśnie pośladkowe",
+        "mięśnie kulszowo-goleniowe (tył uda)"
+      ],
+      "secondaryMuscles": [
+        "mięśnie brzucha",
+        "prostowniki grzbietu",
+        "mięśnie przedramion (chwyt)"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-79edae6f-fb36-4b26-93b8-c63f65435b55.png",
+        "prompt": "Use case: scientific-educational. ONE crisp instructional anatomical LINE DRAWING, landscape1536x1024. Reference1 is STYLE ONLY, not its exercise. Match its professional black contour atlas drawing, white/lightgrey body with sparse muscle lines, small charcoal shorts/shoes, pure white backdrop. No photorealism/3D/scenery/shadows/text/numbers/letters/logos/watermarks/frames/arrows. Exactly TWO separate large drawings of same adult athletic mannequin LEFT=start RIGHT=workingphase; same scale and clear side/rear3quarter view, entire body and proper equipment in frame with margin. No extra limbs, natural hands, continuous real equipment. Anatomically bounded primary muscles solid orange #e87532, assistance paleorange #f5bf91, otherbodywhite, NOT colored whole clothes or torso. Exercise TWO-HANDED KETTLEBELL SWING (Russian, chest-height). ThreequarterSIDEview, oneREALkettlebellperfigure BOTHhandsontheSAMEhandle. LEFT hipsHINGEback,kneesonlyslightlybent, backneutralwithoutbowinghead, shinsnearlyvertical, bellbackswingbetweenandbehindthighswithstraightarms. RIGHT uprightfullyextendedhips andknees, ribsdown, bellFLOATSforwardtoLOWERCHESTheightonstraightex­tendedarms, shouldersnotshrugged,NOTsquat,notoverhead. The engine is hip extension,not shoulders. PRIMARY gluteusmaximusbuttocksandHAMSTRINGSatBACKofthighsorangeboundedmuscleshapes(allow smallanatomicalcutawayoutlineinthecharcoalshorts toshowbuttocks,notwholegarment). Erectorsnarrowparallelstripsbesidelowerspine,abdomenandforearmgrip paleorange. Deltoids/chest/QUADRICEPSremainwhite. Wholebell/fullfeetinkadr."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "burpee-without-push-up",
+      "name": "Burpee bez pompki",
+      "file": "frontend/public/exercise-illustrations/burpee-without-push-up.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/burpee-without-push-up-thumb.webp",
+      "sha256": "68d70a0d56b5e05f891febacde72e718365b4450eef981cac921b725d58f5196",
+      "thumbnailSha256": "e764a8fbd00fbd121e7dc45c5f658d90b180cc209191417fcb71fa774fc4d980",
+      "phaseLabels": [
+        "Stanie",
+        "Przysiad i dłonie na podłożu",
+        "Podpór z prostymi ramionami",
+        "Powrót do przysiadu",
+        "Wyskok"
+      ],
+      "primaryMuscles": [
+        "mięśnie czworogłowe ud",
+        "mięśnie pośladkowe",
+        "mięśnie łydki"
+      ],
+      "secondaryMuscles": [
+        "mięśnie brzucha",
+        "mięśnie naramienne",
+        "mięśnie trójgłowe ramion"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-c7f218e0-f3f0-4e38-a8da-32d33dcc6ef9.png",
+        "prompt": "Use case: scientific-educational. Create ONE professional clear EXERCISE INSTRUCTION LINE-ART illustration landscape1536x1024 pureWHITE. Reference1 is styleonly, notitsbenchexercise. EXACTLY FIVE separate FULLBODY drawings of SAMEadultathleticmannequin arranged readingorder THREEequallyspacedontoprow andTWOequallyspacedbottomrow, everyfigureentirelyvisiblewithmargin andnonoverlap. Stylecrispblackoutlinewhite/lightgreyanatomicalbody,sparsemusclecontours,charcoalshorts/shoes,noscenery3D/photo/shadows/text/numbers/letters/labels/logos/frames/arrows. Exercise BURPEE WITHOUT PUSH-UP: topLEFTstandupright armsbesidebody; topCENTERsquatdeepwithbothpalmsflatfloorinfrontoffeet; topRIGHT highPLANKstraightarms wristsundershoulders,straightlineheadhipsheels,twofeetbehind,NOelbowbend/pushup; bottomLEFT returndeepSQUATbothpalmsfloorfeettogethernearhands; bottomRIGHT verticalJUMPbothfeetvisiblyofffloorandbotharmsstraightraisedoverhead. Eachbodyprecisely2arms2legs, bothhands/feetvisible, neutralneck. AnatomicallyboundedprimaryQUADRICEPSfrontthighs,GLUTEUSMAXIMUSbuttockssmallcutawayinshorts,CALFmusclebellies orange#e87532. Abdomen,deltoidcapsandtricepsbackupperarmspaleorange#f5bf91 assistance; no wholeorange shirt/torso. Realconnectedbodyclearsequence. FIVEposes ONLY, nootherinserts, bodymusclesmappedconsistently."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "mountain-climber",
+      "name": "Przyciąganie kolan w podporze mountain climber",
+      "file": "frontend/public/exercise-illustrations/mountain-climber.webp",
+      "thumbnail": "frontend/public/exercise-illustrations/mountain-climber-thumb.webp",
+      "sha256": "c65a16f4a050d6158ce867c2486245fae97346d161ef283523615d1f7f3046e6",
+      "thumbnailSha256": "b30d7eb105861d3389731c6ddd305fb5b1be776fd60ee36a8c2dc1339deb5b30",
+      "phaseLabels": [
+        "Podpór z prostymi ramionami",
+        "Przyciągnięcie kolana pod tułów"
+      ],
+      "primaryMuscles": [
+        "mięśnie brzucha",
+        "zginacze biodra"
+      ],
+      "secondaryMuscles": [
+        "mięśnie naramienne",
+        "mięśnie trójgłowe ramion"
+      ],
+      "kind": "exercise-illustration",
+      "source": {
+        "imageFile": "exec-82032b1f-3d97-4277-86ac-97c67cc2b0ca.png",
+        "prompt": "Use case: scientific-educational. Image1 is an EDIT TARGET, exact same two-panel white-background black line-art anatomical style and orange/paleorange muscles. Preserve entire RIGHT drawing as it is. Change ONLY LEFT drawing to the clear START POSITION of mountain climber: a HIGH PLANK with BOTH LEGS STRAIGHT backwards, bothkneesUNBENT, bothfeetbehindhipsontheirtoes, twohandsundertheshouldersandelbowsstraight. Bodyhead-hips-heelsformsonecontinuousstraightline. There is NO forward knee under the torso in LEFT drawing. Keep the same side-view angle, model, whitebackground, musclesabdomenorange, shoulder/tricepspaleorange, same size and spacing. RIGHT drawing remains knee drawnunderchest. Exactly TWOposes, exactly2legs/2armseach, showfullbodyallhandsandfeet, no text/letters/arrows/numbers/logos. Do not copy the same bent leg pose to both drawings.1536x1024."
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ]
+    },
+    {
+      "key": "training-studio",
+      "kind": "editorial-photograph",
+      "name": "Przygotowanie do treningu",
+      "file": "frontend/public/images/editorial/training-studio.webp",
+      "thumbnail": "frontend/public/images/editorial/training-studio-thumb.webp",
+      "source": {
+        "imageFile": "exec-0b4c5023-d0ad-45bf-9ccf-0569532ccc91.png"
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ],
+      "sha256": "f7dcc012ba582828cc4b15c049bb8fe1cad29e529acb2a65ac6897cee8bf321c",
+      "thumbnailSha256": "301c91240776b161b1a41cb8ddce348d34a47b187b5cf404cb0097a1ac4c64c8"
+    },
+    {
+      "key": "equipment-detail",
+      "kind": "editorial-photograph",
+      "name": "Sprzęt treningowy",
+      "file": "frontend/public/images/editorial/equipment-detail.webp",
+      "thumbnail": "frontend/public/images/editorial/equipment-detail-thumb.webp",
+      "source": {
+        "imageFile": "exec-4ab59553-819c-4e7f-aa9c-418521ad7f47.png"
+      },
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "thumbnailDimensions": [
+        640,
+        427
+      ],
+      "sha256": "159a5bafa0f59f6a57053f882141937070af55b0ccc256ea69c38aa761b9d12f",
+      "thumbnailSha256": "9b18832186f0e08bcb6f1f8c3106c02eba7ec3d9aa12b4a8ec0fc18c88b32233"
+    }
+  ]
+}
